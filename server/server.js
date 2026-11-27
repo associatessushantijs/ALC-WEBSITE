@@ -75,6 +75,135 @@ app.get('/api/public-data', (req, res) => {
   });
 });
 
+// GET /api/search — Public content search across events, opportunities, resources, and articles
+app.get('/api/search', (req, res) => {
+  const q = (req.query.q || '').trim().toLowerCase();
+  if (!q) {
+    return res.json({ query: '', count: 0, results: [] });
+  }
+
+  const terms = q.split(/\s+/).filter(Boolean);
+  const results = [];
+
+  // 1. Search events
+  const events = db.get('events') || [];
+  events.forEach(e => {
+    if (e.status !== 'draft') {
+      const text = `${e.title || ''} ${e.description || ''} ${e.location || ''} ${e.category || ''}`.toLowerCase();
+      if (terms.some(t => text.includes(t))) {
+        results.push({
+          type: 'event',
+          category: 'Events & Slides',
+          title: e.title,
+          description: e.description || `Event on ${e.date || 'upcoming date'} at ${e.location || 'Online'}`,
+          url: e.registration_url || 'events.html',
+          date: e.date
+        });
+      }
+    }
+  });
+
+  // 2. Search opportunities
+  const opportunities = db.get('opportunities') || [];
+  opportunities.forEach(o => {
+    if (o.status === 'published') {
+      const text = `${o.title || ''} ${o.organisation || ''} ${o.description || ''} ${o.category || ''}`.toLowerCase();
+      if (terms.some(t => text.includes(t))) {
+        results.push({
+          type: 'opportunity',
+          category: 'Careers & Mentorship',
+          title: o.title,
+          description: `${o.organisation ? o.organisation + ': ' : ''}${o.description || o.eligibility || ''}`,
+          url: o.apply_url || 'career.html',
+          deadline: o.deadline
+        });
+      }
+    }
+  });
+
+  // 3. Search resources
+  const resources = db.get('resources') || [];
+  resources.forEach(r => {
+    if (r.status === 'published') {
+      const text = `${r.title || ''} ${r.description || ''} ${r.category || ''}`.toLowerCase();
+      if (terms.some(t => text.includes(t))) {
+        results.push({
+          type: 'resource',
+          category: 'Legal Aid & Resources',
+          title: r.title,
+          description: r.description || 'Public constitutional resource and briefing material.',
+          url: r.file_url || 'about.html'
+        });
+      }
+    }
+  });
+
+  // 4. Static core topics
+  const staticTopics = [
+    {
+      title: 'Seek Pro Bono Legal Aid — Defense Panel',
+      description: 'Coordinated defense panel for constitutional rights, caste discrimination, and statutory safeguards across District and High Courts.',
+      url: 'seek-legal-aid.html',
+      category: 'Legal Aid',
+      text: 'legal aid pro bono advocate lawyer caste discrimination bail defense wrongful prosecution'
+    },
+    {
+      title: 'Apply to Join ALC — Membership Application',
+      description: 'Membership application form for practicing advocates, judicial clerks, law students, and legal researchers.',
+      url: 'join-alc.html',
+      category: 'Membership',
+      text: 'join apply membership form advocate enrollment student associate collective'
+    },
+    {
+      title: 'Chamber Mentorship & Supreme Court Clerkships',
+      description: '1:1 mentorship connecting first-generation advocates and students with judicial clerkships and appellate chambers.',
+      url: 'career.html',
+      category: 'Careers & Mentorship',
+      text: 'chamber mentorship clerkship supreme court high court internship fellowship scholarship'
+    },
+    {
+      title: 'Constitution Day: Dr. B.R. Ambedkar Commemorative Symposium',
+      description: 'Annual joint commemoration by ALC and GASA remembering the transformative constitutional vision of Dr. B.R. Ambedkar.',
+      url: 'index.html#alc-events-showcase',
+      category: 'Events & Slides',
+      text: 'constitution day 26 november ambedkar gasa transformative vision equality code slide gallery'
+    },
+    {
+      title: 'Contact Coordination Desk & Official WhatsApp Helpline',
+      description: 'Communications desk for institutional collaborations, pro bono inquiries, and direct WhatsApp helpline (+91 84484 46004).',
+      url: 'contact.html',
+      category: 'Contact',
+      text: 'contact desk phone email whatsapp helpline 8448446004 connectwithalc@gmail.com'
+    },
+    {
+      title: 'Judicial Representation Audit & Diversity Benchmarks',
+      description: 'Empirical diversity research tracking representation in High Courts, Supreme Court, and collegium elevation benchmarks.',
+      url: 'representation-audit.html',
+      category: 'Research',
+      text: 'representation audit diversity collegium high court supreme court research statistics'
+    }
+  ];
+
+  staticTopics.forEach(topic => {
+    const full = `${topic.title} ${topic.description} ${topic.text}`.toLowerCase();
+    if (terms.some(t => full.includes(t))) {
+      results.push({
+        type: 'page',
+        category: topic.category,
+        title: topic.title,
+        description: topic.description,
+        url: topic.url
+      });
+    }
+  });
+
+  res.json({
+    query: req.query.q,
+    count: results.length,
+    results
+  });
+});
+
 // POST /api/messages — Public form ingest (Contact, Legal Aid, Membership)
 app.post('/api/messages', (req, res) => {
   const { form_type, name, email, phone, subject, message } = req.body;
