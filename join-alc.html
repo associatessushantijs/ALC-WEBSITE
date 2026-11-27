@@ -606,27 +606,253 @@
       </div>
     </section>
 
-    <!-- C. How to Express Interest (Phase 1) -->
-    <section class="section" aria-labelledby="express-interest-heading">
-      <div class="container" style="max-width: 780px;">
-        <div class="section-label">Phase 1 — Express Interest</div>
-        <h2 class="section-title" id="express-interest-heading">How to Express Interest</h2>
-
-        <div class="callout-info" role="note" aria-label="Phase 1 membership information">
-          <p>
-            <strong>ALC's formal membership portal is currently being developed.</strong> In the meantime, law students, advocates, researchers, and other professionals interested in joining ALC are invited to reach out via the Contact page. Please include your <strong>name</strong>, <strong>professional role</strong> (student / advocate / researcher etc.), and your <strong>city / institution</strong>.
+    <!-- C. Membership Application Form -->
+    <section class="section" id="apply" aria-labelledby="apply-heading" style="background: var(--color-gray-50, #F8FAFC); padding: 5rem 0;">
+      <div class="container" style="max-width: 860px;">
+        <div class="section-header--center" style="margin-bottom: 2.5rem;">
+          <div class="section-label">Apply to Join</div>
+          <h2 class="section-title" id="apply-heading">ALC Membership Application Form</h2>
+          <p class="section-desc">
+            Complete the official membership application below. All submissions are recorded in our official roster and reviewed by ALC coordinators to connect you with pro bono panels, research initiatives, and professional advancement opportunities.
           </p>
         </div>
 
-        <p style="font-size: 0.9375rem; color: var(--color-text-light, #64748B); line-height: 1.75; margin: 1.5rem 0;">
-          Your expression of interest will be acknowledged by an ALC member. You will be contacted when the formal membership portal launches and when opportunities, events, or resources relevant to your profile become available.
-        </p>
+        <div class="alc-form-card" style="background:#fff; border:1.5px solid var(--color-gray-200, #E2E8F0); border-radius:1rem; padding:2.5rem; box-shadow:0 10px 25px -5px rgba(0,0,0,0.05);">
+          
+          <div id="alc-app-alert" style="display:none; padding:1rem 1.25rem; border-radius:0.5rem; margin-bottom:1.75rem; font-size:0.95rem; line-height:1.5;"></div>
 
-        <a href="contact.html" class="btn btn-primary btn-lg" aria-label="Contact ALC to express membership interest">
-          Contact ALC to Express Interest →
-        </a>
+          <form id="alc-membership-form" novalidate>
+            <!-- 1. Personal Information -->
+            <div style="border-bottom:1px solid #E2E8F0; padding-bottom:1.5rem; margin-bottom:1.75rem;">
+              <h3 style="font-family:var(--font-serif); font-size:1.2rem; color:var(--color-navy); margin-bottom:1.25rem; display:flex; align-items:center; gap:0.5rem;">
+                <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; background:var(--color-blue, #2563EB); color:#fff; border-radius:50%; font-size:0.85rem; font-weight:700;">1</span>
+                Personal Information
+              </h3>
+              
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem;">
+                <div class="form-group">
+                  <label for="app-name" style="display:block; font-size:0.875rem; font-weight:600; color:#1E293B; margin-bottom:0.4rem;">Full Name <span style="color:#DC2626;">*</span></label>
+                  <input type="text" id="app-name" name="name" required placeholder="e.g. Adv. Sushant Singh" style="width:100%; padding:0.75rem 1rem; border:1px solid #CBD5E1; border-radius:0.375rem; font-size:0.95rem; box-sizing:border-box;">
+                </div>
+
+                <div class="form-group">
+                  <label for="app-email" style="display:block; font-size:0.875rem; font-weight:600; color:#1E293B; margin-bottom:0.4rem;">Email Address <span style="color:#DC2626;">*</span></label>
+                  <input type="email" id="app-email" name="email" required placeholder="e.g. sushant@example.com" style="width:100%; padding:0.75rem 1rem; border:1px solid #CBD5E1; border-radius:0.375rem; font-size:0.95rem; box-sizing:border-box;">
+                </div>
+
+                <div class="form-group">
+                  <label for="app-phone" style="display:block; font-size:0.875rem; font-weight:600; color:#1E293B; margin-bottom:0.4rem;">WhatsApp / Mobile Number <span style="color:#DC2626;">*</span></label>
+                  <input type="tel" id="app-phone" name="phone" required placeholder="e.g. +91 96514 59549" style="width:100%; padding:0.75rem 1rem; border:1px solid #CBD5E1; border-radius:0.375rem; font-size:0.95rem; box-sizing:border-box;">
+                </div>
+
+                <div class="form-group">
+                  <label for="app-city" style="display:block; font-size:0.875rem; font-weight:600; color:#1E293B; margin-bottom:0.4rem;">City &amp; State <span style="color:#DC2626;">*</span></label>
+                  <input type="text" id="app-city" name="city_state" required placeholder="e.g. New Delhi, Delhi" style="width:100%; padding:0.75rem 1rem; border:1px solid #CBD5E1; border-radius:0.375rem; font-size:0.95rem; box-sizing:border-box;">
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Professional & Academic Profile -->
+            <div style="border-bottom:1px solid #E2E8F0; padding-bottom:1.5rem; margin-bottom:1.75rem;">
+              <h3 style="font-family:var(--font-serif); font-size:1.2rem; color:var(--color-navy); margin-bottom:1.25rem; display:flex; align-items:center; gap:0.5rem;">
+                <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; background:var(--color-blue, #2563EB); color:#fff; border-radius:50%; font-size:0.85rem; font-weight:700;">2</span>
+                Professional &amp; Academic Profile
+              </h3>
+
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem;">
+                <div class="form-group">
+                  <label for="app-category" style="display:block; font-size:0.875rem; font-weight:600; color:#1E293B; margin-bottom:0.4rem;">Membership Category <span style="color:#DC2626;">*</span></label>
+                  <select id="app-category" name="category" required style="width:100%; padding:0.75rem 1rem; border:1px solid #CBD5E1; border-radius:0.375rem; font-size:0.95rem; background:#fff; box-sizing:border-box;">
+                    <option value="" disabled selected>— Select your category —</option>
+                    <option value="Practising Advocate">Practising Advocate</option>
+                    <option value="Law Student">Law Student</option>
+                    <option value="Legal Researcher / Academic">Legal Researcher / Academic</option>
+                    <option value="Retired Judge / Senior Professional">Retired Judge / Senior Legal Professional</option>
+                    <option value="Corporate / In-House Lawyer">Corporate / In-House Counsel</option>
+                    <option value="Associate Ally / International">Associate Ally / International</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="app-institution" style="display:block; font-size:0.875rem; font-weight:600; color:#1E293B; margin-bottom:0.4rem;">Current Institution / College / Chamber / Firm <span style="color:#DC2626;">*</span></label>
+                  <input type="text" id="app-institution" name="institution" required placeholder="e.g. Faculty of Law, DU / Chamber of..." style="width:100%; padding:0.75rem 1rem; border:1px solid #CBD5E1; border-radius:0.375rem; font-size:0.95rem; box-sizing:border-box;">
+                </div>
+
+                <div class="form-group">
+                  <label for="app-court" style="display:block; font-size:0.875rem; font-weight:600; color:#1E293B; margin-bottom:0.4rem;">Primary Court / Bar Association (if applicable)</label>
+                  <input type="text" id="app-court" name="court_bar" placeholder="e.g. Supreme Court / Delhi High Court / District Court" style="width:100%; padding:0.75rem 1rem; border:1px solid #CBD5E1; border-radius:0.375rem; font-size:0.95rem; box-sizing:border-box;">
+                </div>
+
+                <div class="form-group">
+                  <label for="app-experience" style="display:block; font-size:0.875rem; font-weight:600; color:#1E293B; margin-bottom:0.4rem;">Year of Study OR Years in Practice</label>
+                  <input type="text" id="app-experience" name="experience" placeholder="e.g. 4th Year B.A. LL.B. / 3 Years in Practice" style="width:100%; padding:0.75rem 1rem; border:1px solid #CBD5E1; border-radius:0.375rem; font-size:0.95rem; box-sizing:border-box;">
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Areas of Interest & Participation -->
+            <div style="border-bottom:1px solid #E2E8F0; padding-bottom:1.5rem; margin-bottom:1.75rem;">
+              <h3 style="font-family:var(--font-serif); font-size:1.2rem; color:var(--color-navy); margin-bottom:1.25rem; display:flex; align-items:center; gap:0.5rem;">
+                <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; background:var(--color-blue, #2563EB); color:#fff; border-radius:50%; font-size:0.85rem; font-weight:700;">3</span>
+                Practice Areas &amp; Specializations
+              </h3>
+
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.75rem; margin-bottom:1.25rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; color:#334155; cursor:pointer;">
+                  <input type="checkbox" name="specialization" value="Constitutional &amp; Civil Rights"> Constitutional &amp; Civil Rights
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; color:#334155; cursor:pointer;">
+                  <input type="checkbox" name="specialization" value="Criminal Defense &amp; Bail"> Criminal Defense &amp; Trial Advocacy
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; color:#334155; cursor:pointer;">
+                  <input type="checkbox" name="specialization" value="Pro Bono Legal Aid"> Pro Bono Legal Aid &amp; Defense
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; color:#334155; cursor:pointer;">
+                  <input type="checkbox" name="specialization" value="Public Interest Litigation"> Public Interest Litigation (PIL)
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; color:#334155; cursor:pointer;">
+                  <input type="checkbox" name="specialization" value="Corporate &amp; Commercial"> Corporate, In-House &amp; Commercial
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; color:#334155; cursor:pointer;">
+                  <input type="checkbox" name="specialization" value="Legal Academia &amp; Research"> Legal Academia &amp; Research
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label for="app-linkedin" style="display:block; font-size:0.875rem; font-weight:600; color:#1E293B; margin-bottom:0.4rem;">LinkedIn / Professional Profile Link (Optional)</label>
+                <input type="url" id="app-linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourprofile" style="width:100%; padding:0.75rem 1rem; border:1px solid #CBD5E1; border-radius:0.375rem; font-size:0.95rem; box-sizing:border-box;">
+              </div>
+            </div>
+
+            <!-- 4. Contribution & Statement -->
+            <div style="margin-bottom:1.75rem;">
+              <h3 style="font-family:var(--font-serif); font-size:1.2rem; color:var(--color-navy); margin-bottom:1.25rem; display:flex; align-items:center; gap:0.5rem;">
+                <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; background:var(--color-blue, #2563EB); color:#fff; border-radius:50%; font-size:0.85rem; font-weight:700;">4</span>
+                How would you like to contribute to ALC?
+              </h3>
+
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.75rem; margin-bottom:1.25rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; color:#334155; cursor:pointer;">
+                  <input type="checkbox" name="contribution" value="Pro Bono Defense Matters"> Pro Bono Defense Matters
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; color:#334155; cursor:pointer;">
+                  <input type="checkbox" name="contribution" value="Student Mentorship"> Mentoring Students &amp; Juniors
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; color:#334155; cursor:pointer;">
+                  <input type="checkbox" name="contribution" value="Research &amp; Policy Papers"> Legal Research &amp; Policy Papers
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.875rem; color:#334155; cursor:pointer;">
+                  <input type="checkbox" name="contribution" value="Organizing Workshops &amp; Events"> Organizing Seminars &amp; Events
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label for="app-statement" style="display:block; font-size:0.875rem; font-weight:600; color:#1E293B; margin-bottom:0.4rem;">Brief Statement of Purpose / Why do you wish to join ALC?</label>
+                <textarea id="app-statement" name="statement" rows="4" placeholder="Share your motivation, legal goals, or how you wish to engage with the Ambedkarite Lawyers Collective..." style="width:100%; padding:0.75rem 1rem; border:1px solid #CBD5E1; border-radius:0.375rem; font-size:0.95rem; line-height:1.6; font-family:inherit; box-sizing:border-box;"></textarea>
+              </div>
+            </div>
+
+            <!-- Submit Button & Feedback -->
+            <div style="text-align:center; padding-top:1rem;">
+              <button type="submit" id="alc-submit-btn" class="btn btn-primary btn-lg" style="min-width:260px; padding:0.9rem 2.25rem; font-size:1.05rem; font-weight:700; cursor:pointer; border:none; border-radius:0.5rem; background:var(--color-blue, #2563EB); color:#fff; transition:background 0.2s;">
+                Submit Membership Application →
+              </button>
+              <p style="font-size:0.82rem; color:#64748B; margin-top:0.75rem;">
+                🔒 Your details are recorded securely in our official membership registry.
+              </p>
+            </div>
+          </form>
+
+        </div>
       </div>
     </section>
+
+    <!-- Inline Script for Application Submission -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var form = document.getElementById('alc-membership-form');
+      var alertBox = document.getElementById('alc-app-alert');
+      var submitBtn = document.getElementById('alc-submit-btn');
+
+      if (!form) return;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        var name = (document.getElementById('app-name').value || '').trim();
+        var email = (document.getElementById('app-email').value || '').trim();
+        var phone = (document.getElementById('app-phone').value || '').trim();
+        var city_state = (document.getElementById('app-city').value || '').trim();
+        var category = document.getElementById('app-category').value;
+        var institution = (document.getElementById('app-institution').value || '').trim();
+        var court_bar = (document.getElementById('app-court').value || '').trim();
+        var experience = (document.getElementById('app-experience').value || '').trim();
+        var linkedin = (document.getElementById('app-linkedin').value || '').trim();
+        var statement = (document.getElementById('app-statement').value || '').trim();
+
+        var specialization = Array.from(form.querySelectorAll('input[name="specialization"]:checked')).map(function(el) { return el.value; });
+        var contribution = Array.from(form.querySelectorAll('input[name="contribution"]:checked')).map(function(el) { return el.value; });
+
+        if (!name || !email || !phone || !category || !institution) {
+          alertBox.style.display = 'block';
+          alertBox.style.background = '#FEF2F2';
+          alertBox.style.color = '#991B1B';
+          alertBox.style.border = '1px solid #F87171';
+          alertBox.innerHTML = '<strong>Incomplete Application:</strong> Please fill in all required fields marked with an asterisk (*).';
+          alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Submitting Application...';
+        alertBox.style.display = 'none';
+
+        try {
+          var response = await fetch('/api/applications', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: name,
+              email: email,
+              phone: phone,
+              city_state: city_state,
+              category: category,
+              institution: institution,
+              court_bar: court_bar,
+              experience: experience,
+              specialization: specialization,
+              contribution: contribution,
+              linkedin: linkedin,
+              statement: statement
+            })
+          });
+
+          var data = await response.json();
+
+          if (response.ok && data.success) {
+            alertBox.style.display = 'block';
+            alertBox.style.background = '#F0FDF4';
+            alertBox.style.color = '#166534';
+            alertBox.style.border = '1px solid #86EFAC';
+            alertBox.innerHTML = '<strong>Application Submitted Successfully!</strong><br>Thank you, ' + name + '. Your application has been recorded in the ALC membership registry with Reference ID <strong>' + data.application_id + '</strong>. An ALC coordinator will review your particulars and connect with you shortly.';
+            form.reset();
+            submitBtn.style.display = 'none';
+            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            throw new Error(data.error || 'Failed to submit application.');
+          }
+        } catch (err) {
+          alertBox.style.display = 'block';
+          alertBox.style.background = '#FEF2F2';
+          alertBox.style.color = '#991B1B';
+          alertBox.style.border = '1px solid #F87171';
+          alertBox.innerHTML = '<strong>Submission Error:</strong> ' + err.message + '. Please try again or reach out directly to connectwithalc@gmail.com.';
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Submit Membership Application →';
+        }
+      });
+    });
+    </script>
 
     <!-- D. Associate Ally Programme -->
     <section class="section" style="background: var(--color-gray-50, #F8FAFC);" aria-labelledby="ally-heading">
@@ -639,7 +865,7 @@
         <p style="font-size: 0.9375rem; color: var(--color-text-light, #64748B); line-height: 1.75; margin-bottom: 1.5rem;">
           Associate Allies receive access to ALC's network, event invitations, and research publications. Full details of the programme will be published when the membership portal launches.
         </p>
-        <a href="contact.html" class="btn btn-outline-blue" aria-label="Contact ALC about the Associate Ally programme">
+        <a href="#apply" class="btn btn-outline-blue" aria-label="Apply for Associate Ally membership">
           Contact ALC About Ally Membership →
         </a>
       </div>

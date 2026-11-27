@@ -113,6 +113,140 @@ app.post('/api/messages', (req, res) => {
 });
 
 // ----------------------------------------------------
+// 2b. MEMBERSHIP APPLICATIONS (CSV & PERSISTENCE)
+// ----------------------------------------------------
+const CSV_APPLICATIONS_FILE = path.join(__dirname, 'data', 'membership_applications.csv');
+
+function escapeCsvField(val) {
+  if (val === null || val === undefined) return '""';
+  const str = String(val).replace(/"/g, '""');
+  return `"${str}"`;
+}
+
+function ensureCsvHeaders() {
+  if (!fs.existsSync(CSV_APPLICATIONS_FILE)) {
+    const headers = [
+      'Application ID',
+      'Submission Date (IST)',
+      'Full Name',
+      'Email',
+      'Phone / WhatsApp',
+      'Membership Category',
+      'Institution / Organization',
+      'Court / Bar Details',
+      'Experience / Year of Study',
+      'Specialization / Practice Areas',
+      'City & State',
+      'LinkedIn / Profile URL',
+      'Contribution Areas',
+      'Statement / Notes'
+    ];
+    const bom = '\uFEFF';
+    fs.writeFileSync(CSV_APPLICATIONS_FILE, bom + headers.map(escapeCsvField).join(',') + '\r\n', 'utf8');
+  }
+}
+
+// POST /api/applications — Public application submission
+app.post('/api/applications', (req, res) => {
+  try {
+    const {
+      name,
+      email,
+      phone,
+      category,
+      institution,
+      court_bar,
+      experience,
+      specialization,
+      city_state,
+      linkedin,
+      contribution,
+      statement
+    } = req.body;
+
+    if (!name || !email || !phone) {
+      return res.status(400).json({ error: 'Name, email, and phone number are required.' });
+    }
+
+    ensureCsvHeaders();
+
+    const appId = `ALC-APP-${Date.now().toString().slice(-6)}`;
+    const istTime = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+
+    const row = [
+      appId,
+      istTime,
+      name || '',
+      email || '',
+      phone || '',
+      category || 'General Member',
+      institution || '',
+      court_bar || '',
+      experience || '',
+      Array.isArray(specialization) ? specialization.join('; ') : (specialization || ''),
+      city_state || '',
+      linkedin || '',
+      Array.isArray(contribution) ? contribution.join('; ') : (contribution || ''),
+      statement || ''
+    ];
+
+    const csvRow = row.map(escapeCsvField).join(',') + '\r\n';
+    fs.appendFileSync(CSV_APPLICATIONS_FILE, csvRow, 'utf8');
+
+    // Also store in DB
+    if (!db.memoryData.applications) {
+      db.memoryData.applications = [];
+    }
+    const newApp = {
+      id: appId,
+      created_at: new Date().toISOString(),
+      ist_time: istTime,
+      name,
+      email,
+      phone,
+      category,
+      institution,
+      court_bar,
+      experience,
+      specialization,
+      city_state,
+      linkedin,
+      contribution,
+      statement
+    };
+    db.memoryData.applications.unshift(newApp);
+    db.save();
+
+    res.status(201).json({
+      success: true,
+      message: 'Your application has been received and saved successfully.',
+      application_id: appId
+    });
+  } catch (err) {
+    console.error('Error saving application:', err);
+    res.status(500).json({ error: 'Internal server error saving application.' });
+  }
+});
+
+// GET /api/applications/export — Download CSV directly
+app.get('/api/applications/export', (req, res) => {
+  ensureCsvHeaders();
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="alc_membership_applications.csv"');
+  const stream = fs.createReadStream(CSV_APPLICATIONS_FILE);
+  stream.pipe(res);
+});
+
+// Alias for convenience: /api/applications.csv
+app.get('/api/applications.csv', (req, res) => {
+  ensureCsvHeaders();
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="alc_membership_applications.csv"');
+  const stream = fs.createReadStream(CSV_APPLICATIONS_FILE);
+  stream.pipe(res);
+});
+
+// ----------------------------------------------------
 // 3. ADMIN DASHBOARD OVERVIEW
 // ----------------------------------------------------
 
