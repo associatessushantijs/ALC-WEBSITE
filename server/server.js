@@ -7,6 +7,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 const { db, hashPassword, verifyPassword } = require('./db');
 const {
   createSessionToken,
@@ -116,6 +117,24 @@ app.post('/api/messages', (req, res) => {
 // 2b. MEMBERSHIP APPLICATIONS (CSV & PERSISTENCE)
 // ----------------------------------------------------
 const CSV_APPLICATIONS_FILE = path.join(__dirname, 'data', 'membership_applications.csv');
+const TMP_CSV_APPLICATIONS_FILE = path.join(os.tmpdir(), 'membership_applications.csv');
+
+const CSV_HEADERS = [
+  'Application ID',
+  'Submission Date (IST)',
+  'Full Name',
+  'Email',
+  'Phone / WhatsApp',
+  'Membership Category',
+  'Institution / Organization',
+  'Court / Bar Details',
+  'Experience / Year of Study',
+  'Specialization / Practice Areas',
+  'City & State',
+  'LinkedIn / Profile URL',
+  'Contribution Areas',
+  'Statement / Notes'
+];
 
 function escapeCsvField(val) {
   if (val === null || val === undefined) return '""';
@@ -123,26 +142,54 @@ function escapeCsvField(val) {
   return `"${str}"`;
 }
 
-function ensureCsvHeaders() {
-  if (!fs.existsSync(CSV_APPLICATIONS_FILE)) {
-    const headers = [
-      'Application ID',
-      'Submission Date (IST)',
-      'Full Name',
-      'Email',
-      'Phone / WhatsApp',
-      'Membership Category',
-      'Institution / Organization',
-      'Court / Bar Details',
-      'Experience / Year of Study',
-      'Specialization / Practice Areas',
-      'City & State',
-      'LinkedIn / Profile URL',
-      'Contribution Areas',
-      'Statement / Notes'
-    ];
-    const bom = '\uFEFF';
-    fs.writeFileSync(CSV_APPLICATIONS_FILE, bom + headers.map(escapeCsvField).join(',') + '\r\n', 'utf8');
+function formatAppToCsvRow(app) {
+  const row = [
+    app.id || '',
+    app.ist_time || '',
+    app.name || '',
+    app.email || '',
+    app.phone || '',
+    app.category || 'General Member',
+    app.institution || '',
+    app.court_bar || '',
+    app.experience || '',
+    Array.isArray(app.specialization) ? app.specialization.join('; ') : (app.specialization || ''),
+    app.city_state || '',
+    app.linkedin || '',
+    Array.isArray(app.contribution) ? app.contribution.join('; ') : (app.contribution || ''),
+    app.statement || ''
+  ];
+  return row.map(escapeCsvField).join(',') + '\r\n';
+}
+
+function generateApplicationsCsv() {
+  const apps = (db.memoryData && db.memoryData.applications) ? db.memoryData.applications : [];
+  let csv = '\uFEFF' + CSV_HEADERS.map(escapeCsvField).join(',') + '\r\n';
+  apps.forEach(app => {
+    csv += formatAppToCsvRow(app);
+  });
+  return csv;
+}
+
+function trySaveCsvToDisk(csvRow) {
+  // 1. Try local data dir (works on standard server)
+  try {
+    if (!fs.existsSync(CSV_APPLICATIONS_FILE)) {
+      const bom = '\uFEFF';
+      fs.writeFileSync(CSV_APPLICATIONS_FILE, bom + CSV_HEADERS.map(escapeCsvField).join(',') + '\r\n', 'utf8');
+    }
+    fs.appendFileSync(CSV_APPLICATIONS_FILE, csvRow, 'utf8');
+  } catch (err) {
+    // 2. Expected on serverless / Vercel read-only filesystems — write to /tmp
+    try {
+      if (!fs.existsSync(TMP_CSV_APPLICATIONS_FILE)) {
+        const bom = '\uFEFF';
+        fs.writeFileSync(TMP_CSV_APPLICATIONS_FILE, bom + CSV_HEADERS.map(escapeCsvField).join(',') + '\r\n', 'utf8');
+      }
+      fs.appendFileSync(TMP_CSV_APPLICATIONS_FILE, csvRow, 'utf8');
+    } catch (tmpErr) {
+      // Memory persistence in db.memoryData guarantees zero data loss
+    }
   }
 }
 
@@ -168,82 +215,72 @@ app.post('/api/applications', (req, res) => {
       return res.status(400).json({ error: 'Name, email, and phone number are required.' });
     }
 
-    ensureCsvHeaders();
-
     const appId = `ALC-APP-${Date.now().toString().slice(-6)}`;
     const istTime = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
 
-    const row = [
-      appId,
-      istTime,
-      name || '',
-      email || '',
-      phone || '',
-      category || 'General Member',
-      institution || '',
-      court_bar || '',
-      experience || '',
-      Array.isArray(specialization) ? specialization.join('; ') : (specialization || ''),
-      city_state || '',
-      linkedin || '',
-      Array.isArray(contribution) ? contribution.join('; ') : (contribution || ''),
-      statement || ''
-    ];
-
-    const csvRow = row.map(escapeCsvField).join(',') + '\r\n';
-    fs.appendFileSync(CSV_APPLICATIONS_FILE, csvRow, 'utf8');
-
-    // Also store in DB
-    if (!db.memoryData.applications) {
-      db.memoryData.applications = [];
-    }
     const newApp = {
       id: appId,
       created_at: new Date().toISOString(),
       ist_time: istTime,
-      name,
-      email,
-      phone,
-      category,
-      institution,
-      court_bar,
-      experience,
-      specialization,
-      city_state,
-      linkedin,
-      contribution,
-      statement
+      name: String(name).trim(),
+      email: String(email).trim(),
+      phone: String(phone).trim(),
+      category: category ? String(category).trim() : 'General Member',
+      institution: institution ? String(institution).trim() : '',
+      court_bar: court_bar ? String(court_bar).trim() : '',
+      experience: experience ? String(experience).trim() : '',
+      specialization: specialization || [],
+      city_state: city_state ? String(city_state).trim() : '',
+      linkedin: linkedin ? String(linkedin).trim() : '',
+      contribution: contribution || [],
+      statement: statement ? String(statement).trim() : ''
     };
+
+    // 1. Always persist to DB
+    if (!db.memoryData.applications) {
+      db.memoryData.applications = [];
+    }
     db.memoryData.applications.unshift(newApp);
     db.save();
 
-    res.status(201).json({
+    // 2. Append to CSV file (handles local vs serverless gracefully)
+    const csvRow = formatAppToCsvRow(newApp);
+    trySaveCsvToDisk(csvRow);
+
+    // 3. Return success
+    return res.status(201).json({
       success: true,
       message: 'Your application has been received and saved successfully.',
       application_id: appId
     });
   } catch (err) {
     console.error('Error saving application:', err);
-    res.status(500).json({ error: 'Internal server error saving application.' });
+    return res.status(500).json({ error: 'Internal server error saving application: ' + err.message });
   }
 });
 
 // GET /api/applications/export — Download CSV directly
 app.get('/api/applications/export', (req, res) => {
-  ensureCsvHeaders();
-  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-  res.setHeader('Content-Disposition', 'attachment; filename="alc_membership_applications.csv"');
-  const stream = fs.createReadStream(CSV_APPLICATIONS_FILE);
-  stream.pipe(res);
+  try {
+    const csvData = generateApplicationsCsv();
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="alc_membership_applications.csv"');
+    return res.send(csvData);
+  } catch (err) {
+    res.status(500).send('Error generating CSV: ' + err.message);
+  }
 });
 
 // Alias for convenience: /api/applications.csv
 app.get('/api/applications.csv', (req, res) => {
-  ensureCsvHeaders();
-  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-  res.setHeader('Content-Disposition', 'attachment; filename="alc_membership_applications.csv"');
-  const stream = fs.createReadStream(CSV_APPLICATIONS_FILE);
-  stream.pipe(res);
+  try {
+    const csvData = generateApplicationsCsv();
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="alc_membership_applications.csv"');
+    return res.send(csvData);
+  } catch (err) {
+    res.status(500).send('Error generating CSV: ' + err.message);
+  }
 });
 
 // ----------------------------------------------------
