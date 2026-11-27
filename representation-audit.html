@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ALC Representation Audit — tracking SC, ST, OBC and women's representation across India's legal institutions using verified, sourced data only.">
+  <meta name="theme-color" content="#0A1931">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Representation Audit — ALC">
+  <meta property="og:description" content="ALC's flagship accountability initiative tracking the representation of SC, ST, OBC and women across India's legal institutions — using verified, sourced data only.">
+  <meta property="og:url" content="https://alc.org.in/representation-audit.html">
+  <meta property="og:site_name" content="ALC">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <title>Representation Audit — ALC</title>
+  <link rel="canonical" href="https://alc-website-gamma.vercel.app/representation-audit.html">
+
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       PAGE-SPECIFIC STYLES — Representation Audit
+    ════════════════════════════════════════════════ */
+
+    /* ── Page Hero ── */
+    .audit-hero {
+      background: linear-gradient(135deg, var(--color-navy) 0%, #112A52 60%, #1A3A6B 100%);
+      color: #fff;
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .audit-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(59,130,246,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(99,102,241,.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .audit-hero .container { position: relative; z-index: 1; }
+    .audit-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      margin-bottom: 1.25rem;
+    }
+    .audit-hero-eyebrow .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #60A5FA;
+      display: inline-block;
+    }
+    .audit-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: #fff;
+      margin: 0 0 1.25rem;
+    }
+    .audit-hero h1 em {
+      font-style: italic;
+      color: #93C5FD;
+    }
+    .audit-hero-lead {
+      font-size: 1.125rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,.8);
+      max-width: 700px;
+      margin-bottom: 2.5rem;
+    }
+    .audit-hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+    .audit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .4rem 1rem;
+      border-radius: 100px;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .audit-badge--blue   { background: rgba(59,130,246,.2);  color: #93C5FD; border: 1px solid rgba(59,130,246,.35); }
+    .audit-badge--amber  { background: rgba(245,158,11,.18); color: #FCD34D; border: 1px solid rgba(245,158,11,.35); }
+    .audit-badge--violet { background: rgba(139,92,246,.2);  color: #C4B5FD; border: 1px solid rgba(139,92,246,.35); }
+
+    /* ── Page-nav / sticky anchor strip ── */
+    .audit-page-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--color-gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .audit-page-nav .container {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .audit-page-nav .container::-webkit-scrollbar { display: none; }
+    .audit-page-nav a {
+      display: inline-block;
+      padding: 1rem 1.25rem;
+      font-size: .825rem;
+      font-weight: 600;
+      color: var(--color-text-light);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .audit-page-nav a:hover,
+    .audit-page-nav a.active {
+      color: var(--color-navy);
+      border-bottom-color: var(--color-navy);
+    }
+
+    /* ── About section ── */
+    .audit-about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 768px) { .audit-about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+    .audit-institution-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .625rem;
+    }
+    .audit-institution-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: .75rem 1rem;
+      background: var(--color-gray-50);
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--color-navy);
+      font-size: .9rem;
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+    .audit-institution-list li::before {
+      content: '🏛️';
+      flex-shrink: 0;
+      font-size: .9rem;
+    }
+
+    .why-matters-box {
+      background: linear-gradient(135deg, #EFF6FF 0%, #EEF2FF 100%);
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+    }
+    .why-matters-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      color: var(--color-navy);
+      margin-bottom: 1rem;
+    }
+    .why-matters-box p {
+      font-size: .9rem;
+      line-height: 1.75;
+      color: var(--color-text-light);
+    }
+    .article-pill {
+      display: inline-block;
+      padding: .2rem .6rem;
+      background: #DBEAFE;
+      color: #1D4ED8;
+      border-radius: 4px;
+      font-size: .78rem;
+      font-weight: 700;
+      font-family: var(--font-mono, monospace);
+    }
+
+    /* ── Callouts ── */
+    .callout {
+      display: flex;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-lg);
+      font-size: .9rem;
+      line-height: 1.65;
+    }
+    .callout-icon {
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      margin-top: .05rem;
+    }
+    .callout--warn {
+      background: #FFFBEB;
+      border: 1px solid #FCD34D;
+      color: #78350F;
+    }
+    .callout--warn .callout-icon::after { content: '⚠️'; }
+    .callout--info {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E3A5F;
+    }
+    .callout--info .callout-icon::after { content: 'ℹ️'; }
+    .callout--contribute {
+      background: #F0FDF4;
+      border: 1px solid #86EFAC;
+      color: #14532D;
+    }
+    .callout--contribute .callout-icon::after { content: '🤝'; }
+
+    /* ── Dashboard ── */
+    .dashboard-wrap {
+      background: var(--color-gray-50);
+      padding: 3.5rem 0;
+    }
+
+    .audit-row-heading {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin: 2.75rem 0 1.25rem;
+    }
+    .audit-row-heading:first-of-type { margin-top: 0; }
+    .audit-row-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--color-navy);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .audit-row-heading h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin: 0;
+    }
+    .audit-row-heading .row-tag {
+      margin-left: auto;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .25rem .65rem;
+      border-radius: 100px;
+      background: #E0E7FF;
+      color: #3730A3;
+      white-space: nowrap;
+    }
+
+    /* ── Metric cards ── */
+    .audit-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: .75rem;
+    }
+    @media (max-width: 480px) {
+      .audit-metric-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .audit-metric {
+      background: #fff;
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .audit-metric:hover {
+      box-shadow: 0 6px 24px rgba(10,25,49,.1);
+      transform: translateY(-2px);
+    }
+    .audit-metric::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-navy) 0%, #3B82F6 100%);
+    }
+    .audit-metric--sc  ::before { background: linear-gradient(90deg, #7C3AED 0%, #A78BFA 100%); }
+    .audit-metric--women::before { background: linear-gradient(90deg, #DB2777 0%, #F472B6 100%); }
+    .audit-metric--obc  ::before { background: linear-gradient(90deg, #0369A1 0%, #38BDF8 100%); }
+    .audit-metric--total::before { background: linear-gradient(90deg, #047857 0%, #34D399 100%); }
+
+    /* accent top-bar variants via modifier class on the card itself */
+    .audit-metric.accent-sc    { border-top: 3px solid #7C3AED; }
+    .audit-metric.accent-women { border-top: 3px solid #DB2777; }
+    .audit-metric.accent-obc   { border-top: 3px solid #0369A1; }
+    .audit-metric.accent-total { border-top: 3px solid #047857; }
+
+    .metric-category-tag {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #6B7280;
+      margin-bottom: .1rem;
+    }
+    .metric-label {
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--color-text);
+      line-height: 1.35;
+    }
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: var(--color-gray-300, #D1D5DB);
+      line-height: 1;
+      letter-spacing: -.02em;
+    }
+    .metric-note {
+      font-size: .75rem;
+      color: #9CA3AF;
+      font-style: italic;
+      margin-top: .15rem;
+    }
+    .metric-pending-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .68rem;
+      font-weight: 600;
+      padding: .2rem .55rem;
+      border-radius: 100px;
+      background: #FEF3C7;
+      color: #92400E;
+      width: fit-content;
+      margin-top: .35rem;
+    }
+    .metric-pending-chip::before { content: '⏳'; font-size: .65rem; }
+
+    /* ── Source note bar ── */
+    .source-note-bar {
+      background: #fff;
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--radius-md);
+      padding: .75rem 1rem;
+      font-size: .78rem;
+      color: #6B7280;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .source-note-bar strong { color: var(--color-text); }
+    .source-note-bar span { display: flex; gap: .35rem; align-items: center; }
+    .source-note-bar span::before { content: '·'; color: #D1D5DB; }
+    .source-note-bar span:first-child::before { display: none; }
+
+    /* ── Dashboard divider ── */
+    .dashboard-divider {
+      height: 1px;
+      background: var(--color-gray-200);
+      margin: 1rem 0 0;
+    }
+
+    /* ── Reports empty state ── */
+    .empty-state-lg {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: #fff;
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--radius-xl);
+    }
+    .empty-state-lg .empty-icon-lg {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .empty-state-lg h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--color-navy);
+      margin-bottom: .75rem;
+    }
+    .empty-state-lg p {
+      max-width: 520px;
+      margin: 0 auto;
+      font-size: .925rem;
+      line-height: 1.75;
+      color: var(--color-text-light);
+    }
+
+    /* ── Methodology list ── */
+    .methodology-source-list {
+      list-style: none;
+      padding: 0; margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .625rem;
+    }
+    .methodology-source-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: .875rem 1.1rem;
+      background: #fff;
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--radius-md);
+      font-size: .875rem;
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+    .methodology-source-list li .src-icon {
+      flex-shrink: 0;
+      width: 30px; height: 30px;
+      border-radius: 6px;
+      background: var(--color-sky);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+    }
+
+    /* ── CTA Band (Audit-specific) ── */
+    .audit-cta-band {
+      background: linear-gradient(135deg, var(--color-navy) 0%, #1A3A6B 100%);
+      color: #fff;
+      padding: 4rem 0;
+      text-align: center;
+    }
+    .audit-cta-band h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      margin-bottom: .75rem;
+      color: #fff;
+    }
+    .audit-cta-band p {
+      color: rgba(255,255,255,.75);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+    .audit-cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── Responsive tweaks ── */
+    @media (max-width: 600px) {
+      .audit-hero { padding: 3rem 0 2.5rem; }
+      .audit-metric-grid { gap: .75rem; }
+      .metric-value { font-size: 2.25rem; }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/unique-alc.css">
+  <!-- JSON-LD Report / ScholarlyArticle -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Report",
+    "headline": "Constitutional Representation Audit: Diversity and Access in the Indian Legal System",
+    "datePublished": "2026-01-15",
+    "dateModified": "2026-02-15",
+    "author": {
+      "@type": "Organization",
+      "name": "Ambedkarite Lawyers Collective"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ambedkarite Lawyers Collective",
+      "logo": "https://alc-website-gamma.vercel.app/assets/img/alc-logo.jpg"
+    },
+    "description": "Empirical analysis examining representation and diversity across judicial appointments, appellate bar associations, and state legal academies."
+  }
+  </script>
+  <link rel="icon" type="image/jpeg" href="assets/img/alc-logo.jpg">
+  <link rel="apple-touch-icon" href="assets/img/alc-logo.jpg">
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 AA) -->
+  <a href="#main-content" class="alc-skip-link">Skip to main content</a>
+
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Announcement Bar -->
+  <div class="topbar" role="banner" style="background:#0A1931; color:#fff; font-size:0.78rem; padding:6px 0;">
+    <div class="alc-wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span>⚖️ Anchored in the constitutional vision of Dr. B. R. Ambedkar &bull; Justice Through Law</span>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <a href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%2C%20I%20would%20like%20to%20connect%20regarding%20ALC." target="_blank" rel="noopener" style="color:#86efac; text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="alc-header" role="banner">
+    <div class="alc-header-inner">
+      <a class="alc-brand" aria-label="Ambedkarite Lawyers Collective, Home" href="index.html">
+        <span class="alc-seal"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo" width="48" height="48"></span>
+        <div class="alc-brand-titles">
+          <strong>Ambedkarite Lawyers Collective</strong>
+          <small>Justice Through Law</small>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="alc-nav" id="alc-nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="seek-legal-aid.html">Legal Aid</a>
+        <a href="career.html">Careers &amp; Mentorship</a>
+        <a href="contact.html">Contact</a>
+      
+        <!-- Mobile Drawer CTAs -->
+        <div class="alc-nav-mobile-actions">
+          <a href="join-alc.html" class="alc-btn alc-btn-primary alc-btn-mobile-cta">Apply for Membership</a>
+          <a target="_blank" rel="noopener" class="alc-btn alc-btn-wa-mobile" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" style="vertical-align:middle; margin-right:6px;"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+            Chat on WhatsApp (+91 96514 59549)
+          </a>
+        </div>
+      </nav>
+
+      <!-- Action Group -->
+      <div class="alc-header-actions">
+        <!-- WhatsApp One-Tap Link -->
+        <a target="_blank" rel="noopener" aria-label="WhatsApp Helpline" title="Chat on WhatsApp (+91 96514 59549)" class="alc-wa-btn" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="20" height="20">
+            <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path>
+          </svg>
+        </a>
+
+        <a href="join-alc.html" class="alc-btn alc-btn-primary">Apply for Membership</a>
+
+        <button type="button" class="alc-burger" id="alc-burger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- ════════════════════════════════════════════
+         HERO
+    ════════════════════════════════════════════ -->
+    <section class="audit-hero" aria-labelledby="audit-hero-heading">
+      <div class="container">
+        <div class="audit-hero-eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          Accountability Initiative &bull; Verified Data Only
+        </div>
+        <h1 id="audit-hero-heading">Representation<br><em>Audit</em></h1>
+        <p class="audit-hero-lead">
+          ALC's flagship accountability initiative tracking the representation of SC, ST, OBC and women across India's legal institutions — using verified, sourced data only.
+        </p>
+        <div class="audit-hero-badges" role="list" aria-label="Institutions tracked">
+          <span class="audit-badge audit-badge--blue" role="listitem">⚖️ Supreme &amp; High Courts</span>
+          <span class="audit-badge audit-badge--violet" role="listitem">📋 Bar Councils</span>
+          <span class="audit-badge audit-badge--amber" role="listitem">🎓 National Law Universities</span>
+          <span class="audit-badge audit-badge--blue" role="listitem">🏛️ Central Legal Departments</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── In-page anchor nav ── -->
+    <nav class="audit-page-nav" aria-label="Representation Audit sections">
+      <div class="container">
+        <a href="#about-audit">About the Audit</a>
+        <a href="#dashboard">Live Dashboard</a>
+        <a href="#reports">Annual Reports</a>
+        <a href="#institutional">Representations</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#contribute">Contribute Data</a>
+      </div>
+    </nav>
+
+    <!-- ════════════════════════════════════════════
+         A. ABOUT THE REPRESENTATION AUDIT
+    ════════════════════════════════════════════ -->
+    <section id="about-audit" class="section" aria-labelledby="about-audit-heading">
+      <div class="container">
+        <div class="section-label">About the Audit</div>
+        <h2 class="section-title" id="about-audit-heading">What ALC's Representation Audit Tracks</h2>
+
+        <div class="audit-about-grid">
+          <!-- Left: Purpose + institution list -->
+          <div>
+            <p style="color:var(--color-text-light); line-height:1.75; margin-bottom:1.5rem;">
+              ALC's Representation Audit tracks and publishes <strong>verified data</strong> on the representation of Scheduled Castes (SC), Scheduled Tribes (ST), Other Backward Classes (OBC), and women in India's legal institutions. All published figures are independently sourced, methodology-documented, and accompanied by year and disaggregation details.
+            </p>
+
+            <h3 style="font-family:var(--font-serif); font-size:1rem; font-weight:700; color:var(--color-navy); margin-bottom:.875rem;">Institutions Under Audit</h3>
+            <ul class="audit-institution-list" aria-label="Institutions tracked by the Representation Audit">
+              <li>Supreme Court of India — judges and officers</li>
+              <li>High Courts across India — judges (all 25 High Courts)</li>
+              <li>Bar Council of India — members and elected officers</li>
+              <li>State Bar Councils — members and leadership</li>
+              <li>National Law Universities and law school faculty</li>
+              <li>Central Government legal departments and law officers</li>
+            </ul>
+          </div>
+
+          <!-- Right: Why it matters -->
+          <div>
+            <div class="why-matters-box">
+              <h3>Why This Audit Matters</h3>
+              <p>
+                Constitutional guarantees of equality under
+                <span class="article-pill">Art. 14</span>,
+                <span class="article-pill">Art. 15</span> and
+                <span class="article-pill">Art. 16</span>
+                and Dr. Ambedkar's vision of a just society require that institutions themselves reflect the diversity of India.
+              </p>
+              <p style="margin-top:1rem;">
+                Under-representation in the judiciary, Bar Councils, and legal academia is not incidental — it is a structural issue. Without documented data, structural exclusion remains invisible and unaddressed. ALC's Representation Audit exists to make the invisible visible, and to hold institutions accountable with evidence.
+              </p>
+              <p style="margin-top:1rem;">
+                By publishing only verified, sourced data, ALC ensures that every figure published can be independently checked, challenged, and built upon by researchers, advocates, and policymakers.
+              </p>
+            </div>
+
+            <blockquote style="margin:1.5rem 0 0; padding:1.25rem 1.5rem; border-left:4px solid var(--color-navy); background:var(--color-sky); border-radius:0 var(--radius-md) var(--radius-md) 0; font-family:var(--font-serif); font-size:1rem; font-style:italic; color:var(--color-navy); line-height:1.6;">
+              "Representation is not a favour — it is a constitutional obligation."
+              <footer style="margin-top:.5rem; font-size:.8rem; font-weight:600; font-style:normal; color:var(--color-text-light);">— ALC Representation Audit Charter</footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         B. LIVE DASHBOARD
+    ════════════════════════════════════════════ -->
+    <section id="dashboard" class="dashboard-wrap" aria-labelledby="dashboard-heading">
+      <div class="container">
+        <div class="section-label">Live Dashboard</div>
+        <h2 class="section-title" id="dashboard-heading">Representation Data Dashboard</h2>
+        <p style="color:var(--color-text-light); max-width:650px; line-height:1.75; margin-bottom:2rem;">
+          The dashboard below is ALC's live institutional representation tracker. All metric cells are currently awaiting verified, sourced data. Figures will be published only when independently validated.
+        </p>
+
+        <!-- Data forthcoming callout -->
+        <div class="callout callout--warn" role="alert" aria-live="polite">
+          <span class="callout-icon" aria-hidden="true"></span>
+          <div>
+            <strong>Data forthcoming.</strong> All metrics on this page will be populated only when independently verified, sourced, and methodology-documented figures are obtained. ALC does not publish estimated, calculated, or extrapolated statistics. When data is published, every figure will carry a <strong>year</strong>, <strong>source</strong>, <strong>methodology note</strong>, and <strong>disaggregation details</strong>.
+          </div>
+        </div>
+
+        <!-- ── ROW 1: Supreme Court ── -->
+        <div class="audit-row-heading">
+          <div class="audit-row-icon" aria-hidden="true">⚖️</div>
+          <h3 id="dash-sc-heading">Supreme Court of India</h3>
+          <span class="row-tag" aria-label="Data status">Awaiting Data</span>
+        </div>
+
+        <div class="audit-metric-grid" role="list" aria-labelledby="dash-sc-heading">
+          <article class="audit-metric accent-sc" role="listitem">
+            <div class="metric-category-tag">SC / ST</div>
+            <div class="metric-label">SC/ST Judges (of total)</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+          <article class="audit-metric accent-women" role="listitem">
+            <div class="metric-category-tag">Women</div>
+            <div class="metric-label">Women Judges (of total)</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+          <article class="audit-metric accent-obc" role="listitem">
+            <div class="metric-category-tag">OBC</div>
+            <div class="metric-label">OBC Judges (of total)</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+          <article class="audit-metric accent-total" role="listitem">
+            <div class="metric-category-tag">Total Bench</div>
+            <div class="metric-label">Total Judges (sanctioned strength)</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+        </div>
+
+        <div class="source-note-bar" aria-label="Data source information for Supreme Court row">
+          <span><strong>Source:</strong> Awaiting official data / parliamentary reply / RTI response</span>
+          <span><strong>Year:</strong> —</span>
+          <span><strong>Methodology:</strong> —</span>
+        </div>
+
+        <div class="dashboard-divider"></div>
+
+        <!-- ── ROW 2: High Courts ── -->
+        <div class="audit-row-heading">
+          <div class="audit-row-icon" aria-hidden="true">🏛️</div>
+          <h3 id="dash-hc-heading">High Courts (Aggregate — All 25 High Courts)</h3>
+          <span class="row-tag" aria-label="Data status">Awaiting Data</span>
+        </div>
+
+        <div class="audit-metric-grid" role="list" aria-labelledby="dash-hc-heading">
+          <article class="audit-metric accent-sc" role="listitem">
+            <div class="metric-category-tag">SC / ST</div>
+            <div class="metric-label">SC/ST Judges</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+          <article class="audit-metric accent-women" role="listitem">
+            <div class="metric-category-tag">Women</div>
+            <div class="metric-label">Women Judges</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+          <article class="audit-metric accent-obc" role="listitem">
+            <div class="metric-category-tag">OBC</div>
+            <div class="metric-label">OBC Judges</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+          <article class="audit-metric accent-total" role="listitem">
+            <div class="metric-category-tag">Total Bench</div>
+            <div class="metric-label">Total Judges (all High Courts)</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+        </div>
+
+        <div class="source-note-bar" aria-label="Data source information for High Courts row">
+          <span><strong>Source:</strong> Awaiting official data / parliamentary reply / RTI response</span>
+          <span><strong>Year:</strong> —</span>
+          <span><strong>Methodology:</strong> —</span>
+        </div>
+
+        <div class="dashboard-divider"></div>
+
+        <!-- ── ROW 3: Bar Council of India ── -->
+        <div class="audit-row-heading">
+          <div class="audit-row-icon" aria-hidden="true">📋</div>
+          <h3 id="dash-bci-heading">Bar Council of India</h3>
+          <span class="row-tag" aria-label="Data status">Awaiting Data</span>
+        </div>
+
+        <div class="audit-metric-grid" role="list" aria-labelledby="dash-bci-heading">
+          <article class="audit-metric accent-sc" role="listitem">
+            <div class="metric-category-tag">SC / ST</div>
+            <div class="metric-label">SC/ST Members</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+          <article class="audit-metric accent-women" role="listitem">
+            <div class="metric-category-tag">Women</div>
+            <div class="metric-label">Women Members</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+          <article class="audit-metric accent-total" role="listitem">
+            <div class="metric-category-tag">Total Membership</div>
+            <div class="metric-label">Total Members</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+        </div>
+
+        <div class="source-note-bar" aria-label="Data source information for Bar Council row">
+          <span><strong>Source:</strong> Awaiting official BCI publication / RTI response</span>
+          <span><strong>Year:</strong> —</span>
+          <span><strong>Methodology:</strong> —</span>
+        </div>
+
+        <div class="dashboard-divider"></div>
+
+        <!-- ── ROW 4: National Law Universities ── -->
+        <div class="audit-row-heading">
+          <div class="audit-row-icon" aria-hidden="true">🎓</div>
+          <h3 id="dash-nlu-heading">National Law Universities — Faculty</h3>
+          <span class="row-tag" aria-label="Data status">Awaiting Data</span>
+        </div>
+
+        <div class="audit-metric-grid" role="list" aria-labelledby="dash-nlu-heading">
+          <article class="audit-metric accent-sc" role="listitem">
+            <div class="metric-category-tag">SC / ST</div>
+            <div class="metric-label">SC/ST Faculty</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+          <article class="audit-metric accent-women" role="listitem">
+            <div class="metric-category-tag">Women</div>
+            <div class="metric-label">Women Faculty</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+          <article class="audit-metric accent-total" role="listitem">
+            <div class="metric-category-tag">Total Faculty</div>
+            <div class="metric-label">Total Faculty (all NLUs)</div>
+            <div class="metric-value" aria-label="Data not yet available">—</div>
+            <div class="metric-note">Data forthcoming</div>
+            <div class="metric-pending-chip">Awaiting verified data</div>
+          </article>
+        </div>
+
+        <div class="source-note-bar" aria-label="Data source information for NLU row">
+          <span><strong>Source:</strong> Awaiting NLU annual reports / RTI response / academic research</span>
+          <span><strong>Year:</strong> —</span>
+          <span><strong>Methodology:</strong> —</span>
+        </div>
+
+      </div><!-- /.container -->
+    </section><!-- /#dashboard -->
+
+    <!-- ════════════════════════════════════════════
+         C. ANNUAL AUDIT REPORTS
+    ════════════════════════════════════════════ -->
+    <section id="reports" class="section" aria-labelledby="reports-heading">
+      <div class="container">
+        <div class="section-label">Annual Reports</div>
+        <h2 class="section-title" id="reports-heading">Annual Audit Reports</h2>
+        <p style="color:var(--color-text-light); max-width:620px; line-height:1.75; margin-bottom:2rem;">
+          ALC's annual representation audit reports are comprehensive documents that include data sources, methodology, known limitations, and year-on-year comparisons where data allows.
+        </p>
+
+        <div class="empty-state-lg" role="status" aria-live="polite">
+          <span class="empty-icon-lg" aria-hidden="true">📊</span>
+          <h3>Audit Reports Coming Soon</h3>
+          <p>
+            ALC's annual representation audit reports will be published here in PDF format, including data sources, methodology, limitations, and year-on-year comparisons. <strong>No reports have been published yet.</strong> When published, all reports will be freely available and openly licensed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         D. INSTITUTIONAL REPRESENTATIONS
+    ════════════════════════════════════════════ -->
+    <section id="institutional" class="section" style="background:var(--color-gray-50);" aria-labelledby="institutional-heading">
+      <div class="container">
+        <div class="section-label">Institutional Representations</div>
+        <h2 class="section-title" id="institutional-heading">Formal Representations &amp; Submissions</h2>
+
+        <div class="audit-about-grid" style="margin-bottom:2rem;">
+          <div>
+            <p style="color:var(--color-text-light); line-height:1.75; margin-bottom:1.25rem;">
+              ALC makes formal written representations to constitutional and statutory bodies on matters of representation, diversity, and inclusion in the legal profession. These include:
+            </p>
+            <ul class="audit-institution-list">
+              <li>The Supreme Court Collegium — on judicial appointments and diversity</li>
+              <li>Bar Council of India — on membership data transparency and reserved representation</li>
+              <li>State Bar Councils — on local representation and diversity measures</li>
+              <li>Parliamentary Standing Committees — on law and justice matters</li>
+              <li>National Law University Governance Boards — on faculty diversity</li>
+            </ul>
+          </div>
+          <div>
+            <p style="color:var(--color-text-light); line-height:1.75;">
+              All formal representations made by ALC, together with any responses or outcomes received, will be documented and published here as part of ALC's commitment to transparency and accountability. This record will include the date, addressee, subject matter, and outcome of each representation.
+            </p>
+          </div>
+        </div>
+
+        <div class="empty-state-lg" role="status" aria-live="polite">
+          <span class="empty-icon-lg" aria-hidden="true">📋</span>
+          <h3>Representations Record Coming Soon</h3>
+          <p>
+            ALC's record of formal representations and their outcomes will be published here as representations are made. This register will be updated on a rolling basis and serve as a public accountability record.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         E. DATA SOURCES & METHODOLOGY
+    ════════════════════════════════════════════ -->
+    <section id="sources" class="section" aria-labelledby="sources-heading">
+      <div class="container">
+        <div class="section-label">Data Sources &amp; Methodology</div>
+        <h2 class="section-title" id="sources-heading">How ALC Sources Its Data</h2>
+        <p style="color:var(--color-text-light); max-width:650px; line-height:1.75; margin-bottom:2rem;">
+          ALC is committed to data integrity. All representation figures published will be drawn exclusively from authoritative, verifiable sources. No estimates, extrapolations, or calculated figures are published.
+        </p>
+
+        <ul class="methodology-source-list" aria-label="Authoritative data sources used by ALC">
+          <li>
+            <span class="src-icon" aria-hidden="true">🏛️</span>
+            <div>
+              <strong>Lok Sabha &amp; Rajya Sabha Questions and Answers</strong><br>
+              <span style="font-size:.825rem; color:var(--color-text-light);">Publicly available parliamentary question-and-answer records on judicial and legal appointments, Bar Council composition, and law university staffing.</span>
+            </div>
+          </li>
+          <li>
+            <span class="src-icon" aria-hidden="true">📄</span>
+            <div>
+              <strong>RTI (Right to Information) Applications</strong><br>
+              <span style="font-size:.825rem; color:var(--color-text-light);">ALC files RTI applications with the Supreme Court, High Courts, Bar Councils, and law universities to obtain primary representation data not otherwise publicly disclosed.</span>
+            </div>
+          </li>
+          <li>
+            <span class="src-icon" aria-hidden="true">📋</span>
+            <div>
+              <strong>Official Bar Council Publications</strong><br>
+              <span style="font-size:.825rem; color:var(--color-text-light);">Annual reports, election results, and membership statistics published by the Bar Council of India and State Bar Councils.</span>
+            </div>
+          </li>
+          <li>
+            <span class="src-icon" aria-hidden="true">📊</span>
+            <div>
+              <strong>National Judicial Data Grid (NJDG)</strong><br>
+              <span style="font-size:.825rem; color:var(--color-text-light);">The NJDG provides publicly accessible data on judicial strength, vacancies, and pendency across courts.</span>
+            </div>
+          </li>
+          <li>
+            <span class="src-icon" aria-hidden="true">📑</span>
+            <div>
+              <strong>Annual Reports of High Courts and the Supreme Court</strong><br>
+              <span style="font-size:.825rem; color:var(--color-text-light);">Institutional annual reports, where published, that include staffing and composition data.</span>
+            </div>
+          </li>
+          <li>
+            <span class="src-icon" aria-hidden="true">🔬</span>
+            <div>
+              <strong>Academic Research Papers (with full citation)</strong><br>
+              <span style="font-size:.825rem; color:var(--color-text-light);">Peer-reviewed and credible academic research on judicial and legal institution diversity, cited with full bibliographic information and cross-checked against primary sources wherever possible.</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="callout callout--info" style="margin-top:2rem;">
+          <span class="callout-icon" aria-hidden="true"></span>
+          <div>
+            <strong>Have relevant data?</strong> If you have access to authoritative, sourced data on judicial or legal representation in India — including RTI responses, parliamentary replies, or institutional reports — please <a href="contact.html">contact ALC</a>. All data submissions are reviewed for source, methodology, and verifiability before publication. ALC does not publish unverified or anecdotal figures.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         F. CONTRIBUTE DATA
+    ════════════════════════════════════════════ -->
+    <section id="contribute" class="section" style="background:var(--color-gray-50);" aria-labelledby="contribute-heading">
+      <div class="container">
+        <div class="section-label">Contribute</div>
+        <h2 class="section-title" id="contribute-heading">Contribute Verified Data to the Audit</h2>
+
+        <div style="max-width:720px;">
+          <p style="color:var(--color-text-light); line-height:1.75; margin-bottom:1.5rem;">
+            ALC's Representation Audit depends on collaboration with researchers, journalists, parliamentary researchers, and advocates who have access to primary, authoritative data on legal institution representation.
+          </p>
+
+          <div class="callout callout--contribute">
+            <span class="callout-icon" aria-hidden="true"></span>
+            <div>
+              <strong>Researchers, parliamentary researchers, journalists and advocates</strong> with verified representation data are invited to contribute to ALC's audit. All submitted data must be:
+              <ul style="margin:.75rem 0 0 1rem; padding:0; list-style:disc; display:flex; flex-direction:column; gap:.35rem; font-size:.875rem;">
+                <li>From an authoritative, identifiable source (parliamentary record, RTI response, official publication, peer-reviewed research)</li>
+                <li>Verifiable independently</li>
+                <li>Accompanied by a clear methodology note explaining how figures were compiled</li>
+                <li>Free of estimated, extrapolated, or calculated statistics not directly stated in the source</li>
+              </ul>
+              <p style="margin-top:1rem;">
+                <a href="contact.html" class="btn btn-outline-blue btn-sm">Contact ALC to Contribute Data</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         G. CTA — Support the Representation Audit
+    ════════════════════════════════════════════ -->
+    <div class="audit-cta-band">
+      <div class="container">
+        <div class="section-label" style="color:rgba(255,255,255,.5); text-align:center; margin-bottom:.75rem;">Support the Work</div>
+        <h2>Support the Representation Audit</h2>
+        <p>
+          The Representation Audit is ALC's most significant long-term accountability project. Join ALC to support the work, receive updates when data is published, and contribute to building a more representative legal profession.
+        </p>
+        <div class="audit-cta-actions">
+          <a href="join-alc.html" class="btn btn-primary btn-lg">Join ALC</a>
+          <a href="contact.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,.4); color:#fff;">Contact Us</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+    <!-- ── Clean Minimal Footer ── -->
+  <footer class="alc-footer" role="contentinfo" style="margin-top:60px; padding:36px 0 24px; border-top:2px solid var(--alc-ink); background:#fff;">
+    <div class="alc-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="alc-seal" style="width:36px; height:36px;"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo" width="48" height="48"></span>
+          <strong style="font-family:var(--font-editorial); font-size:1.05rem;">Ambedkarite Lawyers Collective</strong>
+          <span style="color:var(--alc-muted); font-size:0.85rem;">&bull; Justice Through Law</span>
+        </div>
+        <div style="display:flex; gap:18px; font-size:0.88rem;">
+          <a href="mailto:connectwithalc@gmail.com" style="color:var(--alc-ink); text-decoration:none; font-weight:600;">connectwithalc@gmail.com</a>
+          <a href="https://wa.me/919651459549" target="_blank" rel="noopener" style="color:var(--alc-green); text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+        </div>
+      </div>
+
+      <div class="alc-legal-bar" style="border-top:1px solid var(--alc-line); padding-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--alc-muted);">
+        <span>&copy; 2026 Ambedkarite Lawyers Collective. Founded by Adv. Sushant Inderjeet Singh.</span>
+        <div class="alc-legal-links" style="display:flex; flex-wrap:wrap; gap:12px 18px;">
+          <a href="about.html" style="color:var(--alc-muted); text-decoration:none;">About</a>
+          <a href="seek-legal-aid.html" style="color:var(--alc-muted); text-decoration:none;">Legal Aid</a>
+          <a href="career.html" style="color:var(--alc-muted); text-decoration:none;">Careers</a>
+          <a href="privacy.html" style="color:var(--alc-muted); text-decoration:none;">Privacy</a>
+          <a href="terms.html" style="color:var(--alc-muted); text-decoration:none;">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="assets/js/main.js" defer></script>
+
+  <script>
+    // ── Active in-page nav highlight on scroll ──
+    (function () {
+      const navLinks = document.querySelectorAll('.audit-page-nav a');
+      const sections = Array.from(navLinks).map(a => {
+        const id = a.getAttribute('href').slice(1);
+        return document.getElementById(id);
+      }).filter(Boolean);
+
+      function onScroll() {
+        let current = sections[0];
+        sections.forEach(sec => {
+          if (window.scrollY >= sec.offsetTop - 120) current = sec;
+        });
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+  <script src="assets/js/dynamic-content.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "alc-website",
+  "version": "1.0.0",
+  "description": "**Public website for the Ambedkarite Lawyers Collective (ALC).**",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}

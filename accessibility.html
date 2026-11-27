@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ALC's Accessibility Statement — our commitment to making this website accessible to everyone, including people with disabilities.">
+  <meta name="theme-color" content="#0A1931">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Accessibility Statement — ALC">
+  <meta property="og:description" content="ALC is committed to making this website accessible to everyone, including people with disabilities.">
+  <meta property="og:url" content="https://alc.org.in/accessibility.html">
+  <meta property="og:site_name" content="ALC">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <title>Accessibility Statement — Ambedkarite Lawyers Collective</title>
+  <link rel="canonical" href="https://alc-website-gamma.vercel.app/accessibility.html">
+
+
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--color-navy) 0%, #0d2347 100%);
+      color: #fff;
+      padding: 5rem 0 4rem;
+      text-align: center;
+    }
+    .page-hero .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-gold, #C9A84C);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .page-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .page-hero .lead {
+      font-size: 1.125rem;
+      color: rgba(255,255,255,0.80);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid;
+      border-radius: 0 var(--radius-md, 8px) var(--radius-md, 8px) 0;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+    .callout-warn {
+      border-color: #D97706;
+      background: #FFFBEB;
+      color: #78350F;
+    }
+    .callout-warn strong { color: #92400E; }
+    .callout-info {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #1E3A5F;
+    }
+    .callout-info strong { color: #1D4ED8; }
+    .callout-success {
+      border-color: #059669;
+      background: #ECFDF5;
+      color: #064E3B;
+    }
+    .callout-success strong { color: #065F46; }
+
+    /* Content layout */
+    .policy-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      align-items: start;
+      padding: 3.5rem 0;
+    }
+    @media (max-width: 768px) {
+      .policy-layout {
+        grid-template-columns: 1fr;
+      }
+      .policy-toc { display: none; }
+    }
+    .policy-toc {
+      position: sticky;
+      top: 5rem;
+      background: var(--color-gray-50, #F8FAFC);
+      border: 1px solid var(--color-gray-200, #E2E8F0);
+      border-radius: var(--radius-lg, 12px);
+      padding: 1.25rem;
+    }
+    .policy-toc h2 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-blue, #2563EB);
+      margin-bottom: 0.75rem;
+    }
+    .policy-toc ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .policy-toc li { margin-bottom: 0.4rem; }
+    .policy-toc a {
+      font-size: 0.8125rem;
+      color: var(--color-text-light, #64748B);
+      text-decoration: none;
+      line-height: 1.4;
+      display: block;
+    }
+    .policy-toc a:hover { color: var(--color-blue, #2563EB); }
+
+    .policy-body h2 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--color-navy);
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 2px solid var(--color-gray-200, #E2E8F0);
+    }
+    .policy-body h2:first-of-type { margin-top: 0; border-top: none; padding-top: 0; }
+    .policy-body p {
+      color: var(--color-text-light, #64748B);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .policy-body ul, .policy-body ol {
+      color: var(--color-text-light, #64748B);
+      line-height: 1.8;
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .policy-body li { margin-bottom: 0.4rem; }
+
+    /* Measures grid */
+    .measures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .measure-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--color-gray-50, #F8FAFC);
+      border: 1px solid var(--color-gray-200, #E2E8F0);
+      border-radius: var(--radius-md, 8px);
+      padding: 0.875rem 1rem;
+    }
+    .measure-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .measure-text {
+      font-size: 0.875rem;
+      color: var(--color-text, #1E293B);
+      line-height: 1.5;
+    }
+
+    /* WCAG badge */
+    .wcag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ECFDF5;
+      border: 1.5px solid #6EE7B7;
+      border-radius: var(--radius-md, 8px);
+      padding: 0.6rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #064E3B;
+      margin-bottom: 1.5rem;
+    }
+    .wcag-badge .badge-label { font-size: 0.75rem; font-weight: 400; color: #065F46; }
+
+    .policy-meta {
+      background: var(--color-gray-50, #F8FAFC);
+      border-radius: var(--radius-lg, 12px);
+      padding: 1.25rem 1.5rem;
+      margin-top: 2.5rem;
+      font-size: 0.9rem;
+      color: var(--color-text-light, #64748B);
+      border: 1px solid var(--color-gray-200, #E2E8F0);
+    }
+    .policy-meta strong { color: var(--color-navy); }
+    .pending-badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.1em 0.5em;
+      font-style: normal;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/unique-alc.css">
+  <!-- JSON-LD WebPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Accessibility Statement — Ambedkarite Lawyers Collective",
+    "url": "https://alc-website-gamma.vercel.app/accessibility.html",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ambedkarite Lawyers Collective",
+      "url": "https://alc-website-gamma.vercel.app"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/jpeg" href="assets/img/alc-logo.jpg">
+  <link rel="apple-touch-icon" href="assets/img/alc-logo.jpg">
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 AA) -->
+  <a href="#main-content" class="alc-skip-link">Skip to main content</a>
+
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Announcement Bar -->
+  <div class="topbar" role="banner" style="background:#0A1931; color:#fff; font-size:0.78rem; padding:6px 0;">
+    <div class="alc-wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span>⚖️ Anchored in the constitutional vision of Dr. B. R. Ambedkar &bull; Justice Through Law</span>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <a href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%2C%20I%20would%20like%20to%20connect%20regarding%20ALC." target="_blank" rel="noopener" style="color:#86efac; text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="alc-header" role="banner">
+    <div class="alc-header-inner">
+      <a class="alc-brand" aria-label="Ambedkarite Lawyers Collective, Home" href="index.html">
+        <span class="alc-seal"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo" width="48" height="48"></span>
+        <div class="alc-brand-titles">
+          <strong>Ambedkarite Lawyers Collective</strong>
+          <small>Justice Through Law</small>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="alc-nav" id="alc-nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="seek-legal-aid.html">Legal Aid</a>
+        <a href="career.html">Careers &amp; Mentorship</a>
+        <a href="contact.html">Contact</a>
+      
+        <!-- Mobile Drawer CTAs -->
+        <div class="alc-nav-mobile-actions">
+          <a href="join-alc.html" class="alc-btn alc-btn-primary alc-btn-mobile-cta">Apply for Membership</a>
+          <a target="_blank" rel="noopener" class="alc-btn alc-btn-wa-mobile" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" style="vertical-align:middle; margin-right:6px;"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+            Chat on WhatsApp (+91 96514 59549)
+          </a>
+        </div>
+      </nav>
+
+      <!-- Action Group -->
+      <div class="alc-header-actions">
+        <!-- WhatsApp One-Tap Link -->
+        <a target="_blank" rel="noopener" aria-label="WhatsApp Helpline" title="Chat on WhatsApp (+91 96514 59549)" class="alc-wa-btn" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="20" height="20">
+            <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path>
+          </svg>
+        </a>
+
+        <a href="join-alc.html" class="alc-btn alc-btn-primary">Apply for Membership</a>
+
+        <button type="button" class="alc-burger" id="alc-burger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="page-heading">
+      <div class="container">
+        <div class="hero-eyebrow"><span>&#9670;</span> Inclusive Design</div>
+        <h1 id="page-heading">Accessibility Statement</h1>
+        <p class="lead">ALC is committed to making this website accessible to everyone, including people with disabilities.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="policy-layout">
+
+        <!-- Table of Contents -->
+        <aside class="policy-toc" aria-label="Accessibility statement contents">
+          <h2>Contents</h2>
+          <ol>
+            <li><a href="#standard">Standard &amp; Target</a></li>
+            <li><a href="#measures">Measures Taken</a></li>
+            <li><a href="#known-issues">Known Issues</a></li>
+            <li><a href="#feedback">Feedback &amp; Contact</a></li>
+            <li><a href="#third-party">Third-Party Content</a></li>
+          </ol>
+        </aside>
+
+        <!-- Statement Body -->
+        <article class="policy-body">
+
+          <h2 id="standard">1. Conformance Standard &amp; Target</h2>
+
+          <div class="wcag-badge" role="note" aria-label="WCAG 2.2 Level AA target">
+            <span aria-hidden="true">✓</span>
+            <span>Target: WCAG 2.2 Level AA</span>
+            <span class="badge-label">— Web Content Accessibility Guidelines</span>
+          </div>
+
+          <p>
+            This website aims to conform to the <strong>Web Content Accessibility Guidelines (WCAG) 2.2 Level AA</strong>. WCAG defines requirements for making web content more accessible to people with disabilities, including visual, auditory, physical, speech, cognitive, language, learning, and neurological disabilities.
+          </p>
+          <p>
+            ALC views accessibility not merely as a compliance requirement but as a core value. The legal profession should be accessible to all — and so should information about ALC and the resources it provides.
+          </p>
+
+          <h2 id="measures">2. Measures Taken</h2>
+          <p>The following accessibility features have been implemented in the design and development of this website:</p>
+
+          <div class="measures-grid" role="list">
+            <div class="measure-item" role="listitem">
+              <div class="measure-icon" aria-hidden="true">🧱</div>
+              <div class="measure-text"><strong>Semantic HTML5</strong> — Structural elements including <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>, <code>section</code>, and <code>article</code> are used throughout.</div>
+            </div>
+            <div class="measure-item" role="listitem">
+              <div class="measure-icon" aria-hidden="true">🖼️</div>
+              <div class="measure-text"><strong>Descriptive alt text</strong> — All meaningful images carry descriptive alternative text. Decorative images use <code>aria-hidden="true"</code>.</div>
+            </div>
+            <div class="measure-item" role="listitem">
+              <div class="measure-icon" aria-hidden="true">⌨️</div>
+              <div class="measure-text"><strong>Keyboard navigation</strong> — All interactive elements are reachable and operable by keyboard. Visible focus indicators are styled for clarity.</div>
+            </div>
+            <div class="measure-item" role="listitem">
+              <div class="measure-icon" aria-hidden="true">🎨</div>
+              <div class="measure-text"><strong>Colour contrast</strong> — Body text meets a minimum contrast ratio of 4.5:1 against its background. Larger text meets 3:1 as per WCAG AA.</div>
+            </div>
+            <div class="measure-item" role="listitem">
+              <div class="measure-icon" aria-hidden="true">📱</div>
+              <div class="measure-text"><strong>Responsive design</strong> — The layout is usable on screens from 360px wide upwards, adapting gracefully to different viewport sizes and orientations.</div>
+            </div>
+            <div class="measure-item" role="listitem">
+              <div class="measure-icon" aria-hidden="true">✨</div>
+              <div class="measure-text"><strong>Reduced motion</strong> — Animations respect the <code>prefers-reduced-motion</code> media query. Users who have enabled reduced motion on their device will see minimal animation.</div>
+            </div>
+            <div class="measure-item" role="listitem">
+              <div class="measure-icon" aria-hidden="true">🔗</div>
+              <div class="measure-text"><strong>Skip navigation link</strong> — A "Skip to main content" link is the first focusable element on each page, allowing keyboard users to bypass repeated navigation.</div>
+            </div>
+            <div class="measure-item" role="listitem">
+              <div class="measure-icon" aria-hidden="true">🏷️</div>
+              <div class="measure-text"><strong>ARIA labels and roles</strong> — ARIA attributes are used where native HTML semantics are insufficient, including landmark roles, expanded state on menus, and labelled regions.</div>
+            </div>
+            <div class="measure-item" role="listitem">
+              <div class="measure-icon" aria-hidden="true">📋</div>
+              <div class="measure-text"><strong>Labelled form controls</strong> — All form inputs have programmatically associated <code>&lt;label&gt;</code> elements. Required fields are clearly indicated in both text and code.</div>
+            </div>
+            <div class="measure-item" role="listitem">
+              <div class="measure-icon" aria-hidden="true">⏱️</div>
+              <div class="measure-text"><strong>No time-limited content</strong> — This website does not contain content with time limits or session timeouts in Phase 1.</div>
+            </div>
+            <div class="measure-item" role="listitem">
+              <div class="measure-icon" aria-hidden="true">📐</div>
+              <div class="measure-text"><strong>Logical heading order</strong> — Headings follow a consistent hierarchy (h1 → h2 → h3) on every page, enabling efficient navigation with screen readers.</div>
+            </div>
+          </div>
+
+          <h2 id="known-issues">3. Known Issues / Limitations</h2>
+
+          <div class="callout callout-warn" role="note" aria-label="Accessibility feedback">
+            <strong>⚠ Found an issue?</strong> If you experience any accessibility barriers on this site, please <a href="contact.html" style="color:inherit; font-weight:600;">contact ALC</a> and we will work to address them promptly. Accessibility feedback is treated as a priority.
+          </div>
+
+          <p>
+            We are not aware of any significant accessibility barriers in the current version of this website. As new content, features, and functionality are added (such as a membership portal, event booking, or interactive tools), we will conduct accessibility reviews at each stage.
+          </p>
+          <p>
+            Embedded third-party content (such as video, maps, or social media widgets, if added in future) may present additional accessibility considerations. We will document any known limitations here as they are identified.
+          </p>
+
+          <h2 id="feedback">4. Feedback and Contact</h2>
+          <p>
+            We welcome feedback on the accessibility of this website. If you encounter a barrier or have a suggestion, please contact ALC via the <a href="contact.html">Contact page</a>. When reporting an accessibility issue, it helps us to know:
+          </p>
+          <ol>
+            <li>The <strong>page or feature</strong> where you experienced the issue (URL or description);</li>
+            <li>The <strong>assistive technology</strong> and browser you are using (e.g. NVDA with Firefox, VoiceOver with Safari on iOS);</li>
+            <li><strong>What you expected to happen</strong> and <strong>what actually happened</strong>.</li>
+          </ol>
+          <p>
+            We aim to acknowledge accessibility feedback within 5 business days and to provide a substantive response or interim workaround within a reasonable time.
+          </p>
+
+          <h2 id="third-party">5. Third-Party Content</h2>
+          <p>
+            External links on this website lead to third-party sites and resources that are outside ALC's control. We cannot guarantee the accessibility of linked external content. Where we link to external resources, we try to indicate when content may not meet accessibility standards.
+          </p>
+          <p>
+            If you find that a resource we link to is inaccessible and you need an alternative format, please contact us and we will endeavour to assist.
+          </p>
+
+          <div class="policy-meta" role="note">
+            <strong>Last Reviewed:</strong> <em class="pending-badge">[DATE — PENDING]</em><br>
+            <strong>Prepared by:</strong> ALC Web Team<br>
+            <strong>Standard:</strong> WCAG 2.2 Level AA (target)
+          </div>
+
+        </article>
+      </div>
+    </div>
+
+  </main>
+
+    <!-- ── Clean Minimal Footer ── -->
+  <footer class="alc-footer" role="contentinfo" style="margin-top:60px; padding:36px 0 24px; border-top:2px solid var(--alc-ink); background:#fff;">
+    <div class="alc-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="alc-seal" style="width:36px; height:36px;"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo" width="48" height="48"></span>
+          <strong style="font-family:var(--font-editorial); font-size:1.05rem;">Ambedkarite Lawyers Collective</strong>
+          <span style="color:var(--alc-muted); font-size:0.85rem;">&bull; Justice Through Law</span>
+        </div>
+        <div style="display:flex; gap:18px; font-size:0.88rem;">
+          <a href="mailto:connectwithalc@gmail.com" style="color:var(--alc-ink); text-decoration:none; font-weight:600;">connectwithalc@gmail.com</a>
+          <a href="https://wa.me/919651459549" target="_blank" rel="noopener" style="color:var(--alc-green); text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+        </div>
+      </div>
+
+      <div class="alc-legal-bar" style="border-top:1px solid var(--alc-line); padding-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--alc-muted);">
+        <span>&copy; 2026 Ambedkarite Lawyers Collective. Founded by Adv. Sushant Inderjeet Singh.</span>
+        <div class="alc-legal-links" style="display:flex; flex-wrap:wrap; gap:12px 18px;">
+          
+          <a href="about.html" style="color:var(--alc-muted); text-decoration:none;">About</a>
+          <a href="seek-legal-aid.html" style="color:var(--alc-muted); text-decoration:none;">Legal Aid</a>
+          <a href="career.html" style="color:var(--alc-muted); text-decoration:none;">Careers</a>
+          <a href="privacy.html" style="color:var(--alc-muted); text-decoration:none;">Privacy</a>
+          <a href="terms.html" style="color:var(--alc-muted); text-decoration:none;">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/dynamic-content.js"></script>
+</body>
+</html>

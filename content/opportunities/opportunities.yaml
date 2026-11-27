@@ -1,0 +1,63 @@
+# Opportunities Content
+# =====================
+# This file defines the schema for opportunity listings.
+# When ALC is ready to publish verified opportunities, add entries following this schema.
+#
+# IMPORTANT: 
+# - Only add real, verified opportunities with known sources
+# - Each listing MUST have: source, eligibility (if known), deadline (if known), external application URL
+# - Remove all entries marked as EXAMPLE before publishing
+# - EXAMPLE entries are excluded from production builds
+
+schema:
+  required:
+    - title
+    - organisation
+    - category    # judiciary | fellowship | scholarship | internship | job | clerkship | higher-education | mentorship
+    - type        # government | private | academic | ngo
+    - source      # URL or publication reference
+    - is_example  # true = do not publish; false = verified, approved to publish
+  optional:
+    - description
+    - eligibility
+    - deadline      # ISO date YYYY-MM-DD or descriptive string
+    - apply_url
+    - location
+    - stipend
+    - tags          # array
+
+# ---------------------------------------------------------------------------
+# EXAMPLE ENTRIES (is_example: true — these are NEVER published to the site)
+# These show the content editor what a real entry looks like.
+# ---------------------------------------------------------------------------
+
+examples:
+  - title: "EXAMPLE — Supreme Court of India Law Clerk"
+    organisation: "Supreme Court of India"
+    category: clerkship
+    type: government
+    source: "https://main.sci.gov.in/"
+    eligibility: "Top-ranking law graduates from NLUs and other law schools"
+    deadline: "Rolling — check official website"
+    apply_url: "https://main.sci.gov.in/"
+    description: "Law clerkships at the Supreme Court of India. Check the official website for current openings."
+    is_example: true
+
+  - title: "EXAMPLE — Bar Council of India Trust Scholarship"
+    organisation: "Bar Council of India Trust"
+    category: scholarship
+    type: government
+    source: "https://bcitrust.org/"
+    eligibility: "Law students from economically weaker sections"
+    deadline: "Check official announcement"
+    apply_url: "https://bcitrust.org/"
+    description: "Scholarship for deserving law students. Verify current status at the BCI Trust website."
+    is_example: true
+
+# ---------------------------------------------------------------------------
+# REAL LISTINGS (is_example: false — add verified entries here)
+# ---------------------------------------------------------------------------
+
+opportunities: []
+# Add real opportunities here following the schema above.
+# Notify ALC's content team to review before publishing.

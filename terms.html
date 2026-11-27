@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Terms of Use for the ALC website — important information about website access and terms of service.">
+  <meta name="theme-color" content="#0A1931">
+  <meta name="robots" content="noindex"><!-- Remove before launch once terms are finalised -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Terms of Use — ALC">
+  <meta property="og:description" content="Please read these terms carefully before using the ALC website.">
+  <meta property="og:url" content="https://alc.org.in/terms.html">
+  <meta property="og:site_name" content="ALC">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <title>Terms of Use — Ambedkarite Lawyers Collective</title>
+  <link rel="canonical" href="https://alc-website-gamma.vercel.app/terms.html">
+
+
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--color-navy) 0%, #0d2347 100%);
+      color: #fff;
+      padding: 5rem 0 4rem;
+      text-align: center;
+    }
+    .page-hero .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-gold, #C9A84C);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .page-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .page-hero .lead {
+      font-size: 1.125rem;
+      color: rgba(255,255,255,0.80);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid;
+      border-radius: 0 var(--radius-md, 8px) var(--radius-md, 8px) 0;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+    .callout-warn {
+      border-color: #D97706;
+      background: #FFFBEB;
+      color: #78350F;
+    }
+    .callout-warn strong { color: #92400E; }
+    .callout-caution {
+      border-color: #DC2626;
+      background: #FEF2F2;
+      color: #7F1D1D;
+    }
+    .callout-caution strong { color: #991B1B; }
+    .callout-info {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #1E3A5F;
+    }
+    .callout-info strong { color: #1D4ED8; }
+
+    /* Content layout */
+    .policy-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      align-items: start;
+      padding: 3.5rem 0;
+    }
+    @media (max-width: 768px) {
+      .policy-layout {
+        grid-template-columns: 1fr;
+      }
+      .policy-toc { display: none; }
+    }
+    .policy-toc {
+      position: sticky;
+      top: 5rem;
+      background: var(--color-gray-50, #F8FAFC);
+      border: 1px solid var(--color-gray-200, #E2E8F0);
+      border-radius: var(--radius-lg, 12px);
+      padding: 1.25rem;
+    }
+    .policy-toc h2 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-blue, #2563EB);
+      margin-bottom: 0.75rem;
+    }
+    .policy-toc ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .policy-toc li { margin-bottom: 0.4rem; }
+    .policy-toc a {
+      font-size: 0.8125rem;
+      color: var(--color-text-light, #64748B);
+      text-decoration: none;
+      line-height: 1.4;
+      display: block;
+    }
+    .policy-toc a:hover { color: var(--color-blue, #2563EB); }
+
+    .policy-body h2 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--color-navy);
+      margin-top: 2.5rem;
+      margin-bottom: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 2px solid var(--color-gray-200, #E2E8F0);
+    }
+    .policy-body h2:first-of-type { margin-top: 0; border-top: none; padding-top: 0; }
+    .policy-body p {
+      color: var(--color-text-light, #64748B);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .policy-body ul {
+      color: var(--color-text-light, #64748B);
+      line-height: 1.8;
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .policy-body li { margin-bottom: 0.4rem; }
+
+    .pending-badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.1em 0.5em;
+      font-style: normal;
+    }
+    .policy-meta {
+      background: var(--color-gray-50, #F8FAFC);
+      border-radius: var(--radius-lg, 12px);
+      padding: 1.25rem 1.5rem;
+      margin-top: 2.5rem;
+      font-size: 0.9rem;
+      color: var(--color-text-light, #64748B);
+      border: 1px solid var(--color-gray-200, #E2E8F0);
+    }
+    .policy-meta strong { color: var(--color-navy); }
+
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/unique-alc.css">
+  <!-- JSON-LD WebPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use — Ambedkarite Lawyers Collective",
+    "url": "https://alc-website-gamma.vercel.app/terms.html",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ambedkarite Lawyers Collective",
+      "url": "https://alc-website-gamma.vercel.app"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/jpeg" href="assets/img/alc-logo.jpg">
+  <link rel="apple-touch-icon" href="assets/img/alc-logo.jpg">
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 AA) -->
+  <a href="#main-content" class="alc-skip-link">Skip to main content</a>
+
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Announcement Bar -->
+  <div class="topbar" role="banner" style="background:#0A1931; color:#fff; font-size:0.78rem; padding:6px 0;">
+    <div class="alc-wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span>⚖️ Anchored in the constitutional vision of Dr. B. R. Ambedkar &bull; Justice Through Law</span>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <a href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%2C%20I%20would%20like%20to%20connect%20regarding%20ALC." target="_blank" rel="noopener" style="color:#86efac; text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="alc-header" role="banner">
+    <div class="alc-header-inner">
+      <a class="alc-brand" aria-label="Ambedkarite Lawyers Collective, Home" href="index.html">
+        <span class="alc-seal"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo" width="48" height="48"></span>
+        <div class="alc-brand-titles">
+          <strong>Ambedkarite Lawyers Collective</strong>
+          <small>Justice Through Law</small>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="alc-nav" id="alc-nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="seek-legal-aid.html">Legal Aid</a>
+        <a href="career.html">Careers &amp; Mentorship</a>
+        <a href="contact.html">Contact</a>
+      
+        <!-- Mobile Drawer CTAs -->
+        <div class="alc-nav-mobile-actions">
+          <a href="join-alc.html" class="alc-btn alc-btn-primary alc-btn-mobile-cta">Apply for Membership</a>
+          <a target="_blank" rel="noopener" class="alc-btn alc-btn-wa-mobile" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" style="vertical-align:middle; margin-right:6px;"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+            Chat on WhatsApp (+91 96514 59549)
+          </a>
+        </div>
+      </nav>
+
+      <!-- Action Group -->
+      <div class="alc-header-actions">
+        <!-- WhatsApp One-Tap Link -->
+        <a target="_blank" rel="noopener" aria-label="WhatsApp Helpline" title="Chat on WhatsApp (+91 96514 59549)" class="alc-wa-btn" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="20" height="20">
+            <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path>
+          </svg>
+        </a>
+
+        <a href="join-alc.html" class="alc-btn alc-btn-primary">Apply for Membership</a>
+
+        <button type="button" class="alc-burger" id="alc-burger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="page-heading">
+      <div class="container">
+        <div class="hero-eyebrow"><span>&#9670;</span> Legal &amp; Governance</div>
+        <h1 id="page-heading">Terms of Use</h1>
+        <p class="lead">Please read these terms carefully before using the ALC website.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Legal Review Warning -->
+      
+
+      <div class="policy-layout">
+
+        <!-- Table of Contents -->
+        <aside class="policy-toc" aria-label="Terms of use contents">
+          <h2>Contents</h2>
+          <ol>
+            <li><a href="#not-legal-advice">Not Legal Advice</a></li>
+            <li><a href="#accuracy">No Guarantees of Accuracy</a></li>
+            <li><a href="#legal-aid">Legal Aid Policy</a></li>
+            <li><a href="#external-links">External Links</a></li>
+            <li><a href="#ip">Intellectual Property</a></li>
+            <li><a href="#liability">Limitation of Liability</a></li>
+            <li><a href="#governing-law">Governing Law</a></li>
+            <li><a href="#changes">Changes</a></li>
+          </ol>
+        </aside>
+
+        <!-- Terms Body -->
+        <article class="policy-body">
+
+          <!-- Key summary box -->
+          
+
+          <h2 id="not-legal-advice">1. Information Only, Not Legal Advice</h2>
+          <p>
+            The content on this website — including articles, guides, resource lists, descriptions of legal processes, and any other information — is provided for <strong>general informational and educational purposes only</strong>. It is not intended to be, and must not be taken as, legal advice.
+          </p>
+          <p>
+            <strong>Nothing on this website constitutes legal advice</strong>, and nothing creates or implies a lawyer-client relationship between you and ALC, any ALC member, any affiliated advocate, or any other person or organisation associated with ALC.
+          </p>
+          <p>
+            You should always consult a qualified legal professional — such as an enrolled advocate — for advice tailored to your specific situation, facts, and jurisdiction before taking or refraining from any legal action.
+          </p>
+
+          <h2 id="accuracy">2. No Guarantees of Accuracy</h2>
+          <p>
+            While ALC strives to provide accurate, up-to-date, and reliable information, we make <strong>no warranties, express or implied, about the completeness, reliability, accuracy, or suitability</strong> of any information on this site for any particular purpose.
+          </p>
+          <p>
+            Law, regulations, and legal procedures change over time. Information that was accurate at time of writing may subsequently become outdated. <strong>Always verify current law and practice with a qualified legal professional</strong> before relying on information from this website.
+          </p>
+          <p>
+            ALC does not accept responsibility for any loss or inconvenience arising from reliance on information on this website that is inaccurate, incomplete, or outdated.
+          </p>
+
+          <h2 id="legal-aid">3. Legal Aid Policy — No Guarantee of Representation</h2>
+          <p>
+            Submitting a legal aid request form, contacting ALC through any channel, or expressing interest in legal assistance <strong>does not guarantee legal assistance, representation, or any other service</strong> from ALC or any ALC-associated advocate.
+          </p>
+          <p>
+            ALC's ability to assist in any particular matter is subject to:
+          </p>
+          <ul>
+            <li>The availability of pro bono advocates within ALC's network;</li>
+            <li>ALC's organisational capacity at the time of the request;</li>
+            <li>Eligibility criteria applicable to ALC's legal aid programme;</li>
+            <li>The nature and complexity of the matter; and</li>
+            <li>Conflict of interest checks.</li>
+          </ul>
+          <p>
+            ALC will endeavour to respond to all legal aid enquiries and to signpost alternative sources of assistance where ALC is unable to help directly.
+          </p>
+
+          <h2 id="external-links">4. External Links</h2>
+          <p>
+            This website contains links to external websites, government portals, courts, law schools, and other third-party resources for informational reference. ALC provides these links as a convenience; <strong>ALC does not endorse, control, or take responsibility for the content, accuracy, privacy practices, or accessibility of any external site.</strong>
+          </p>
+          <p>
+            Linking to an external resource does not imply ALC's endorsement of the organisation, its views, or any products or services it offers. Use external links at your own discretion.
+          </p>
+
+          <h2 id="ip">5. Intellectual Property</h2>
+          <p>
+            The <strong>ALC name, logo, and original content</strong> created by ALC and published on this website are the intellectual property of the Ambedkarite Lawyers Collective. All rights are reserved.
+          </p>
+          <p>
+            External content reproduced on this site — including legislative texts, judicial pronouncements, and publicly available documents — is attributed to its original source and reproduced for informational purposes under applicable law.
+          </p>
+          <p>
+            <strong>No content from this website may be reproduced, distributed, adapted, or used for commercial purposes without the prior written permission of ALC</strong>, except as expressly permitted by law (such as fair dealing for educational, research, or reporting purposes).
+          </p>
+          <p>
+            Requests to reproduce or use ALC content should be directed through the <a href="contact.html">Contact page</a>.
+          </p>
+
+          <h2 id="liability">6. Limitation of Liability</h2>
+          <p>
+            To the fullest extent permitted by applicable law, <strong>ALC, its officers, members, and associates shall not be liable</strong> for any direct, indirect, incidental, consequential, or special loss or damage of any kind arising from:
+          </p>
+          <ul>
+            <li>Your use of or inability to use this website;</li>
+            <li>Reliance on any information contained on this website;</li>
+            <li>Errors, omissions, or inaccuracies in the content of this website; or</li>
+            <li>Interruption, suspension, or unavailability of this website.</li>
+          </ul>
+          <p>
+            This limitation of liability applies whether the alleged liability arises in contract, tort, negligence, or otherwise.
+          </p>
+
+          <h2 id="governing-law">7. Governing Law &amp; Jurisdiction</h2>
+          <p>
+            These Terms of Use are governed by and construed in accordance with the <strong>laws of India</strong>. Any disputes arising from your use of this website or from these terms shall be subject to the exclusive jurisdiction of the courts in <em class="pending-badge">[PENDING — city to be specified by ALC, e.g. New Delhi / Mumbai]</em>.
+          </p>
+
+          <h2 id="changes">8. Changes to These Terms</h2>
+          <p>
+            ALC may update these Terms of Use from time to time — for example, as the website grows to include new features such as a membership portal or events registration, or in response to changes in applicable law. The date of the most recent revision is shown below.
+          </p>
+          <p>
+            Continued use of this website after any updates constitutes acceptance of the revised terms. We recommend reviewing this page periodically.
+          </p>
+
+          <div class="policy-meta" role="note">
+            <strong>Last Updated:</strong> <em class="pending-badge">[DATE — PENDING — to be set before launch]</em><br>
+            <strong>Version:</strong> 0.1 (Pre-publication draft — subject to legal review)
+          </div>
+
+        </article>
+      </div>
+    </div>
+
+  </main>
+
+    <!-- ── Clean Minimal Footer ── -->
+  <footer class="alc-footer" role="contentinfo" style="margin-top:60px; padding:36px 0 24px; border-top:2px solid var(--alc-ink); background:#fff;">
+    <div class="alc-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="alc-seal" style="width:36px; height:36px;"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo" width="48" height="48"></span>
+          <strong style="font-family:var(--font-editorial); font-size:1.05rem;">Ambedkarite Lawyers Collective</strong>
+          <span style="color:var(--alc-muted); font-size:0.85rem;">&bull; Justice Through Law</span>
+        </div>
+        <div style="display:flex; gap:18px; font-size:0.88rem;">
+          <a href="mailto:connectwithalc@gmail.com" style="color:var(--alc-ink); text-decoration:none; font-weight:600;">connectwithalc@gmail.com</a>
+          <a href="https://wa.me/919651459549" target="_blank" rel="noopener" style="color:var(--alc-green); text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+        </div>
+      </div>
+
+      <div class="alc-legal-bar" style="border-top:1px solid var(--alc-line); padding-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--alc-muted);">
+        <span>&copy; 2026 Ambedkarite Lawyers Collective. Founded by Adv. Sushant Inderjeet Singh.</span>
+        <div class="alc-legal-links" style="display:flex; flex-wrap:wrap; gap:12px 18px;">
+          
+          <a href="about.html" style="color:var(--alc-muted); text-decoration:none;">About</a>
+          <a href="seek-legal-aid.html" style="color:var(--alc-muted); text-decoration:none;">Legal Aid</a>
+          <a href="career.html" style="color:var(--alc-muted); text-decoration:none;">Careers</a>
+          <a href="privacy.html" style="color:var(--alc-muted); text-decoration:none;">Privacy</a>
+          <a href="terms.html" style="color:var(--alc-muted); text-decoration:none;">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/dynamic-content.js"></script>
+</body>
+</html>

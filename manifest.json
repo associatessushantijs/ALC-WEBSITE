@@ -1,0 +1,10 @@
+{
+  "name": "ALC — Ambedkarite Lawyers Collective",
+  "short_name": "ALC",
+  "description": "Professional platform for Ambedkarite lawyers, law students and legal professionals.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0A1931",
+  "theme_color": "#0A1931",
+  "icons": []
+}

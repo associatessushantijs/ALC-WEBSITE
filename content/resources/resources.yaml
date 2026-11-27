@@ -1,0 +1,36 @@
+# Legal Resources / Toolkit Content
+# ===================================
+# Schema for the legal toolkit and resource documents.
+# IMPORTANT: Only publish verified, approved resources. Remove EXAMPLE entries before launch.
+
+schema:
+  required:
+    - title
+    - type        # rti-template | model-draft | guide | report | publication
+    - source      # who authored/provided it
+    - is_example
+  optional:
+    - description
+    - date_published  # YYYY-MM-DD
+    - download_url    # if hosted externally
+    - file_path       # if hosted locally (relative to /content/resources/)
+    - language        # en | hi | mr | ta | te | kn | ml | ...
+    - tags
+
+examples:
+  - title: "EXAMPLE — RTI Application Template (Employment / Representation Data)"
+    type: rti-template
+    source: "ALC (to be reviewed)"
+    description: "A model RTI application to request information on SC/ST/OBC representation in government institutions."
+    language: en
+    is_example: true
+
+  - title: "EXAMPLE — Guide to Filing a Complaint under the SC/ST Atrocities Act"
+    type: guide
+    source: "ALC (to be reviewed)"
+    description: "Step-by-step guide covering the complaint process, documentation, and enforcement mechanisms."
+    language: en
+    is_example: true
+
+resources: []
+# Add reviewed and approved resources here.

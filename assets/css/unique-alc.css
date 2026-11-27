@@ -1,0 +1,1461 @@
+/* Global Responsive Safety */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   ALC — Ambedkarite Lawyers Collective
+   Unique Hybrid Design System
+   Synthesizing:
+     1. ALC Editorial Legal Tradition (Source Serif 4, Ink & Paper, Dignity)
+     2. AIAASWA Welfare & Institutional Services (Advocacy, Legal Aid, Welfare)
+     3. Mentblue Modern Mentorship & Career Ecosystem (Interactive Cards, Filters)
+   ============================================================ */
+
+:root {
+  /* Editorial Ink & Paper */
+  --alc-ink: #0d1117;
+  --alc-ink-soft: #24292f;
+  --alc-muted: #57606a;
+  --alc-paper: #ffffff;
+  --alc-tint: #f6f8fa;
+  --alc-line: #d0d7de;
+  --alc-line-dark: #000000;
+  
+  /* Constitutional Accents */
+  --alc-navy: #0A1931;
+  --alc-navy-deep: #061020;
+  --alc-gold: #c59b27;
+  --alc-gold-soft: #fff8e6;
+  --alc-blue: #1A4A8A;
+  --alc-blue-light: #2563EB;
+  --alc-red: #b91c1c;
+  --alc-red-soft: #fef2f2;
+  --alc-green: #15803d;
+  --alc-green-soft: #f0fdf4;
+
+  /* Typography */
+  --font-editorial: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ── Sticky Top Editorial Header ── */
+.alc-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--alc-ink);
+  transition: all 0.2s ease;
+}
+.alc-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  gap: 16px;
+}
+.alc-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--alc-ink);
+  flex-shrink: 0;
+}
+.alc-seal {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--alc-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #061020;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+}
+.alc-seal img, img.alc-seal {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+.alc-brand:hover .alc-seal {
+  transform: scale(1.06);
+  box-shadow: 0 4px 12px rgba(197, 155, 39, 0.4);
+}
+.alc-brand-titles {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.alc-brand-titles strong {
+  font-family: var(--font-editorial);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--alc-ink);
+  letter-spacing: -0.01em;
+}
+.alc-brand-titles small {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--alc-muted);
+  font-weight: 600;
+}
+
+/* Header Nav */
+.alc-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.alc-nav a {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--alc-ink);
+  text-decoration: none;
+  padding: 6px 2px;
+  position: relative;
+  transition: color 0.15s;
+}
+.alc-nav a:hover {
+  color: var(--alc-blue);
+}
+.alc-nav-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--alc-gold);
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* Header CTAs */
+.alc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.alc-wa-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--alc-ink);
+  display: grid;
+  place-items: center;
+  color: var(--alc-ink);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.alc-wa-btn:hover {
+  background: #25D366;
+  border-color: #25D366;
+  color: #fff;
+  transform: scale(1.08);
+}
+.alc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 18px;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+.alc-btn-primary {
+  background: var(--alc-ink);
+  color: #fff;
+  border: 1px solid var(--alc-ink);
+}
+.alc-btn-primary:hover {
+  background: #2b2b2b;
+  transform: translateY(-1px);
+}
+.alc-btn-ghost {
+  background: #fff;
+  color: var(--alc-ink);
+  border: 1px solid var(--alc-line);
+}
+.alc-btn-ghost:hover {
+  border-color: var(--alc-ink);
+  background: var(--alc-tint);
+}
+.alc-btn-red {
+  background: var(--alc-red);
+  color: #fff;
+  border: 1px solid var(--alc-red);
+}
+.alc-btn-red:hover {
+  background: #991b1b;
+}
+
+/* Mobile Actions & Backdrop */
+.alc-nav-mobile-actions {
+  display: none;
+}
+.alc-nav-backdrop {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(6, 16, 32, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 998;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.alc-nav-backdrop.open {
+  display: block;
+  opacity: 1;
+}
+
+/* Mobile Hamburger */
+.alc-burger {
+  display: none;
+  background: transparent;
+  border: 0;
+  padding: 8px;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: background 0.15s ease;
+}
+.alc-burger:hover, .alc-burger:focus-visible {
+  background: var(--alc-tint);
+}
+.alc-burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--alc-ink);
+  margin: 2.5px 0;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+  transform-origin: center;
+}
+.alc-burger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.alc-burger.active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.alc-burger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Container Wrap ── */
+.alc-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Hero Section ── */
+.alc-hero {
+  padding: 56px 0 48px;
+  border-bottom: 1px solid var(--alc-line);
+  background: linear-gradient(180deg, #ffffff 0%, var(--alc-tint) 100%);
+}
+.alc-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+}
+.alc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--alc-blue);
+  background: rgba(37, 99, 235, 0.08);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+}
+.alc-hero h1 {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--alc-ink);
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+.alc-hero h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--alc-navy);
+}
+.alc-lead {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--alc-ink-soft);
+  max-width: 600px;
+  margin-bottom: 24px;
+}
+.alc-principles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--alc-ink);
+  margin-bottom: 28px;
+}
+.alc-principles i {
+  width: 4px;
+  height: 4px;
+  background: var(--alc-gold);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Hero Quick Filter Chips (Mentblue Inspiration) */
+.alc-career-search-box {
+  background: #fff;
+  border: 1px solid var(--alc-line);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+.alc-career-search-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--alc-muted);
+  margin-bottom: 8px;
+}
+.alc-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.alc-chip {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: var(--alc-tint);
+  color: var(--alc-ink);
+  border: 1px solid var(--alc-line);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.alc-chip:hover, .alc-chip.active {
+  background: var(--alc-ink);
+  color: #fff;
+  border-color: var(--alc-ink);
+}
+
+.alc-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Hero Visual: Dual Heritage & Founder Showcase */
+.alc-hero-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.alc-card-framed {
+  border: 1px solid var(--alc-ink);
+  background: #fff;
+  box-shadow: 6px 6px 0px var(--alc-ink);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.alc-card-framed:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px var(--alc-ink);
+}
+.alc-ambedkar-banner {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: stretch;
+}
+.alc-ambedkar-thumb {
+  height: 100%;
+  min-height: 160px;
+  overflow: hidden;
+  background: #000;
+}
+.alc-ambedkar-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+.alc-ambedkar-details {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.alc-ambedkar-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--alc-gold);
+}
+.alc-ambedkar-details strong {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  color: var(--alc-ink);
+  line-height: 1.2;
+}
+.alc-ambedkar-quote {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--alc-muted);
+  margin-top: 6px;
+  line-height: 1.4;
+  border-top: 1px dashed var(--alc-line);
+  padding-top: 6px;
+}
+
+/* Founder Box below Ambedkar Card */
+.alc-founder-banner {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: stretch;
+  background: var(--alc-tint);
+  border: 1px solid var(--alc-line);
+}
+.alc-founder-thumb {
+  height: 100%;
+  min-height: 120px;
+  overflow: hidden;
+  background: #000;
+}
+.alc-founder-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.alc-founder-details {
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.alc-founder-details strong {
+  font-family: var(--font-editorial);
+  font-size: 1.05rem;
+}
+.alc-founder-details span {
+  font-size: 0.82rem;
+  color: var(--alc-muted);
+}
+.alc-founder-quick-link {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--alc-blue);
+  text-decoration: none;
+}
+.alc-founder-quick-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Three Action Cards (Site 1) ── */
+.alc-actions-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--alc-ink);
+  margin: 56px auto 0;
+  background: #fff;
+}
+.alc-action-card {
+  padding: 32px 28px;
+  text-decoration: none;
+  color: var(--alc-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s ease;
+  min-width: 0;
+}
+.alc-action-card + .alc-action-card {
+  border-left: 1px solid var(--alc-ink);
+}
+.alc-action-card:hover {
+  background: var(--alc-ink);
+  color: #fff;
+}
+.alc-action-card:hover .alc-action-desc {
+  color: #d1d5db;
+}
+.alc-action-num {
+  font-family: var(--font-editorial);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--alc-gold);
+}
+.alc-action-card:hover .alc-action-num {
+  color: #fef08a;
+}
+.alc-action-card h3 {
+  font-family: var(--font-editorial);
+  font-size: 1.35rem;
+  margin: 0;
+  line-height: 1.2;
+}
+.alc-action-desc {
+  font-size: 0.92rem;
+  color: var(--alc-muted);
+  line-height: 1.5;
+  margin-bottom: 12px;
+  flex: 1;
+}
+.alc-action-go {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Section Header General ── */
+.alc-section {
+  padding: 80px 0;
+}
+.alc-section-head {
+  max-width: 800px;
+  margin-bottom: 40px;
+}
+.alc-section-head h2 {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  color: var(--alc-ink);
+  line-height: 1.2;
+  margin: 8px 0 0;
+  letter-spacing: -0.01em;
+}
+.alc-section-head p.alc-sub {
+  font-size: 1.05rem;
+  color: var(--alc-muted);
+  margin-top: 8px;
+}
+
+/* ── Four Institutional & Welfare Pillars (AIAASWA Inspiration) ── */
+.alc-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.alc-pillar-card {
+  background: #fff;
+  border: 1px solid var(--alc-line);
+  border-radius: 6px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.alc-pillar-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--alc-line);
+  border-radius: 6px 6px 0 0;
+  transition: background 0.2s;
+}
+.alc-pillar-card:hover {
+  border-color: var(--alc-ink);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+.alc-pillar-card:hover::before {
+  background: var(--alc-gold);
+}
+.alc-pillar-icon {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+.alc-pillar-card h3 {
+  font-family: var(--font-editorial);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--alc-ink);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.alc-pillar-card p {
+  font-size: 0.9rem;
+  color: var(--alc-muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  flex: 1;
+}
+.alc-pillar-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  border-top: 1px solid var(--alc-tint);
+  padding-top: 12px;
+}
+.alc-pillar-bullets li {
+  font-size: 0.82rem;
+  color: var(--alc-ink-soft);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.alc-pillar-bullets li::before {
+  content: "•";
+  color: var(--alc-gold);
+  font-weight: bold;
+}
+.alc-pillar-link {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--alc-blue);
+  text-decoration: none;
+  margin-top: auto;
+}
+.alc-pillar-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Mentorship & Opportunity Board (Mentblue Inspiration) ── */
+.alc-board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.alc-tabs-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.alc-tab-btn {
+  background: #fff;
+  border: 1px solid var(--alc-line);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--alc-ink);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.alc-tab-btn.active, .alc-tab-btn:hover {
+  background: var(--alc-ink);
+  color: #fff;
+  border-color: var(--alc-ink);
+}
+.alc-opp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.alc-opp-card {
+  background: #fff;
+  border: 1px solid var(--alc-line);
+  border-radius: 6px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s;
+}
+.alc-opp-card:hover {
+  border-color: var(--alc-blue);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+.alc-opp-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--alc-tint);
+  color: var(--alc-blue);
+  width: fit-content;
+  margin-bottom: 12px;
+}
+.alc-opp-card h4 {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  color: var(--alc-ink);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.alc-opp-org {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--alc-muted);
+  margin-bottom: 12px;
+}
+.alc-opp-desc {
+  font-size: 0.88rem;
+  color: var(--alc-ink-soft);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex: 1;
+}
+.alc-opp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--alc-tint);
+  padding-top: 12px;
+  font-size: 0.82rem;
+}
+.alc-opp-deadline {
+  color: var(--alc-red);
+  font-weight: 600;
+}
+
+/* ── Mission Dark Blockquote (Site 1) ── */
+.alc-mission-block {
+  background: var(--alc-ink);
+  color: #fff;
+  padding: 72px 0;
+  margin: 64px 0;
+}
+.alc-mission-block blockquote {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.alc-mission-block p {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.8vw, 1.75rem);
+  line-height: 1.5;
+  color: #fff;
+  margin: 0;
+}
+
+/* ── Sessions & Outreach Archive (Site 1) ── */
+.alc-sessions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--alc-ink);
+  margin-top: 24px;
+}
+.alc-session-item {
+  padding: 24px 24px 28px 0;
+  border-bottom: 1px solid var(--alc-line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.alc-session-item:not(:nth-child(3n+1)) {
+  padding-left: 24px;
+  border-left: 1px solid var(--alc-line);
+}
+.alc-session-when {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--alc-gold);
+}
+.alc-session-item h3 {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  margin: 2px 0 0;
+  color: var(--alc-ink);
+}
+.alc-session-focus {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--alc-muted);
+}
+.alc-session-item p {
+  font-size: 0.9rem;
+  color: var(--alc-ink-soft);
+  margin-top: 4px;
+}
+
+/* ── Founder Profile & Court Badges (Site 1) ── */
+.alc-founder-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 56px;
+  margin-top: 24px;
+}
+.alc-courts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 28px;
+}
+.alc-court-pill {
+  border: 1px solid var(--alc-ink);
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--alc-ink);
+  background: #fff;
+}
+.alc-practice-grid {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--alc-ink);
+}
+.alc-practice-grid li {
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--alc-line);
+  display: grid;
+  gap: 2px;
+}
+.alc-practice-grid li:nth-child(2n) {
+  padding-left: 16px;
+  border-left: 1px solid var(--alc-line);
+}
+.alc-practice-grid strong {
+  font-family: var(--font-editorial);
+  font-size: 0.98rem;
+}
+.alc-practice-grid span {
+  font-size: 0.82rem;
+  color: var(--alc-muted);
+}
+.alc-social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.alc-social-link {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--alc-ink);
+  display: grid;
+  place-items: center;
+  color: var(--alc-ink);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.alc-social-link:hover {
+  background: var(--alc-ink);
+  color: #fff;
+}
+
+/* ── Community Teaser Section (Mentblue + ttstaff.in) ── */
+.alc-community-banner {
+  background: linear-gradient(135deg, #0A1931 0%, #1e3a8a 100%);
+  color: #fff;
+  border-radius: 8px;
+  padding: 40px;
+  margin: 40px 0;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+.alc-community-banner h3 {
+  font-family: var(--font-editorial);
+  font-size: 2rem;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.alc-community-banner p {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.alc-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.alc-tag-pill {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ── How it works (Three Steps - Site 1) ── */
+.alc-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 36px;
+  counter-reset: step-counter;
+}
+.alc-step-card {
+  counter-increment: step-counter;
+  border-top: 2px solid var(--alc-ink);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.alc-step-card::before {
+  content: counter(step-counter);
+  font-family: var(--font-editorial);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--alc-ink);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.alc-step-card strong {
+  font-family: var(--font-editorial);
+  font-size: 1.2rem;
+  color: var(--alc-ink);
+}
+.alc-step-card span {
+  font-size: 0.92rem;
+  color: var(--alc-muted);
+  line-height: 1.5;
+}
+
+/* ── Unified Footer ── */
+.alc-footer {
+  border-top: 2px solid var(--alc-ink);
+  margin-top: 80px;
+  padding: 60px 0 32px;
+  background: #fff;
+}
+.alc-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 36px;
+  margin-bottom: 48px;
+}
+.alc-footer-col h5 {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--alc-muted);
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+.alc-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.alc-footer-links li {
+  margin-bottom: 8px;
+}
+.alc-footer-links a {
+  color: var(--alc-ink);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.alc-footer-links a:hover {
+  color: var(--alc-blue);
+  text-decoration: underline;
+}
+.alc-legal-bar {
+  border-top: 1px solid var(--alc-line);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--alc-muted);
+}
+.alc-legal-links {
+  display: flex;
+  gap: 18px;
+}
+.alc-legal-links a {
+  color: var(--alc-muted);
+  text-decoration: none;
+}
+.alc-legal-links a:hover {
+  color: var(--alc-ink);
+  text-decoration: underline;
+}
+
+/* ── Responsive Adaptations ── */
+.alc-core-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.alc-about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  text-align: center;
+}
+
+.alc-legal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.alc-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 992px) {
+  .alc-hero-grid, .alc-founder-grid, .alc-community-banner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .alc-core-pillars, .alc-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .alc-opp-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .alc-actions-bar {
+    grid-template-columns: 1fr;
+  }
+  .alc-action-card + .alc-action-card {
+    border-left: 0;
+    border-top: 1px solid var(--alc-ink);
+  }
+  .alc-sessions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .alc-session-item:not(:nth-child(3n+1)) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .alc-session-item:nth-child(2n) {
+    padding-left: 24px;
+    border-left: 1px solid var(--alc-line);
+  }
+  .alc-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .alc-header-inner {
+    padding: 0 16px;
+  }
+  .alc-burger {
+    display: inline-flex;
+  }
+  .alc-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #ffffff;
+    border-bottom: 2px solid var(--alc-gold);
+    padding: 12px 20px 24px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    z-index: 1001;
+  }
+  .alc-nav.open {
+    display: flex;
+    animation: alcMenuSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .alc-nav a {
+    padding: 13px 4px;
+    border-bottom: 1px solid var(--alc-line);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--alc-ink);
+  }
+  .alc-nav-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--alc-line);
+  }
+  .alc-btn-mobile-cta {
+    width: 100%;
+    text-align: center;
+    min-height: 44px;
+    font-size: 0.95rem;
+  }
+  .alc-btn-wa-mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 16px;
+    background: #25D366;
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .alc-btn-wa-mobile:hover {
+    background: #1ebc59;
+  }
+  .alc-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes alcMenuSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .alc-header-actions .alc-btn-primary,
+  .alc-header-actions #alc-auth-header-btn {
+    display: none !important;
+  }
+  .alc-header-actions {
+    gap: 8px;
+  }
+  .alc-wa-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .alc-legal-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .cta-band {
+    padding: 24px 16px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .cta-band-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .cta-band-actions .btn {
+    width: 100% !important;
+    text-align: center !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .alc-header-inner {
+    height: 62px;
+    padding: 0 14px;
+  }
+  .alc-brand {
+    gap: 10px;
+    max-width: calc(100% - 92px);
+  }
+  .alc-brand-titles strong {
+    font-size: 0.92rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .alc-brand-titles small {
+    display: none;
+  }
+  .alc-seal {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+  .alc-core-pillars,
+  .alc-pillars-grid,
+  .alc-opp-grid,
+  .alc-sessions-grid,
+  .alc-footer-grid,
+  .alc-practice-grid,
+  .alc-about-stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+  .alc-session-item:nth-child(2n),
+  .alc-practice-grid li:nth-child(2n) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .alc-wrap {
+    padding: 0 16px;
+  }
+  .alc-hero {
+    padding: 28px 0 24px;
+  }
+  .alc-ambedkar-banner,
+  .alc-founder-banner {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    text-align: center;
+  }
+  .alc-ambedkar-banner img,
+  .alc-founder-banner img {
+    margin: 0 auto;
+  }
+}
+
+
+/* ── Skip to Main Content Link (WCAG 2.2 AA) ── */
+.alc-skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--alc-ink);
+  color: #ffffff;
+  padding: 12px 20px;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 2px solid var(--alc-gold);
+  border-radius: 4px;
+  z-index: 999999;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.alc-skip-link:focus,
+.alc-skip-link:focus-visible {
+  top: 16px;
+  outline: 3px solid #2563eb !important;
+  outline-offset: 2px !important;
+}
+
+/* ── High-Visibility Focus Rings (WCAG 2.2 AA) ── */
+:focus-visible {
+  outline: 3px solid #2563eb !important;
+  outline-offset: 2px !important;
+}
+
+/* ── Bar Council of India (BCI) Rule 36 Modal ── */
+.alc-bci-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 16, 32, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: alcBciFadeIn 0.25s ease-out forwards;
+}
+.alc-bci-modal {
+  background: #ffffff;
+  border: 2px solid var(--alc-gold);
+  border-radius: 8px;
+  max-width: 620px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 28px 24px 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-ui);
+  color: var(--alc-ink);
+}
+.alc-bci-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--alc-line);
+}
+.alc-bci-title {
+  font-family: var(--font-editorial);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--alc-ink);
+  margin: 0 0 2px;
+  line-height: 1.25;
+}
+.alc-bci-subtitle {
+  font-size: 0.78rem;
+  color: var(--alc-gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+.alc-bci-body {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #334155;
+}
+.alc-bci-body p {
+  margin: 0 0 12px;
+}
+.alc-bci-list {
+  margin: 12px 0 16px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.alc-bci-list li {
+  line-height: 1.5;
+  color: #334155;
+}
+.alc-bci-list li strong {
+  color: var(--alc-ink);
+}
+.alc-bci-truth {
+  background: var(--alc-tint);
+  border-left: 3px solid var(--alc-gold);
+  padding: 10px 14px;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.82rem;
+  color: #1e293b;
+  margin-top: 14px;
+}
+.alc-bci-link {
+  color: var(--alc-blue);
+  text-decoration: underline;
+  font-weight: 600;
+}
+.alc-bci-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--alc-line);
+  flex-wrap: wrap;
+}
+.alc-btn-bci-accept {
+  flex: 1;
+  min-width: 200px;
+  min-height: 44px;
+}
+.alc-btn-bci-leave {
+  min-height: 44px;
+  padding: 8px 18px;
+}
+.alc-bci-dismissing {
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+@keyframes alcBciFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Educational Framing Banner (BCI Rule 36) ── */
+.alc-educational-disclaimer {
+  background: #f8fafc;
+  border: 1px solid var(--alc-line);
+  border-left: 4px solid var(--alc-gold);
+  border-radius: 4px;
+  padding: 12px 18px;
+  margin: 20px 0 28px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #475569;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.alc-educational-disclaimer strong {
+  color: var(--alc-ink);
+}
+.alc-educational-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}

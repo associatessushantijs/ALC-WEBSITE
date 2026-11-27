@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ALC Events — Ambedkarite Lawyers Collective hosts workshops, networking sessions, moot courts, advocacy seminars, and community dialogues. All events are free or low-cost where possible.">
+  <meta name="theme-color" content="#0A1931">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Events — Ambedkarite Lawyers Collective (ALC)">
+  <meta property="og:description" content="ALC hosts workshops, networking sessions, moot courts, advocacy seminars, and community dialogues. All events are free or low-cost where possible.">
+  <meta property="og:url" content="https://alc.org.in/events.html">
+  <meta property="og:site_name" content="ALC">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <title>Events — ALC | Ambedkarite Lawyers Collective</title>
+  <link rel="canonical" href="https://alc-website-gamma.vercel.app/events.html">
+
+
+  <style>
+    /* ── Events page-specific styles ── */
+
+    /* Page Hero */
+    .page-hero {
+      background: linear-gradient(135deg, var(--color-navy, #0A1931) 0%, #12274F 100%);
+      color: #fff;
+      padding: 4rem 0 3.5rem;
+      text-align: center;
+    }
+    .page-hero .page-hero-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1rem;
+    }
+    .page-hero h1 {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin: 0 0 1rem;
+      line-height: 1.15;
+    }
+    .page-hero .page-hero-lead {
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.8);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Tab List */
+    .events-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid var(--color-gray-200, #E5E7EB);
+      margin-bottom: 2rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .events-tabs [role="tab"] {
+      position: relative;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--color-text-light, #6B7280);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .events-tabs [role="tab"]:hover {
+      color: var(--color-navy, #0A1931);
+    }
+    .events-tabs [role="tab"][aria-selected="true"] {
+      color: var(--color-navy, #0A1931);
+      border-bottom-color: var(--color-navy, #0A1931);
+    }
+    .events-tabs [role="tab"]:focus-visible {
+      outline: 2px solid var(--color-navy, #0A1931);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    /* Tab Panels */
+    [role="tabpanel"] {
+      display: none;
+    }
+    [role="tabpanel"].is-active {
+      display: block;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      background: var(--color-gray-50, #F9FAFB);
+      border: 1px solid var(--color-gray-200, #E5E7EB);
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .filter-bar label {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .filter-bar input[type="search"],
+    .filter-bar select {
+      font-family: inherit;
+      font-size: 0.875rem;
+      color: var(--color-text, #111827);
+      background: #fff;
+      border: 1px solid var(--color-gray-200, #E5E7EB);
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .filter-bar input[type="search"] {
+      flex: 1 1 220px;
+      min-width: 180px;
+    }
+    .filter-bar select {
+      flex: 0 0 auto;
+    }
+    .filter-bar input[type="search"]:focus,
+    .filter-bar select:focus {
+      outline: none;
+      border-color: var(--color-navy, #0A1931);
+      box-shadow: 0 0 0 3px rgba(10,25,49,0.12);
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 0.8125rem;
+      color: var(--color-text-light, #6B7280);
+      white-space: nowrap;
+    }
+    .filter-count strong {
+      color: var(--color-navy, #0A1931);
+      font-weight: 700;
+    }
+
+    /* Event Grid */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Event Card */
+    .event-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--color-gray-200, #E5E7EB);
+      border-radius: 0.875rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .event-card:hover {
+      box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+    .event-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 1.25rem 0;
+    }
+    .event-date {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 52px;
+      background: var(--color-navy, #0A1931);
+      color: #fff;
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.5rem;
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .event-date .event-month {
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      line-height: 1;
+    }
+    .event-date .event-day {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-top: 0.1rem;
+    }
+    .event-category-badge {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--color-sky, #EFF6FF);
+      color: var(--color-navy, #0A1931);
+      margin-bottom: 0.4rem;
+    }
+    .event-body {
+      padding: 1rem 1.25rem 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .event-title {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--color-navy, #0A1931);
+      margin: 0 0 0.5rem;
+      line-height: 1.35;
+    }
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.8125rem;
+      color: var(--color-text-light, #6B7280);
+      margin-bottom: 0.75rem;
+    }
+    .event-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .event-desc {
+      font-size: 0.875rem;
+      color: var(--color-text-light, #6B7280);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+    .event-card-footer {
+      padding: 0 1.25rem 1.25rem;
+      margin-top: auto;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 2rem;
+    }
+    .empty-state .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .empty-state h3 {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: 1.375rem;
+      color: var(--color-navy, #0A1931);
+      margin: 0 0 0.75rem;
+    }
+    .empty-state p {
+      color: var(--color-text-light, #6B7280);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-size: 0.9375rem;
+    }
+
+    /* Callout boxes */
+    .callout {
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .callout-info {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E3A5F;
+    }
+    .callout-warn {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #78350F;
+    }
+    .callout-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .callout-body p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    .callout-body p + p {
+      margin-top: 0.5rem;
+    }
+
+    /* Category Grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .category-tile {
+      background: #fff;
+      border: 1px solid var(--color-gray-200, #E5E7EB);
+      border-radius: 0.875rem;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .category-tile:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+      border-color: var(--color-navy, #0A1931);
+    }
+    .category-tile .category-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .category-tile .category-name {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-navy, #0A1931);
+      line-height: 1.4;
+    }
+
+    /* Section utilities */
+    .section {
+      padding: 4rem 0;
+    }
+    .section-alt {
+      background: var(--color-gray-50, #F9FAFB);
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-navy, #0A1931);
+      opacity: 0.6;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--color-navy, #0A1931);
+      margin: 0 0 1rem;
+      line-height: 1.2;
+    }
+    .section-desc {
+      color: var(--color-text-light, #6B7280);
+      max-width: 600px;
+      line-height: 1.75;
+      font-size: 0.9375rem;
+      margin: 0 0 2rem;
+    }
+
+    /* Register / Stay Updated panel */
+    .stay-updated-panel {
+      background: linear-gradient(135deg, var(--color-navy, #0A1931) 0%, #12274F 100%);
+      color: #fff;
+      border-radius: 1rem;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 3rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stay-updated-panel h3 {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: 1.375rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+    }
+    .stay-updated-panel p {
+      font-size: 0.9375rem;
+      color: rgba(255,255,255,0.8);
+      margin: 0;
+      max-width: 440px;
+      line-height: 1.65;
+    }
+    .stay-updated-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filter-count {
+        margin-left: 0;
+      }
+      .events-tabs [role="tab"] {
+        padding: 0.6rem 1rem;
+        font-size: 0.875rem;
+      }
+      .category-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/unique-alc.css">
+  <!-- JSON-LD CollectionPage with Events -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Academic Symposia & Workshops — Ambedkarite Lawyers Collective",
+    "description": "Calendar of upcoming constitutional law seminars, study circles, and moot court workshops hosted by ALC.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ambedkarite Lawyers Collective"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/jpeg" href="assets/img/alc-logo.jpg">
+  <link rel="apple-touch-icon" href="assets/img/alc-logo.jpg">
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 AA) -->
+  <a href="#main-content" class="alc-skip-link">Skip to main content</a>
+
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Announcement Bar -->
+  <div class="topbar" role="banner" style="background:#0A1931; color:#fff; font-size:0.78rem; padding:6px 0;">
+    <div class="alc-wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span>⚖️ Anchored in the constitutional vision of Dr. B. R. Ambedkar &bull; Justice Through Law</span>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <a href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%2C%20I%20would%20like%20to%20connect%20regarding%20ALC." target="_blank" rel="noopener" style="color:#86efac; text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="alc-header" role="banner">
+    <div class="alc-header-inner">
+      <a class="alc-brand" aria-label="Ambedkarite Lawyers Collective, Home" href="index.html">
+        <span class="alc-seal"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo" width="48" height="48"></span>
+        <div class="alc-brand-titles">
+          <strong>Ambedkarite Lawyers Collective</strong>
+          <small>Justice Through Law</small>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="alc-nav" id="alc-nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="seek-legal-aid.html">Legal Aid</a>
+        <a href="career.html">Careers &amp; Mentorship</a>
+        <a href="contact.html">Contact</a>
+      
+        <!-- Mobile Drawer CTAs -->
+        <div class="alc-nav-mobile-actions">
+          <a href="join-alc.html" class="alc-btn alc-btn-primary alc-btn-mobile-cta">Apply for Membership</a>
+          <a target="_blank" rel="noopener" class="alc-btn alc-btn-wa-mobile" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" style="vertical-align:middle; margin-right:6px;"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+            Chat on WhatsApp (+91 96514 59549)
+          </a>
+        </div>
+      </nav>
+
+      <!-- Action Group -->
+      <div class="alc-header-actions">
+        <!-- WhatsApp One-Tap Link -->
+        <a target="_blank" rel="noopener" aria-label="WhatsApp Helpline" title="Chat on WhatsApp (+91 96514 59549)" class="alc-wa-btn" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="20" height="20">
+            <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path>
+          </svg>
+        </a>
+
+        <a href="join-alc.html" class="alc-btn alc-btn-primary">Apply for Membership</a>
+
+        <button type="button" class="alc-burger" id="alc-burger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="events-hero-heading">
+      <div class="container">
+        <div class="page-hero-label">ALC &rsaquo; Events</div>
+        <h1 id="events-hero-heading">Events</h1>
+        <p class="page-hero-lead">
+          ALC hosts workshops, networking sessions, moot courts, advocacy seminars, and community dialogues.
+          All events are free or low-cost where possible.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── A. Upcoming Events / Tab Interface ── -->
+    <section id="events-section" class="section" aria-labelledby="events-section-heading">
+      <div class="container">
+        <div class="section-label">Browse by Status</div>
+        <h2 class="section-title" id="events-section-heading" style="margin-bottom:1.5rem;">ALC Events</h2>
+
+        <!-- Tab List -->
+        <div class="events-tabs" role="tablist" aria-label="Event status tabs">
+          <button
+            role="tab"
+            id="tab-upcoming"
+            aria-selected="true"
+            aria-controls="panel-upcoming"
+            tabindex="0"
+          >Upcoming</button>
+          <button
+            role="tab"
+            id="tab-past"
+            aria-selected="false"
+            aria-controls="panel-past"
+            tabindex="-1"
+          >Past</button>
+          <button
+            role="tab"
+            id="tab-all"
+            aria-selected="false"
+            aria-controls="panel-all"
+            tabindex="-1"
+          >All</button>
+        </div>
+
+        <!-- ── Panel: Upcoming ── -->
+        <div
+          role="tabpanel"
+          id="panel-upcoming"
+          aria-labelledby="tab-upcoming"
+          class="is-active"
+          tabindex="0"
+        >
+          <!-- Filter Bar -->
+          <div class="filter-bar" role="search" aria-label="Filter upcoming events">
+            <label for="search-upcoming">Search upcoming events</label>
+            <input
+              type="search"
+              id="search-upcoming"
+              data-filter-search
+              placeholder="Search events..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Search upcoming events"
+            >
+
+            <label for="category-upcoming">Filter by category</label>
+            <select id="category-upcoming" data-filter-category aria-label="Filter by event category">
+              <option value="">All</option>
+              <option value="workshop">Workshop</option>
+              <option value="seminar">Seminar</option>
+              <option value="moot-court">Moot Court</option>
+              <option value="networking">Networking</option>
+              <option value="webinar">Webinar</option>
+              <option value="conference">Conference</option>
+            </select>
+
+            <span class="filter-count" aria-live="polite" aria-atomic="true">
+              <strong><span data-filter-count>0</span></strong> events
+            </span>
+          </div>
+
+          <!-- Events Grid (populated by JS when events are available) -->
+          <div class="events-grid" id="upcoming-events-grid" aria-label="Upcoming events list">
+            <!-- Event cards injected here by JS / CMS -->
+          </div>
+
+          <!-- Empty State — shown when no events are listed -->
+          <div data-empty-state class="empty-state" aria-live="polite">
+            <span class="empty-icon" aria-hidden="true">📅</span>
+            <h3>No Upcoming Events Listed</h3>
+            <p>
+              ALC events including legal workshops, networking meets, moot court competitions,
+              and advocacy seminars will be listed here as they are scheduled and confirmed.
+              <a href="join-alc.html">Join ALC</a> to receive event notifications.
+            </p>
+          </div>
+        </div>
+
+        <!-- ── Panel: Past ── -->
+        <div
+          role="tabpanel"
+          id="panel-past"
+          aria-labelledby="tab-past"
+          tabindex="0"
+          hidden
+        >
+          <!-- Filter Bar (Past) -->
+          <div class="filter-bar" role="search" aria-label="Filter past events">
+            <label for="search-past">Search past events</label>
+            <input
+              type="search"
+              id="search-past"
+              data-filter-search
+              placeholder="Search events..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Search past events"
+            >
+
+            <label for="category-past">Filter past events by category</label>
+            <select id="category-past" data-filter-category aria-label="Filter past events by category">
+              <option value="">All</option>
+              <option value="workshop">Workshop</option>
+              <option value="seminar">Seminar</option>
+              <option value="moot-court">Moot Court</option>
+              <option value="networking">Networking</option>
+              <option value="webinar">Webinar</option>
+              <option value="conference">Conference</option>
+            </select>
+
+            <span class="filter-count" aria-live="polite" aria-atomic="true">
+              <strong><span data-filter-count>0</span></strong> events
+            </span>
+          </div>
+
+          <div class="events-grid" id="past-events-grid" aria-label="Past events list"></div>
+
+          <!-- Past Events Empty State -->
+          <div data-empty-state class="empty-state" aria-live="polite">
+            <span class="empty-icon" aria-hidden="true">🗂️</span>
+            <h3>Past Events Coming Soon</h3>
+            <p>
+              A record of ALC's past events, including session resources and recordings where available,
+              will be published here.
+            </p>
+          </div>
+        </div>
+
+        <!-- ── Panel: All ── -->
+        <div
+          role="tabpanel"
+          id="panel-all"
+          aria-labelledby="tab-all"
+          tabindex="0"
+          hidden
+        >
+          <!-- Filter Bar (All) -->
+          <div class="filter-bar" role="search" aria-label="Filter all events">
+            <label for="search-all">Search all events</label>
+            <input
+              type="search"
+              id="search-all"
+              data-filter-search
+              placeholder="Search events..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Search all events"
+            >
+
+            <label for="category-all">Filter all events by category</label>
+            <select id="category-all" data-filter-category aria-label="Filter all events by category">
+              <option value="">All</option>
+              <option value="workshop">Workshop</option>
+              <option value="seminar">Seminar</option>
+              <option value="moot-court">Moot Court</option>
+              <option value="networking">Networking</option>
+              <option value="webinar">Webinar</option>
+              <option value="conference">Conference</option>
+            </select>
+
+            <span class="filter-count" aria-live="polite" aria-atomic="true">
+              <strong><span data-filter-count>0</span></strong> events
+            </span>
+          </div>
+
+          <div class="events-grid" id="all-events-grid" aria-label="All events list"></div>
+
+          <div data-empty-state class="empty-state" aria-live="polite">
+            <span class="empty-icon" aria-hidden="true">📅</span>
+            <h3>No Events Listed Yet</h3>
+            <p>
+              Events will appear here as they are confirmed. <a href="join-alc.html">Join ALC</a>
+              to be the first to know when events are announced.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── B. Host or Propose an Event ── -->
+    <section class="section section-alt" aria-labelledby="propose-heading">
+      <div class="container">
+        <div class="section-label">Get Involved</div>
+        <h2 class="section-title" id="propose-heading">Host or Propose an Event</h2>
+        <p class="section-desc">
+          Have an idea for an event that aligns with ALC's mission? We welcome proposals from members,
+          law schools, and legal organisations.
+        </p>
+        <div class="callout callout-info" role="note">
+          <span class="callout-icon" aria-hidden="true">ℹ️</span>
+          <div class="callout-body">
+            <p>
+              ALC members, law schools, and legal organisations can propose events aligned with ALC's mission.
+              <a href="contact.html">Contact us</a> with your proposal.
+            </p>
+            <p>
+              ALC does not organise events on behalf of commercial third parties.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── C. Event Categories ── -->
+    <section class="section" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-label">What We Run</div>
+        <h2 class="section-title" id="categories-heading">Event Categories</h2>
+        <p class="section-desc">ALC events span a range of formats designed to serve lawyers, law students, and the broader community.</p>
+
+        <div class="category-grid" role="list" aria-label="ALC event categories">
+
+          <div class="category-tile" role="listitem">
+            <span class="category-icon" aria-hidden="true">⚖️</span>
+            <div class="category-name">Legal Aid Workshops</div>
+          </div>
+
+          <div class="category-tile" role="listitem">
+            <span class="category-icon" aria-hidden="true">🎓</span>
+            <div class="category-name">Career &amp; Opportunities Seminars</div>
+          </div>
+
+          <div class="category-tile" role="listitem">
+            <span class="category-icon" aria-hidden="true">🏛️</span>
+            <div class="category-name">Moot Court Competitions</div>
+          </div>
+
+          <div class="category-tile" role="listitem">
+            <span class="category-icon" aria-hidden="true">🤝</span>
+            <div class="category-name">Networking Meets</div>
+          </div>
+
+          <div class="category-tile" role="listitem">
+            <span class="category-icon" aria-hidden="true">💻</span>
+            <div class="category-name">Online Webinars</div>
+          </div>
+
+          <div class="category-tile" role="listitem">
+            <span class="category-icon" aria-hidden="true">📖</span>
+            <div class="category-name">Constitutional Education</div>
+          </div>
+
+          <div class="category-tile" role="listitem">
+            <span class="category-icon" aria-hidden="true">🌍</span>
+            <div class="category-name">Advocacy &amp; PIL</div>
+          </div>
+
+          <div class="category-tile" role="listitem">
+            <span class="category-icon" aria-hidden="true">👥</span>
+            <div class="category-name">Community Dialogues</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── D. Register / Stay Updated ── -->
+    <section class="section section-alt" aria-labelledby="register-heading">
+      <div class="container">
+        <div class="section-label">Stay Informed</div>
+        <h2 class="section-title" id="register-heading">Register &amp; Stay Updated</h2>
+        <p class="section-desc">
+          Registration details are listed on individual event pages. Join ALC to receive notifications
+          when new events are announced.
+        </p>
+
+        <div class="stay-updated-panel" aria-label="Stay updated panel">
+          <div>
+            <h3>Get Event Notifications</h3>
+            <p>
+              ALC members receive early access and notifications for all upcoming events.
+              Event registrations are listed on individual event pages once confirmed.
+              Join ALC today to stay informed.
+            </p>
+          </div>
+          <div class="stay-updated-actions">
+            <a href="join-alc.html" class="btn btn-primary">Join ALC for Updates</a>
+            <a href="contact.html" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── E. Partner Organisations ── -->
+    <section class="section" aria-labelledby="partners-heading">
+      <div class="container">
+        <div class="section-label">Collaboration</div>
+        <h2 class="section-title" id="partners-heading">Partner Organisations</h2>
+        <p class="section-desc">
+          ALC may co-host events with aligned organisations. Partners are listed only where formally confirmed
+          for a specific event.
+        </p>
+        <div class="callout callout-warn" role="note">
+          <span class="callout-icon" aria-hidden="true">⚠️</span>
+          <div class="callout-body">
+            <p>
+              Partner organisations, co-hosts and sponsors will be listed for specific events only where
+              formally confirmed. ALC does not list unconfirmed partners.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    <div class="cta-band">
+      <div>
+        <h2>Ready to be part of the Collective?</h2>
+        <p>Law students, advocates, retired judges, researchers, and allied professionals are welcome.</p>
+      </div>
+      <div class="cta-band-actions">
+        <a href="join-alc.html" class="btn btn-primary btn-lg">Join ALC</a>
+        <a href="seek-legal-aid.html" class="btn btn-danger btn-lg">Seek Legal Aid</a>
+      </div>
+    </div>
+
+  </main>
+
+    <!-- ── Clean Minimal Footer ── -->
+  <footer class="alc-footer" role="contentinfo" style="margin-top:60px; padding:36px 0 24px; border-top:2px solid var(--alc-ink); background:#fff;">
+    <div class="alc-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="alc-seal" style="width:36px; height:36px;"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo" width="48" height="48"></span>
+          <strong style="font-family:var(--font-editorial); font-size:1.05rem;">Ambedkarite Lawyers Collective</strong>
+          <span style="color:var(--alc-muted); font-size:0.85rem;">&bull; Justice Through Law</span>
+        </div>
+        <div style="display:flex; gap:18px; font-size:0.88rem;">
+          <a href="mailto:connectwithalc@gmail.com" style="color:var(--alc-ink); text-decoration:none; font-weight:600;">connectwithalc@gmail.com</a>
+          <a href="https://wa.me/919651459549" target="_blank" rel="noopener" style="color:var(--alc-green); text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+        </div>
+      </div>
+
+      <div class="alc-legal-bar" style="border-top:1px solid var(--alc-line); padding-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--alc-muted);">
+        <span>&copy; 2026 Ambedkarite Lawyers Collective. Founded by Adv. Sushant Inderjeet Singh.</span>
+        <div class="alc-legal-links" style="display:flex; flex-wrap:wrap; gap:12px 18px;">
+          <a href="about.html" style="color:var(--alc-muted); text-decoration:none;">About</a>
+          <a href="seek-legal-aid.html" style="color:var(--alc-muted); text-decoration:none;">Legal Aid</a>
+          <a href="career.html" style="color:var(--alc-muted); text-decoration:none;">Careers</a>
+          <a href="privacy.html" style="color:var(--alc-muted); text-decoration:none;">Privacy</a>
+          <a href="terms.html" style="color:var(--alc-muted); text-decoration:none;">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="assets/js/main.js" defer></script>
+
+  <!-- Events page: tab switching, filter/search, empty-state logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ── Tabs ── */
+      const tablist = document.querySelector('[role="tablist"]');
+      const tabs    = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const panels  = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+
+      function activateTab(tab) {
+        tabs.forEach((t, i) => {
+          const isActive = t === tab;
+          t.setAttribute('aria-selected', String(isActive));
+          t.setAttribute('tabindex', isActive ? '0' : '-1');
+          if (isActive) {
+            panels[i].removeAttribute('hidden');
+            panels[i].classList.add('is-active');
+          } else {
+            panels[i].setAttribute('hidden', '');
+            panels[i].classList.remove('is-active');
+          }
+        });
+        // After switching, update counts in the newly active panel
+        const activePanel = panels[tabs.indexOf(tab)];
+        applyFilters(activePanel);
+      }
+
+      tablist.addEventListener('click', e => {
+        const tab = e.target.closest('[role="tab"]');
+        if (tab) activateTab(tab);
+      });
+
+      tablist.addEventListener('keydown', e => {
+        const idx = tabs.indexOf(document.activeElement);
+        if (idx === -1) return;
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          activateTab(prev);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          tabs[0].focus();
+          activateTab(tabs[0]);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          tabs[tabs.length - 1].focus();
+          activateTab(tabs[tabs.length - 1]);
+        }
+      });
+
+      /* ── Filter / Search (per panel) ── */
+      function applyFilters(panel) {
+        const searchEl   = panel.querySelector('[data-filter-search]');
+        const categoryEl = panel.querySelector('[data-filter-category]');
+        const countEl    = panel.querySelector('[data-filter-count]');
+        const emptyEl    = panel.querySelector('[data-empty-state]');
+        const cards      = Array.from(panel.querySelectorAll('.event-card'));
+
+        const query    = searchEl    ? searchEl.value.trim().toLowerCase()    : '';
+        const category = categoryEl ? categoryEl.value.toLowerCase()          : '';
+
+        let visible = 0;
+        cards.forEach(card => {
+          const cardCategory = (card.dataset.category || '').toLowerCase();
+          const cardText     = card.textContent.toLowerCase();
+
+          const matchCat    = !category || cardCategory === category;
+          const matchSearch = !query    || cardText.includes(query);
+          const show        = matchCat && matchSearch;
+
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        if (countEl) countEl.textContent = String(visible);
+        if (emptyEl) emptyEl.hidden = cards.length > 0 && visible > 0;
+
+        // If no cards exist at all, always show empty state
+        if (cards.length === 0 && emptyEl) emptyEl.hidden = false;
+      }
+
+      panels.forEach(panel => {
+        const searchEl   = panel.querySelector('[data-filter-search]');
+        const categoryEl = panel.querySelector('[data-filter-category]');
+
+        if (searchEl)   searchEl.addEventListener('input', () => applyFilters(panel));
+        if (categoryEl) categoryEl.addEventListener('change', () => applyFilters(panel));
+
+        // Initial state
+        applyFilters(panel);
+      });
+
+    })();
+  </script>
+
+  <script src="assets/js/dynamic-content.js" defer></script>
+  </body>
+</html>

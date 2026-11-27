@@ -1,0 +1,38 @@
+# Events Content
+# ==============
+# Schema for ALC events.
+# IMPORTANT: Only publish verified, confirmed events. Remove EXAMPLE entries before launch.
+
+schema:
+  required:
+    - title
+    - date       # ISO date YYYY-MM-DD
+    - category   # workshop | seminar | moot-court | networking | webinar | conference | community
+    - status     # upcoming | past | cancelled
+    - is_example
+  optional:
+    - time
+    - location   # physical address or "Online"
+    - description
+    - registration_url  # only if confirmed
+    - tags
+
+examples:
+  - title: "EXAMPLE — Legal Aid Workshop: Know Your Rights Under the SC/ST Act"
+    date: "2025-03-15"
+    category: workshop
+    status: upcoming
+    location: "New Delhi (venue TBC)"
+    description: "A practical workshop on the Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Act, 1989 and Amendment Act, 2015 — procedures, remedies and documentation."
+    is_example: true
+
+  - title: "EXAMPLE — ALC Networking Meet — Mumbai"
+    date: "2025-04-20"
+    category: networking
+    status: upcoming
+    location: "Mumbai (venue TBC)"
+    description: "An informal networking meet for Ambedkarite legal professionals in Mumbai."
+    is_example: true
+
+events: []
+# Add confirmed events here.

@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join the Ambedkarite Lawyers Collective (ALC) — Membership information for law students, advocates, researchers, retired judges, and allied professionals committed to justice and Dr. Ambedkar's constitutional vision.">
+  <meta name="theme-color" content="#0A1931">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Join ALC — Ambedkarite Lawyers Collective">
+  <meta property="og:description" content="Join ALC — a professional platform for Ambedkarite lawyers, law students and legal professionals committed to justice, equality, and Dr. Ambedkar's constitutional vision.">
+  <meta property="og:url" content="https://alc.org.in/join-alc.html">
+  <meta property="og:site_name" content="ALC">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <title>Join ALC — Ambedkarite Lawyers Collective</title>
+  <link rel="canonical" href="https://alc-website-gamma.vercel.app/join-alc.html">
+
+
+  <style>
+    /* ── Page-specific styles ── */
+
+    /* Hero variant for inner pages */
+    .page-hero {
+      background: linear-gradient(135deg, var(--color-navy, #0A1931) 0%, #122344 60%, #1a3360 100%);
+      color: #fff;
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(37,99,235,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-hero .container { position: relative; z-index: 1; }
+    .page-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 1.25rem;
+    }
+    .page-hero h1 {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      color: #fff;
+    }
+    .page-hero h1 em { font-style: italic; color: #93C5FD; }
+    .page-hero-lead {
+      font-size: 1.125rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.82);
+      max-width: 680px;
+    }
+
+    /* Notice phase banner */
+    .notice-phase {
+      background: #FFF7ED;
+      border-left: 4px solid #F59E0B;
+      border-radius: 0 0.5rem 0.5rem 0;
+      padding: 1rem 1.25rem;
+      margin: 2rem 0;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    .notice-phase-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .notice-phase-body { font-size: 0.9375rem; color: #92400E; line-height: 1.65; }
+    .notice-phase-body strong { color: #78350F; }
+
+    /* Section layout helpers */
+    .section { padding: 4rem 0; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-blue, #2563EB);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+      font-weight: 700;
+      color: var(--color-navy, #0A1931);
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--color-text-light, #64748B);
+      max-width: 640px;
+      line-height: 1.75;
+    }
+    .section-header--center { text-align: center; }
+    .section-header--center .section-desc { margin-left: auto; margin-right: auto; }
+
+    /* Benefits grid */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--color-gray-50, #F8FAFC);
+      border-radius: 0.5rem;
+      border: 1px solid var(--color-gray-200, #E2E8F0);
+    }
+    .benefit-icon { font-size: 1.25rem; flex-shrink: 0; }
+    .benefit-text { font-size: 0.9rem; color: var(--color-text-light, #64748B); line-height: 1.5; }
+    .benefit-text strong { color: var(--color-navy, #0A1931); display: block; margin-bottom: 0.2rem; font-size: 0.9375rem; }
+
+    /* Tier cards grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 1024px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px)  { .grid-3 { grid-template-columns: 1fr; } }
+
+    .tier-card {
+      background: #fff;
+      border: 1.5px solid var(--color-gray-200, #E2E8F0);
+      border-radius: 1rem;
+      padding: 1.75rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .tier-card:hover {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.09);
+      border-color: #93C5FD;
+    }
+    .tier-card--featured {
+      border-color: var(--color-blue, #2563EB);
+      background: linear-gradient(160deg, #EFF6FF 0%, #fff 60%);
+      box-shadow: 0 4px 20px rgba(37,99,235,0.1);
+      position: relative;
+    }
+    .tier-card--featured::before {
+      content: 'Most Common';
+      position: absolute;
+      top: -1px;
+      right: 1.25rem;
+      background: var(--color-blue, #2563EB);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0 0 0.4rem 0.4rem;
+    }
+    .tier-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .tier-name {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--color-navy, #0A1931);
+      margin-bottom: 0.4rem;
+    }
+    .tier-desc {
+      font-size: 0.875rem;
+      color: var(--color-text-light, #64748B);
+      line-height: 1.55;
+      margin-bottom: 1.1rem;
+    }
+    .tier-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.25rem;
+      flex: 1;
+    }
+    .tier-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--color-text-light, #64748B);
+      padding: 0.3rem 0;
+      border-bottom: 1px solid var(--color-gray-100, #F1F5F9);
+      line-height: 1.4;
+    }
+    .tier-features li:last-child { border-bottom: none; }
+    .tier-features li::before { content: '✓'; color: #16A34A; font-weight: 700; flex-shrink: 0; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .badge-amber {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    /* Callout blocks */
+    .callout-info {
+      background: #EFF6FF;
+      border-left: 4px solid #3B82F6;
+      border-radius: 0 0.5rem 0.5rem 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .callout-info p, .callout-info { font-size: 0.9375rem; color: #1E40AF; line-height: 1.7; }
+    .callout-warn {
+      background: #FFFBEB;
+      border-left: 4px solid #F59E0B;
+      border-radius: 0 0.5rem 0.5rem 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .callout-warn, .callout-warn p { font-size: 0.9375rem; color: #78350F; line-height: 1.7; }
+
+    /* Accordion */
+    .accordion { border: 1.5px solid var(--color-gray-200, #E2E8F0); border-radius: 0.75rem; overflow: hidden; }
+    .accordion-item { border-bottom: 1px solid var(--color-gray-200, #E2E8F0); }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 1.1rem 1.25rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--color-navy, #0A1931);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: background 0.15s;
+    }
+    .accordion-trigger:hover { background: var(--color-gray-50, #F8FAFC); }
+    .accordion-trigger[aria-expanded="true"] { background: #EFF6FF; color: var(--color-blue, #2563EB); }
+    .accordion-icon {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 50%;
+      background: var(--color-gray-200, #E2E8F0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-navy, #0A1931);
+      transition: transform 0.2s, background 0.15s;
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(45deg);
+      background: var(--color-blue, #2563EB);
+      color: #fff;
+    }
+    .accordion-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .accordion-panel[aria-hidden="false"] { max-height: 600px; }
+    .accordion-panel-inner {
+      padding: 0 1.25rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--color-text-light, #64748B);
+      line-height: 1.75;
+    }
+
+    /* Code of conduct block */
+    .conduct-box {
+      background: var(--color-gray-50, #F8FAFC);
+      border: 1.5px solid var(--color-gray-200, #E2E8F0);
+      border-radius: 0.75rem;
+      padding: 1.75rem 2rem;
+    }
+    .conduct-box h3 {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: 1.125rem;
+      color: var(--color-navy, #0A1931);
+      margin-bottom: 0.75rem;
+    }
+    .conduct-box p { font-size: 0.9375rem; color: var(--color-text-light, #64748B); line-height: 1.7; margin-bottom: 0.5rem; }
+
+    /* CTA Band */
+    .cta-band {
+      background: linear-gradient(135deg, var(--color-navy, #0A1931) 0%, #122344 100%);
+      color: #fff;
+      padding: 3.5rem 0;
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 0.75rem;
+    }
+    .cta-band p { color: rgba(255,255,255,0.75); margin-bottom: 2rem; }
+    .cta-band-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Buttons (supplement main.css) */
+    .btn { display: inline-block; font-weight: 600; border-radius: 0.4rem; text-decoration: none; cursor: pointer; transition: all 0.2s; padding: 0.6rem 1.4rem; font-size: 0.9375rem; border: 2px solid transparent; }
+    .btn-primary { background: var(--color-blue, #2563EB); color: #fff; border-color: var(--color-blue, #2563EB); }
+    .btn-primary:hover { background: #1D4ED8; border-color: #1D4ED8; }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,0.5); }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+    .btn-outline-blue { background: transparent; color: var(--color-blue, #2563EB); border-color: var(--color-blue, #2563EB); }
+    .btn-outline-blue:hover { background: var(--color-blue, #2563EB); color: #fff; }
+    .btn-lg { padding: 0.8rem 2rem; font-size: 1rem; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/unique-alc.css">
+  <!-- JSON-LD WebPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Join ALC — Ambedkarite Lawyers Collective",
+    "url": "https://alc-website-gamma.vercel.app/join-alc.html",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ambedkarite Lawyers Collective",
+      "url": "https://alc-website-gamma.vercel.app"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/jpeg" href="assets/img/alc-logo.jpg">
+  <link rel="apple-touch-icon" href="assets/img/alc-logo.jpg">
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 AA) -->
+  <a href="#main-content" class="alc-skip-link">Skip to main content</a>
+
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Announcement Bar -->
+  <div class="topbar" role="banner" style="background:#0A1931; color:#fff; font-size:0.78rem; padding:6px 0;">
+    <div class="alc-wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span>⚖️ Anchored in the constitutional vision of Dr. B. R. Ambedkar &bull; Justice Through Law</span>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <a href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%2C%20I%20would%20like%20to%20connect%20regarding%20ALC." target="_blank" rel="noopener" style="color:#86efac; text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="alc-header" role="banner">
+    <div class="alc-header-inner">
+      <a class="alc-brand" aria-label="Ambedkarite Lawyers Collective, Home" href="index.html">
+        <span class="alc-seal"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo"></span>
+        <div class="alc-brand-titles">
+          <strong>Ambedkarite Lawyers Collective</strong>
+          <small>Justice Through Law</small>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="alc-nav" id="alc-nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="seek-legal-aid.html">Legal Aid</a>
+        <a href="career.html">Careers &amp; Mentorship</a>
+        <a href="contact.html">Contact</a>
+      
+        <!-- Mobile Drawer CTAs -->
+        <div class="alc-nav-mobile-actions">
+          <a href="join-alc.html" class="alc-btn alc-btn-primary alc-btn-mobile-cta">Apply for Membership</a>
+          <a target="_blank" rel="noopener" class="alc-btn alc-btn-wa-mobile" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" style="vertical-align:middle; margin-right:6px;"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+            Chat on WhatsApp (+91 96514 59549)
+          </a>
+        </div>
+      </nav>
+
+      <!-- Action Group -->
+      <div class="alc-header-actions">
+        <!-- WhatsApp One-Tap Link -->
+        <a target="_blank" rel="noopener" aria-label="WhatsApp Helpline" title="Chat on WhatsApp (+91 96514 59549)" class="alc-wa-btn" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="20" height="20">
+            <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path>
+          </svg>
+        </a>
+
+        <a href="join-alc.html" class="alc-btn alc-btn-primary">Apply for Membership</a>
+
+        <button type="button" class="alc-burger" id="alc-burger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="join-hero-heading">
+      <div class="container">
+        <div class="page-hero-eyebrow">
+          <span aria-hidden="true">◆</span> Membership &bull; ALC Collective
+        </div>
+        <h1 id="join-hero-heading">
+          Join the<br><em>Ambedkarite Lawyers Collective</em>
+        </h1>
+        <p class="page-hero-lead">
+          ALC brings together law students, advocates, researchers, retired judges, and allied professionals committed to justice, equality, and Dr. Ambedkar's constitutional vision.
+        </p>
+      </div>
+    </section>
+
+    <!-- A. Why Join ALC -->
+    <section class="section" aria-labelledby="why-join-heading">
+      <div class="container">
+        <div class="section-label">Why Join</div>
+        <h2 class="section-title" id="why-join-heading">Why Join ALC?</h2>
+        <p class="section-desc">
+          Membership in ALC connects you to a growing community of Ambedkarite legal professionals and equips you with resources, networks, and opportunities to advance your practice and your mission.
+        </p>
+
+        <div class="benefits-grid" role="list">
+          <div class="benefit-item" role="listitem">
+            <div class="benefit-icon" aria-hidden="true">🤝</div>
+            <div class="benefit-text">
+              <strong>Professional Network</strong>
+              Connect with Ambedkarite lawyers, advocates, researchers, and judges across India and internationally.
+            </div>
+          </div>
+          <div class="benefit-item" role="listitem">
+            <div class="benefit-icon" aria-hidden="true">📋</div>
+            <div class="benefit-text">
+              <strong>Opportunity Alerts</strong>
+              Access a curated tracker of internships, clerkships, fellowships, scholarships, and legal jobs.
+            </div>
+          </div>
+          <div class="benefit-item" role="listitem">
+            <div class="benefit-icon" aria-hidden="true">🎯</div>
+            <div class="benefit-text">
+              <strong>Mentorship Access</strong>
+              Be paired with or become a mentor — connecting students and junior advocates with experienced professionals.
+            </div>
+          </div>
+          <div class="benefit-item" role="listitem">
+            <div class="benefit-icon" aria-hidden="true">📅</div>
+            <div class="benefit-text">
+              <strong>Event Invitations</strong>
+              Priority access to ALC workshops, seminars, moot courts, networking meets, and advocacy sessions.
+            </div>
+          </div>
+          <div class="benefit-item" role="listitem">
+            <div class="benefit-icon" aria-hidden="true">🏛️</div>
+            <div class="benefit-text">
+              <strong>Pro Bono Panel Membership</strong>
+              Join our pro bono litigation panel and constitutional research desk.
+            </div>
+          </div>
+          <div class="benefit-item" role="listitem">
+            <div class="benefit-icon" aria-hidden="true">📚</div>
+            <div class="benefit-text">
+              <strong>Legal Resources &amp; Toolkits</strong>
+              Access ALC's growing library of legal toolkits, RTI templates, case summaries, and constitutional research.
+            </div>
+          </div>
+          <div class="benefit-item" role="listitem">
+            <div class="benefit-icon" aria-hidden="true">📊</div>
+            <div class="benefit-text">
+              <strong>Representation Audit Contribution</strong>
+              Contribute to and access ALC's audit of SC, ST, OBC, and women's representation in India's legal institutions.
+            </div>
+          </div>
+          <div class="benefit-item" role="listitem">
+            <div class="benefit-icon" aria-hidden="true">⚖️</div>
+            <div class="benefit-text">
+              <strong>Constitutional Advocacy</strong>
+              Participate in ALC's strategic litigation, PIL work, and constitutional advocacy for justice and equality.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. Membership Tiers -->
+    <section class="section" style="background: var(--color-gray-50, #F8FAFC);" aria-labelledby="tiers-heading">
+      <div class="container">
+        <div class="section-header--center" style="margin-bottom: 2.5rem;">
+          <div class="section-label">Membership Tiers</div>
+          <h2 class="section-title" id="tiers-heading">Find Your Membership Tier</h2>
+          <p class="section-desc" style="margin: 0 auto;">
+            ALC welcomes professionals at every stage of a legal career. Choose the membership category that corresponds to your current professional role and interests.
+          </p>
+        </div>
+
+        <div class="grid-3" role="list">
+
+          <!-- 1. Student Member -->
+          <article class="tier-card" role="listitem" aria-label="Student Member tier">
+            <div class="tier-icon" aria-hidden="true">🎓</div>
+            <div class="tier-name">Student Member</div>
+            <div class="tier-desc">Law students and recent graduates taking their first steps in the legal profession.</div>
+            <ul class="tier-features" aria-label="Student Member benefits">
+              <li>Opportunities tracker (internships, scholarships, clerkships)</li>
+              <li>ALC events and workshops</li>
+              <li>Mentorship access — be paired with an advocate</li>
+              <li>Pro bono litigation network</li>
+            </ul>
+            <span class="badge badge-amber" aria-label="Status: Applications Opening Soon">Applications Opening Soon</span>
+          </article>
+
+          <!-- 2. Advocate Member (featured) -->
+          <article class="tier-card tier-card--featured" role="listitem" aria-label="Advocate Member tier">
+            <div class="tier-icon" aria-hidden="true">⚖️</div>
+            <div class="tier-name">Advocate Member</div>
+            <div class="tier-desc">Junior and senior advocates enrolled with any Bar Council in India.</div>
+            <ul class="tier-features" aria-label="Advocate Member benefits">
+              <li>All Student Member benefits</li>
+              <li>Professional directory listing</li>
+              <li>Chamber placement assistance</li>
+              <li>ALC flagship events and seminars</li>
+              <li>PIL and constitutional advocacy participation</li>
+            </ul>
+            <span class="badge badge-amber" aria-label="Status: Applications Opening Soon">Applications Opening Soon</span>
+          </article>
+
+          <!-- 3. Researcher / Academic -->
+          <article class="tier-card" role="listitem" aria-label="Researcher / Academic tier">
+            <div class="tier-icon" aria-hidden="true">📚</div>
+            <div class="tier-name">Researcher / Academic</div>
+            <div class="tier-desc">Legal researchers, law school faculty, and Ph.D. scholars in law and related disciplines.</div>
+            <ul class="tier-features" aria-label="Researcher / Academic benefits">
+              <li>ALC research network access</li>
+              <li>Publications and commentary platform</li>
+              <li>Speaking opportunities at ALC events</li>
+              <li>All standard member benefits</li>
+            </ul>
+            <span class="badge badge-amber" aria-label="Status: Applications Opening Soon">Applications Opening Soon</span>
+          </article>
+
+          <!-- 4. Retired Judge / Senior Professional -->
+          <article class="tier-card" role="listitem" aria-label="Retired Judge / Senior Professional tier">
+            <div class="tier-icon" aria-hidden="true">🏛️</div>
+            <div class="tier-name">Retired Judge / Senior Professional</div>
+            <div class="tier-desc">Retired judges and senior legal professionals who wish to contribute to ALC's mission.</div>
+            <ul class="tier-features" aria-label="Retired Judge / Senior Professional benefits">
+              <li>Mentor listing in ALC directory</li>
+              <li>Speaker and keynote opportunities</li>
+              <li>Advisory and governance roles</li>
+              <li>All standard member benefits</li>
+            </ul>
+            <span class="badge badge-amber" aria-label="Status: Applications Opening Soon">Applications Opening Soon</span>
+          </article>
+
+          <!-- 5. Corporate / In-House Lawyer -->
+          <article class="tier-card" role="listitem" aria-label="Corporate / In-House Lawyer tier">
+            <div class="tier-icon" aria-hidden="true">💼</div>
+            <div class="tier-name">Corporate / In-House Lawyer</div>
+            <div class="tier-desc">Law firm professionals and corporate legal department lawyers committed to ALC's values.</div>
+            <ul class="tier-features" aria-label="Corporate / In-House Lawyer benefits">
+              <li>ALC professional network access</li>
+              <li>Events and networking sessions</li>
+              <li>Pro bono and PIL opportunities</li>
+              <li>All standard member benefits</li>
+            </ul>
+            <span class="badge badge-amber" aria-label="Status: Applications Opening Soon">Applications Opening Soon</span>
+          </article>
+
+          <!-- 6. Associate Ally / International -->
+          <article class="tier-card" role="listitem" aria-label="Associate Ally / International tier">
+            <div class="tier-icon" aria-hidden="true">🌍</div>
+            <div class="tier-name">Associate Ally / International</div>
+            <div class="tier-desc">International lawyers, scholars, and allied professionals who support ALC's mission.</div>
+            <ul class="tier-features" aria-label="Associate Ally / International benefits">
+              <li>ALC international network access</li>
+              <li>Events and conferences</li>
+              <li>Research publications and collaborations</li>
+            </ul>
+            <span class="badge badge-amber" aria-label="Status: Applications Opening Soon">Applications Opening Soon</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- C. How to Express Interest (Phase 1) -->
+    <section class="section" aria-labelledby="express-interest-heading">
+      <div class="container" style="max-width: 780px;">
+        <div class="section-label">Phase 1 — Express Interest</div>
+        <h2 class="section-title" id="express-interest-heading">How to Express Interest</h2>
+
+        <div class="callout-info" role="note" aria-label="Phase 1 membership information">
+          <p>
+            <strong>ALC's formal membership portal is currently being developed.</strong> In the meantime, law students, advocates, researchers, and other professionals interested in joining ALC are invited to reach out via the Contact page. Please include your <strong>name</strong>, <strong>professional role</strong> (student / advocate / researcher etc.), and your <strong>city / institution</strong>.
+          </p>
+        </div>
+
+        <p style="font-size: 0.9375rem; color: var(--color-text-light, #64748B); line-height: 1.75; margin: 1.5rem 0;">
+          Your expression of interest will be acknowledged by an ALC member. You will be contacted when the formal membership portal launches and when opportunities, events, or resources relevant to your profile become available.
+        </p>
+
+        <a href="contact.html" class="btn btn-primary btn-lg" aria-label="Contact ALC to express membership interest">
+          Contact ALC to Express Interest →
+        </a>
+      </div>
+    </section>
+
+    <!-- D. Associate Ally Programme -->
+    <section class="section" style="background: var(--color-gray-50, #F8FAFC);" aria-labelledby="ally-heading">
+      <div class="container" style="max-width: 780px;">
+        <div class="section-label">Associate Ally Programme</div>
+        <h2 class="section-title" id="ally-heading">Support ALC's Mission</h2>
+        <p style="font-size: 0.9375rem; color: var(--color-text-light, #64748B); line-height: 1.75; margin-bottom: 1.25rem;">
+          The Associate Ally / International tier is open to individuals who support ALC's mission and want to remain connected but are not Ambedkarite legal professionals in the primary sense. This includes civil society professionals, academics from adjacent disciplines, international human rights lawyers, and others whose work aligns with ALC's values of justice, equality, and constitutional morality.
+        </p>
+        <p style="font-size: 0.9375rem; color: var(--color-text-light, #64748B); line-height: 1.75; margin-bottom: 1.5rem;">
+          Associate Allies receive access to ALC's network, event invitations, and research publications. Full details of the programme will be published when the membership portal launches.
+        </p>
+        <a href="contact.html" class="btn btn-outline-blue" aria-label="Contact ALC about the Associate Ally programme">
+          Contact ALC About Ally Membership →
+        </a>
+      </div>
+    </section>
+
+    <!-- E. Code of Conduct Notice -->
+    <section class="section" aria-labelledby="conduct-heading">
+      <div class="container" style="max-width: 780px;">
+        <div class="section-label">Membership Standards</div>
+        <h2 class="section-title" id="conduct-heading">Code of Conduct</h2>
+
+        <div class="conduct-box" role="note">
+          <h3>⚖️ Upholding ALC's Values</h3>
+          <p>
+            ALC members are expected to uphold professional ethics, respect for all community members, and alignment with ALC's core values of <strong>justice</strong>, <strong>equality</strong>, and <strong>constitutional morality</strong>.
+          </p>
+          <p>
+            This includes adherence to the Bar Council of India Rules and applicable professional codes, treating all members and community participants with dignity and respect, and actively supporting ALC's mission rather than undermining it.
+          </p>
+          <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--color-text-light, #64748B);">
+            <strong>Full Code of Conduct:</strong> Forthcoming — pending finalisation. It will be published on the <a href="about.html#governance">About ALC — Governance page</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. FAQ Accordion -->
+    <section class="section" style="background: var(--color-gray-50, #F8FAFC);" aria-labelledby="faq-heading">
+      <div class="container" style="max-width: 780px;">
+        <div class="section-header--center" style="margin-bottom: 2rem;">
+          <div class="section-label">FAQ</div>
+          <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="accordion" role="list">
+
+          <!-- FAQ 1 -->
+          <div class="accordion-item" role="listitem">
+            <button
+              class="accordion-trigger"
+              aria-controls="faq-1"
+              aria-expanded="false"
+              id="faq-trigger-1"
+            >
+              Who can join ALC?
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="accordion-panel"
+              id="faq-1"
+              role="region"
+              aria-labelledby="faq-trigger-1"
+              aria-hidden="true"
+            >
+              <div class="accordion-panel-inner">
+                ALC welcomes law students, advocates (at any stage), legal researchers, academicians, retired judges, law firm professionals, corporate lawyers, in-house counsel, social activists with legal work, and international lawyers and scholars. Detailed eligibility criteria will be published with the formal membership portal.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="accordion-item" role="listitem">
+            <button
+              class="accordion-trigger"
+              aria-controls="faq-2"
+              aria-expanded="false"
+              id="faq-trigger-2"
+            >
+              Is ALC membership free?
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="accordion-panel"
+              id="faq-2"
+              role="region"
+              aria-labelledby="faq-trigger-2"
+              aria-hidden="true"
+            >
+              <div class="accordion-panel-inner">
+                Membership fee details are currently being finalised. ALC is committed to keeping membership accessible, particularly for students and early-career professionals. Details will be published with the membership portal.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="accordion-item" role="listitem">
+            <button
+              class="accordion-trigger"
+              aria-controls="faq-3"
+              aria-expanded="false"
+              id="faq-trigger-3"
+            >
+              How will I be notified when membership opens?
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="accordion-panel"
+              id="faq-3"
+              role="region"
+              aria-labelledby="faq-trigger-3"
+              aria-hidden="true"
+            >
+              <div class="accordion-panel-inner">
+                Express your interest via the <a href="contact.html">Contact page</a> and ALC will notify you when the formal portal launches. Please include your name, role, and city/institution in your message.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="accordion-item" role="listitem">
+            <button
+              class="accordion-trigger"
+              aria-controls="faq-4"
+              aria-expanded="false"
+              id="faq-trigger-4"
+            >
+              Does ALC have a code of conduct?
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div
+              class="accordion-panel"
+              id="faq-4"
+              role="region"
+              aria-labelledby="faq-trigger-4"
+              aria-hidden="true"
+            >
+              <div class="accordion-panel-inner">
+                Yes. ALC's Code of Conduct is currently being finalised and will be published on the <a href="about.html#governance">About ALC page</a>. All members will be expected to comply with it.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    <div class="cta-band" role="complementary" aria-label="Join ALC call to action">
+      <div class="container">
+        <h2>Ready to be part of the Collective?</h2>
+        <p>Law students, advocates, retired judges, researchers, and allied professionals are welcome.</p>
+        <div class="cta-band-actions">
+          <a href="contact.html" class="btn btn-primary btn-lg">Express Your Interest</a>
+          <a href="seek-legal-aid.html" class="btn btn-danger btn-lg">Seek Legal Aid</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+    <!-- ── Clean Minimal Footer ── -->
+  <footer class="alc-footer" role="contentinfo" style="margin-top:60px; padding:36px 0 24px; border-top:2px solid var(--alc-ink); background:#fff;">
+    <div class="alc-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="alc-seal" style="width:36px; height:36px;"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo"></span>
+          <strong style="font-family:var(--font-editorial); font-size:1.05rem;">Ambedkarite Lawyers Collective</strong>
+          <span style="color:var(--alc-muted); font-size:0.85rem;">&bull; Justice Through Law</span>
+        </div>
+        <div style="display:flex; gap:18px; font-size:0.88rem;">
+          <a href="mailto:connectwithalc@gmail.com" style="color:var(--alc-ink); text-decoration:none; font-weight:600;">connectwithalc@gmail.com</a>
+          <a href="https://wa.me/919651459549" target="_blank" rel="noopener" style="color:var(--alc-green); text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+        </div>
+      </div>
+
+      <div class="alc-legal-bar" style="border-top:1px solid var(--alc-line); padding-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--alc-muted);">
+        <span>&copy; 2026 Ambedkarite Lawyers Collective. Founded by Adv. Sushant Inderjeet Singh.</span>
+        <div class="alc-legal-links" style="display:flex; flex-wrap:wrap; gap:12px 18px;">
+          
+          <a href="about.html" style="color:var(--alc-muted); text-decoration:none;">About</a>
+          <a href="seek-legal-aid.html" style="color:var(--alc-muted); text-decoration:none;">Legal Aid</a>
+          <a href="career.html" style="color:var(--alc-muted); text-decoration:none;">Careers</a>
+          <a href="privacy.html" style="color:var(--alc-muted); text-decoration:none;">Privacy</a>
+          <a href="terms.html" style="color:var(--alc-muted); text-decoration:none;">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="assets/js/main.js" defer></script>
+  <script>
+    // Accordion interaction
+    document.querySelectorAll('.accordion-trigger').forEach(function(trigger) {
+      trigger.addEventListener('click', function() {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        // Close all
+        document.querySelectorAll('.accordion-trigger').forEach(function(t) {
+          t.setAttribute('aria-expanded', 'false');
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.setAttribute('aria-hidden', 'true');
+        });
+        // Open clicked if it was closed
+        if (!expanded) {
+          this.setAttribute('aria-expanded', 'true');
+          var panel = document.getElementById(this.getAttribute('aria-controls'));
+          if (panel) panel.setAttribute('aria-hidden', 'false');
+        }
+      });
+    });
+  </script>
+  <script src="assets/js/dynamic-content.js" defer></script>
+  </body>
+</html>

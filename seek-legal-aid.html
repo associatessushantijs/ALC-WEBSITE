@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seek Legal Aid — Ambedkarite Lawyers Collective (ALC). If you or someone you know requires legal assistance, ALC can help connect you with legal professionals for matters involving caste-based discrimination, fundamental rights violations, and more.">
+  <meta name="theme-color" content="#0A1931">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Seek Legal Aid — Ambedkarite Lawyers Collective (ALC)">
+  <meta property="og:description" content="ALC can help connect you with legal professionals for matters involving caste-based discrimination, fundamental rights violations, and more. Learn how to reach us.">
+  <meta property="og:url" content="https://alc.org.in/seek-legal-aid.html">
+  <meta property="og:site_name" content="ALC">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <title>Seek Legal Aid — Ambedkarite Lawyers Collective</title>
+  <link rel="canonical" href="https://alc-website-gamma.vercel.app/seek-legal-aid.html">
+
+
+  <style>
+    /* ── Page-specific styles ── */
+
+    /* Hero variant — red/amber accent for legal aid urgency */
+    .page-hero {
+      background: linear-gradient(135deg, #1a0a0a 0%, #2d0f0f 50%, #3d1515 100%);
+      color: #fff;
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 65% 50%, rgba(220,38,38,0.2) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .page-hero .container { position: relative; z-index: 1; }
+    .page-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 1.25rem;
+    }
+    .page-hero h1 {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      color: #fff;
+    }
+    .page-hero h1 em { font-style: italic; color: #FCA5A5; }
+    .page-hero-lead {
+      font-size: 1.125rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.82);
+      max-width: 680px;
+    }
+    .page-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(220,38,38,0.25);
+      border: 1px solid rgba(220,38,38,0.4);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #FCA5A5;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Section helpers */
+    .section { padding: 4rem 0; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #DC2626;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+      font-weight: 700;
+      color: var(--color-navy, #0A1931);
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--color-text-light, #64748B);
+      max-width: 640px;
+      line-height: 1.75;
+    }
+    .section-header--center { text-align: center; }
+    .section-header--center .section-desc { margin-left: auto; margin-right: auto; }
+
+    /* Who can seek — list */
+    .eligibility-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.75rem;
+    }
+    .eligibility-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      background: #FFF5F5;
+      border: 1px solid #FECACA;
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      color: var(--color-navy, #0A1931);
+      line-height: 1.5;
+    }
+    .eligibility-list li::before {
+      content: '→';
+      color: #DC2626;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    /* Callout blocks */
+    .callout-secure {
+      background: #FFF1F2;
+      border: 2px solid #DC2626;
+      border-radius: 0.75rem;
+      padding: 1.5rem 1.75rem;
+      margin: 1.5rem 0;
+    }
+    .callout-secure-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #991B1B;
+      margin-bottom: 1rem;
+    }
+    .callout-secure-header .callout-icon { font-size: 1.25rem; }
+    .callout-secure p {
+      font-size: 0.9rem;
+      color: #7F1D1D;
+      line-height: 1.75;
+      margin-bottom: 0.65rem;
+    }
+    .callout-secure p:last-child { margin-bottom: 0; }
+
+    .callout-warn {
+      background: #FFFBEB;
+      border-left: 4px solid #F59E0B;
+      border-radius: 0 0.5rem 0.5rem 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .callout-warn, .callout-warn p { font-size: 0.9375rem; color: #78350F; line-height: 1.7; }
+    .callout-warn a { color: #92400E; font-weight: 600; }
+
+    .callout-info {
+      background: #EFF6FF;
+      border-left: 4px solid #3B82F6;
+      border-radius: 0 0.5rem 0.5rem 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .callout-info, .callout-info p { font-size: 0.9375rem; color: #1E40AF; line-height: 1.7; }
+
+    /* Step-by-step process */
+    .process-steps {
+      list-style: none;
+      padding: 0;
+      margin: 1.75rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .process-step {
+      display: flex;
+      gap: 1.25rem;
+      position: relative;
+    }
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 1.3rem;
+      top: 2.75rem;
+      bottom: 0;
+      width: 2px;
+      background: var(--color-gray-200, #E2E8F0);
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      background: var(--color-navy, #0A1931);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .step-body {
+      padding-bottom: 2rem;
+      flex: 1;
+    }
+    .step-body h3 {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--color-navy, #0A1931);
+      margin-bottom: 0.35rem;
+    }
+    .step-body p {
+      font-size: 0.875rem;
+      color: var(--color-text-light, #64748B);
+      line-height: 1.65;
+    }
+
+    /* Prominent contact CTA */
+    .contact-cta-block {
+      background: linear-gradient(135deg, var(--color-navy, #0A1931) 0%, #122344 100%);
+      border-radius: 1rem;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      color: #fff;
+      margin: 2rem 0;
+    }
+    .contact-cta-block h3 {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .contact-cta-block p { color: rgba(255,255,255,0.75); margin-bottom: 1.5rem; font-size: 0.9375rem; }
+
+    /* Emergency NALSA box */
+    .nalsa-box {
+      background: #fff;
+      border: 1.5px solid var(--color-gray-200, #E2E8F0);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    .nalsa-helpline {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: #DC2626;
+    }
+    .nalsa-label { font-size: 0.8rem; color: var(--color-text-light, #64748B); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .nalsa-links { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .nalsa-links a {
+      display: inline-block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-blue, #2563EB);
+      text-decoration: none;
+      border: 1px solid var(--color-blue, #2563EB);
+      border-radius: 0.35rem;
+      padding: 0.35rem 0.85rem;
+      transition: all 0.2s;
+    }
+    .nalsa-links a:hover { background: var(--color-blue, #2563EB); color: #fff; }
+
+    /* CTA Band */
+    .cta-band {
+      background: linear-gradient(135deg, var(--color-navy, #0A1931) 0%, #122344 100%);
+      color: #fff;
+      padding: 3.5rem 0;
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 0.75rem;
+    }
+    .cta-band p { color: rgba(255,255,255,0.75); margin-bottom: 2rem; }
+    .cta-band-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* For advocates section */
+    .advocate-band {
+      background: #EFF6FF;
+      border-top: 1px solid #BFDBFE;
+      border-bottom: 1px solid #BFDBFE;
+      padding: 2.5rem 0;
+      text-align: center;
+    }
+    .advocate-band h2 {
+      font-family: var(--font-serif, 'Playfair Display', serif);
+      font-size: 1.5rem;
+      color: var(--color-navy, #0A1931);
+      margin-bottom: 0.65rem;
+    }
+    .advocate-band p { color: var(--color-text-light, #64748B); font-size: 0.9375rem; margin-bottom: 1.5rem; max-width: 580px; margin-left: auto; margin-right: auto; }
+
+    /* Buttons */
+    .btn { display: inline-block; font-weight: 600; border-radius: 0.4rem; text-decoration: none; cursor: pointer; transition: all 0.2s; padding: 0.6rem 1.4rem; font-size: 0.9375rem; border: 2px solid transparent; }
+    .btn-primary { background: var(--color-blue, #2563EB); color: #fff; border-color: var(--color-blue, #2563EB); }
+    .btn-primary:hover { background: #1D4ED8; border-color: #1D4ED8; }
+    .btn-danger { background: #DC2626; color: #fff; border-color: #DC2626; }
+    .btn-danger:hover { background: #B91C1C; border-color: #B91C1C; }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,0.5); }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+    .btn-outline-blue { background: transparent; color: var(--color-blue, #2563EB); border-color: var(--color-blue, #2563EB); }
+    .btn-outline-blue:hover { background: var(--color-blue, #2563EB); color: #fff; }
+    .btn-outline-red { background: transparent; color: #DC2626; border-color: #DC2626; }
+    .btn-outline-red:hover { background: #DC2626; color: #fff; }
+    .btn-lg { padding: 0.8rem 2rem; font-size: 1rem; }
+    .btn-xl { padding: 1rem 2.5rem; font-size: 1.0625rem; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/unique-alc.css">
+  <!-- JSON-LD FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the ALC Pro Bono Legal Aid Panel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The ALC Pro Bono Panel is a voluntary coordination network connecting advocates with public interest and constitutional defense matters across trial and appellate courts in India."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does submitting a legal aid request create an advocate-client relationship?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Viewing this site or transmitting an inquiry does not create an advocate-client relationship. Representation begins solely upon formal execution of a Vakalatnama by an empanelled advocate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who is eligible for ALC pro bono assistance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Indigent citizens, underrepresented communities, and individuals facing constitutional rights infringements who cannot afford commercial legal representation."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/jpeg" href="assets/img/alc-logo.jpg">
+  <link rel="apple-touch-icon" href="assets/img/alc-logo.jpg">
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG 2.2 AA) -->
+  <a href="#main-content" class="alc-skip-link">Skip to main content</a>
+
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Announcement Bar -->
+  <div class="topbar" role="banner" style="background:#0A1931; color:#fff; font-size:0.78rem; padding:6px 0;">
+    <div class="alc-wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span>⚖️ Anchored in the constitutional vision of Dr. B. R. Ambedkar &bull; Justice Through Law</span>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <a href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%2C%20I%20would%20like%20to%20connect%20regarding%20ALC." target="_blank" rel="noopener" style="color:#86efac; text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="alc-header" role="banner">
+    <div class="alc-header-inner">
+      <a class="alc-brand" aria-label="Ambedkarite Lawyers Collective, Home" href="index.html">
+        <span class="alc-seal"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo" width="48" height="48"></span>
+        <div class="alc-brand-titles">
+          <strong>Ambedkarite Lawyers Collective</strong>
+          <small>Justice Through Law</small>
+        </div>
+      </a>
+
+      <!-- Clean Navigation -->
+      <nav class="alc-nav" id="alc-nav" role="navigation" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="seek-legal-aid.html">Legal Aid</a>
+        <a href="career.html">Careers &amp; Mentorship</a>
+        <a href="contact.html">Contact</a>
+      
+        <!-- Mobile Drawer CTAs -->
+        <div class="alc-nav-mobile-actions">
+          <a href="join-alc.html" class="alc-btn alc-btn-primary alc-btn-mobile-cta">Apply for Membership</a>
+          <a target="_blank" rel="noopener" class="alc-btn alc-btn-wa-mobile" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" style="vertical-align:middle; margin-right:6px;"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+            Chat on WhatsApp (+91 96514 59549)
+          </a>
+        </div>
+      </nav>
+
+      <!-- Action Group -->
+      <div class="alc-header-actions">
+        <!-- WhatsApp One-Tap Link -->
+        <a target="_blank" rel="noopener" aria-label="WhatsApp Helpline" title="Chat on WhatsApp (+91 96514 59549)" class="alc-wa-btn" href="https://wa.me/919651459549?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20connect%20regarding%20ALC.">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="20" height="20">
+            <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path>
+          </svg>
+        </a>
+
+        <a href="join-alc.html" class="alc-btn alc-btn-primary">Apply for Membership</a>
+
+        <button type="button" class="alc-burger" id="alc-burger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="legal-aid-hero-heading">
+      <div class="container">
+        <div class="page-hero-badge" role="note">
+          <span aria-hidden="true">🔒</span>
+          Phase 1 — Contact-Based Referral (No Online Case Submission)
+        </div>
+        <div class="page-hero-eyebrow">
+          <span aria-hidden="true">◆</span> Access to Justice &bull; ALC Pro Bono Network
+        </div>
+        <h1 id="legal-aid-hero-heading">
+          Seek<br><em>Legal Aid</em>
+        </h1>
+        <p class="page-hero-lead">
+          If you or someone you know requires legal assistance, this page explains how ALC can help connect you with legal professionals.
+        </p>
+      </div>
+    </section>
+
+    <!-- A. Who Can Seek Legal Aid -->
+    <section class="section" aria-labelledby="eligibility-heading">
+      <div class="container">
+        <div class="section-label">Who We Can Help</div>
+        <h2 class="section-title" id="eligibility-heading">Who Can Seek Legal Aid</h2>
+        <p class="section-desc">
+          ALC's pro bono network focuses on matters involving constitutional rights, caste-based discrimination, and the rights of marginalised communities. The following individuals and groups are encouraged to reach out:
+        </p>
+
+        <ul class="eligibility-list" aria-label="Categories of individuals who can seek legal aid">
+          <li>Victims of caste-based discrimination and atrocities — including matters under the SC/ST (Prevention of Atrocities) Act</li>
+          <li>Victims of wrongful prosecution, custodial abuse, and illegal detention</li>
+          <li>Individuals whose fundamental rights under the Constitution of India have been violated</li>
+          <li>Persons facing housing, land, and livelihood rights violations</li>
+          <li>Victims of women's rights violations and gender-based discrimination</li>
+          <li>Individuals and communities facing violations of Dalit, Adivasi, and OBC rights</li>
+        </ul>
+
+        <p style="font-size: 0.9375rem; color: var(--color-text-light, #64748B); line-height: 1.75; margin-top: 1rem;">
+          <strong style="color: var(--color-navy, #0A1931);">Grassroots activists and organisations</strong> assisting affected communities may also contact ALC for referrals and support.
+        </p>
+      </div>
+    </section>
+
+    <!-- B. Important Notices -->
+    <section class="section" style="background: var(--color-gray-50, #F8FAFC);" aria-labelledby="notices-heading">
+      <div class="container" style="max-width: 820px;">
+        <div class="section-label">Important Notices</div>
+        <h2 class="section-title" id="notices-heading">Please Read Before Contacting ALC</h2>
+
+        <div class="callout-secure" role="alert" aria-label="Important security and legal notice">
+          <div class="callout-secure-header">
+            <span class="callout-icon" aria-hidden="true">🔒</span>
+            IMPORTANT: Do Not Share Sensitive Information Online
+          </div>
+          <p>
+            <strong>This website does not collect sensitive case information.</strong> Do not share case details, evidence, court documents, government IDs, or confidential information through this website. Doing so could compromise your safety and legal proceedings.
+          </p>
+          <p>
+            Visiting this website or contacting ALC does not create a lawyer-client relationship. ALC's ability to assist is subject to availability of pro bono advocates, eligibility assessment, and organisational capacity. <strong>ALC does not guarantee legal representation.</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. How to Reach ALC (Phase 1) -->
+    <section class="section" aria-labelledby="process-heading">
+      <div class="container" style="max-width: 820px;">
+        <div class="section-label">How to Reach Us — Phase 1</div>
+        <h2 class="section-title" id="process-heading">Step-by-Step Process</h2>
+        <p style="font-size: 0.9375rem; color: var(--color-text-light, #64748B); line-height: 1.75; margin-bottom: 2rem;">
+          In Phase 1, ALC operates through a contact-based referral process. No sensitive case details should be shared through this website or in an initial contact message.
+        </p>
+
+        <ol class="process-steps" aria-label="Step-by-step process to seek legal aid">
+          <li class="process-step">
+            <div class="step-num" aria-label="Step 1">1</div>
+            <div class="step-body">
+              <h3>Send a Brief, Non-Confidential Message</h3>
+              <p>Use the <a href="contact.html">Contact page</a> to send ALC a brief message describing — in general terms, without sensitive details — the <strong>type of matter</strong> (e.g., "atrocity act matter", "custodial abuse", "land rights") and your <strong>location</strong> (state / district).</p>
+            </div>
+          </li>
+          <li class="process-step">
+            <div class="step-num" aria-label="Step 2">2</div>
+            <div class="step-body">
+              <h3>Acknowledgement</h3>
+              <p>An ALC member will acknowledge your message within [timeframe — pending]. You will receive confirmation that your message has been received.</p>
+            </div>
+          </li>
+          <li class="process-step">
+            <div class="step-num" aria-label="Step 3">3</div>
+            <div class="step-body">
+              <h3>Assessment</h3>
+              <p>ALC will assess whether and how it can assist, based on available resources, the nature of the matter, and organisational capacity. ALC will contact you to discuss next steps.</p>
+            </div>
+          </li>
+          <li class="process-step">
+            <div class="step-num" aria-label="Step 4">4</div>
+            <div class="step-body">
+              <h3>Referral or Connection</h3>
+              <p>If ALC can assist, it will connect you with a suitable legal professional or organisation under appropriate privacy protections. ALC may also refer you to other legal aid organisations or State Legal Services Authorities if more appropriate.</p>
+            </div>
+          </li>
+          <li class="process-step" style="--last: true;">
+            <div class="step-num" aria-label="Step 5">5</div>
+            <div class="step-body" style="padding-bottom: 0;">
+              <h3>Confidentiality</h3>
+              <p>All communications will be treated with confidentiality. Case details shared with ALC members after a connection is established will be handled in accordance with professional obligations.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="contact-cta-block" role="complementary" aria-label="Contact ALC">
+          <h3>Contact ALC About Your Matter</h3>
+          <p>Send a brief, non-confidential message describing the type of matter and your location. Do not include sensitive case details, evidence, or personal identification in your initial message.</p>
+          <a href="contact.html" class="btn btn-danger btn-xl" aria-label="Go to ALC Contact page to seek legal aid">
+            Contact ALC →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Emergency / Urgent Matters -->
+    <section class="section" style="background: var(--color-gray-50, #F8FAFC);" aria-labelledby="emergency-heading">
+      <div class="container" style="max-width: 820px;">
+        <div class="section-label">Emergency &amp; Urgent Matters</div>
+        <h2 class="section-title" id="emergency-heading">Need Immediate Help?</h2>
+
+        <div class="callout-warn" role="alert" aria-label="Emergency legal resources notice">
+          <p>
+            <strong>For urgent legal matters involving immediate threat to life, liberty, or safety,</strong> please contact your nearest <strong>District Legal Services Authority (DLSA)</strong>, <strong>State Legal Services Authority (SLSA)</strong>, or the <strong>National Legal Services Authority (NALSA)</strong>. ALC is a network organisation and cannot guarantee immediate response.
+          </p>
+        </div>
+
+        <div class="nalsa-box" role="complementary" aria-label="NALSA helpline information">
+          <div>
+            <div class="nalsa-label">NALSA Toll-Free Helpline (India)</div>
+            <div class="nalsa-helpline" aria-label="NALSA helpline number: 15100">15100</div>
+            <div class="nalsa-label" style="margin-top: 0.25rem;">Free legal aid for eligible persons</div>
+          </div>
+          <div style="flex: 1;">
+            <p style="font-size: 0.875rem; color: var(--color-text-light, #64748B); line-height: 1.6; margin-bottom: 0.75rem;">
+              NALSA and State Legal Services Authorities provide free legal aid and advice to eligible persons including SC/ST individuals, women, children, persons with disabilities, and those below the poverty line.
+            </p>
+            <div class="nalsa-links">
+              <a
+                href="https://nalsa.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit NALSA website (opens in new tab)"
+              >
+                NALSA Website ↗
+              </a>
+              <a
+                href="https://nalsa.gov.in/lsams"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Find your District Legal Services Authority (opens in new tab)"
+              >
+                Find Your DLSA ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Phase 3 Notice -->
+    <section class="section" aria-labelledby="phase3-heading">
+      <div class="container" style="max-width: 820px;">
+        <div class="section-label">Coming in Phase 3</div>
+        <h2 class="section-title" id="phase3-heading">Secure Multilingual Legal Aid Intake System</h2>
+
+        <div class="callout-info" role="note" aria-label="Phase 3 development notice">
+          <p>
+            <strong>ALC is developing a secure, confidential, multilingual legal aid intake system (Phase 3)</strong> that will allow victims and grassroots activists to submit case details through an encrypted, authenticated platform. This system will be launched only after proper security review, legal assessment, and organisational approval. This page will be updated when the system is live.
+          </p>
+        </div>
+
+        <p style="font-size: 0.9375rem; color: var(--color-text-light, #64748B); line-height: 1.75; margin-top: 1rem;">
+          The Phase 3 system will support multiple Indian languages, include end-to-end encryption for case submissions, and will be designed with survivor safety and data protection as its primary principles. Until it is live, please use the Contact page route described above.
+        </p>
+      </div>
+    </section>
+
+    <!-- F. For Advocates: Join the Pro Bono Network -->
+    <div class="advocate-band" role="complementary" aria-labelledby="advocate-band-heading">
+      <div class="container">
+        <h2 id="advocate-band-heading">Are You an Advocate?</h2>
+        <p>
+          If you are an advocate or legal professional interested in contributing to ALC's pro bono network — and helping connect victims with justice — we invite you to join ALC.
+        </p>
+        <a href="join-alc.html" class="btn btn-outline-blue btn-lg" aria-label="Join ALC's pro bono advocate network">
+          Join the Pro Bono Network →
+        </a>
+      </div>
+    </div>
+
+    <!-- CTA Band -->
+    <div class="cta-band" role="complementary" aria-label="Legal aid and resources call to action">
+      <div class="container">
+        <h2>Ready to Reach Out?</h2>
+        <p>Contact ALC about your matter or explore other legal aid resources available to you.</p>
+        <div class="cta-band-actions">
+          <a href="contact.html" class="btn btn-danger btn-lg">Contact ALC About Your Matter</a>
+          <a href="access-to-justice.html#toolkit" class="btn btn-outline btn-lg">Find Other Legal Aid Resources</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+    <!-- ── Clean Minimal Footer ── -->
+  <footer class="alc-footer" role="contentinfo" style="margin-top:60px; padding:36px 0 24px; border-top:2px solid var(--alc-ink); background:#fff;">
+    <div class="alc-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="alc-seal" style="width:36px; height:36px;"><img src="assets/img/alc-logo.jpg" alt="ALC Official Logo" width="48" height="48"></span>
+          <strong style="font-family:var(--font-editorial); font-size:1.05rem;">Ambedkarite Lawyers Collective</strong>
+          <span style="color:var(--alc-muted); font-size:0.85rem;">&bull; Justice Through Law</span>
+        </div>
+        <div style="display:flex; gap:18px; font-size:0.88rem;">
+          <a href="mailto:connectwithalc@gmail.com" style="color:var(--alc-ink); text-decoration:none; font-weight:600;">connectwithalc@gmail.com</a>
+          <a href="https://wa.me/919651459549" target="_blank" rel="noopener" style="color:var(--alc-green); text-decoration:none; font-weight:600;">WhatsApp: +91 96514 59549</a>
+        </div>
+      </div>
+
+      <div class="alc-legal-bar" style="border-top:1px solid var(--alc-line); padding-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--alc-muted);">
+        <span>&copy; 2026 Ambedkarite Lawyers Collective. Founded by Adv. Sushant Inderjeet Singh.</span>
+        <div class="alc-legal-links" style="display:flex; flex-wrap:wrap; gap:12px 18px;">
+          <a href="about.html" style="color:var(--alc-muted); text-decoration:none;">About</a>
+          <a href="seek-legal-aid.html" style="color:var(--alc-muted); text-decoration:none;">Legal Aid</a>
+          <a href="career.html" style="color:var(--alc-muted); text-decoration:none;">Careers</a>
+          <a href="privacy.html" style="color:var(--alc-muted); text-decoration:none;">Privacy</a>
+          <a href="terms.html" style="color:var(--alc-muted); text-decoration:none;">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/dynamic-content.js" defer></script>
+  </body>
+</html>

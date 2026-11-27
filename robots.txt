@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /content/
+Disallow: /src/
+Disallow: /assets/js/
+
+Sitemap: https://alc.org.in/sitemap.xml
