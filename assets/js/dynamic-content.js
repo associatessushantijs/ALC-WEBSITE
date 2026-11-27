@@ -270,8 +270,14 @@
 
   // Wire Public Form Submissions to API
   function initFormSubmissions() {
-    const forms = document.querySelectorAll('form');
+    const forms = document.querySelectorAll('form:not([data-bound="true"])');
     forms.forEach(form => {
+      form.setAttribute('data-bound', 'true');
+      // Skip specialized forms that have their own dedicated handlers
+      if (form.id === 'alc-membership-form' || form.getAttribute('action') === '/api/applications') {
+        return;
+      }
+
       let formType = 'contact';
       if (window.location.pathname.includes('seek-legal-aid')) formType = 'legal_aid';
       if (window.location.pathname.includes('join-alc')) formType = 'membership';
