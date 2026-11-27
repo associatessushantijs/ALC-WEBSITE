@@ -59,7 +59,7 @@ app.get('/api/public-data', (req, res) => {
 
   const auth_config = {
     google_client_id: settings.google_client_id || process.env.GOOGLE_CLIENT_ID || '',
-    whatsapp_helpline: settings.whatsapp_helpline || settings.contact_phone || '+919651459549',
+    whatsapp_helpline: settings.whatsapp_helpline || settings.contact_phone || '+918448446004',
     meta_whatsapp_enabled: Boolean(settings.meta_whatsapp_token || process.env.META_WHATSAPP_TOKEN)
   };
 

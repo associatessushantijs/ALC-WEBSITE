@@ -371,7 +371,7 @@
     "maintenance_mode": false,
     "maintenance_message": "The ALC website is currently undergoing scheduled platform updates. Please contact contact@alc.org.in for urgent legal assistance.",
     "google_client_id": "987654321-alcapps.apps.googleusercontent.com",
-    "whatsapp_helpline": "+91 96514 59549",
+    "whatsapp_helpline": "+91 84484 46004",
     "meta_whatsapp_phone_id": "",
     "meta_whatsapp_token": ""
   },
@@ -432,7 +432,7 @@
     },
     {
       "id": "log_1795720529309_la8so",
-      "user_email": "+919651459549",
+      "user_email": "+918448446004",
       "action": "WHATSAPP_SIGNIN_LOGIN",
       "entity_type": "member",
       "entity_id": "cmem_1795719435749_tu3je",
@@ -441,10 +441,10 @@
     },
     {
       "id": "log_1795720529288_vqwg5",
-      "user_email": "+919651459549",
+      "user_email": "+918448446004",
       "action": "WHATSAPP_OTP_REQUESTED",
       "entity_type": "auth",
-      "entity_id": "+919651459549",
+      "entity_id": "+918448446004",
       "details": "WhatsApp OTP generated (Delivered via: screen_preview)",
       "created_at": "2026-11-26T19:15:29.288Z"
     },
@@ -540,7 +540,7 @@
     },
     {
       "id": "log_1795719444971_1rse0",
-      "user_email": "919651459549@whatsapp.alc.org.in",
+      "user_email": "918448446004@whatsapp.alc.org.in",
       "action": "CREATE_COMMUNITY_POST",
       "entity_type": "post",
       "entity_id": "post_1795719444965_9sx3w3",
@@ -549,19 +549,19 @@
     },
     {
       "id": "log_1795719435755_iv9lc",
-      "user_email": "+919651459549",
+      "user_email": "+918448446004",
       "action": "WHATSAPP_SIGNIN_NEW_MEMBER",
       "entity_type": "member",
       "entity_id": "cmem_1795719435749_tu3je",
-      "details": "New member joined via WhatsApp: +919651459549",
+      "details": "New member joined via WhatsApp: +918448446004",
       "created_at": "2026-11-26T18:57:15.755Z"
     },
     {
       "id": "log_1795719429449_2p2w9",
-      "user_email": "+919651459549",
+      "user_email": "+918448446004",
       "action": "WHATSAPP_OTP_REQUESTED",
       "entity_type": "auth",
-      "entity_id": "+919651459549",
+      "entity_id": "+918448446004",
       "details": "WhatsApp OTP sent",
       "created_at": "2026-11-26T18:57:09.449Z"
     },
@@ -970,8 +970,8 @@
       "id": "cmem_1795719435749_tu3je",
       "name": "Ayush",
       "handle": "wa_459549",
-      "phone": "+919651459549",
-      "email": "919651459549@whatsapp.alc.org.in",
+      "phone": "+918448446004",
+      "email": "918448446004@whatsapp.alc.org.in",
       "auth_provider": "whatsapp",
       "membership_id": "ALC-MEM-194565",
       "membership_category": "Advocate / Member",

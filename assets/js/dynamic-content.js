@@ -10,7 +10,7 @@
 
   // Format clean phone for WhatsApp wa.me links
   function cleanPhoneForWa(phone) {
-    if (!phone) return '919651459549';
+    if (!phone) return '918448446004';
     return phone.replace(/[^0-9]/g, '');
   }
 
@@ -56,7 +56,7 @@
     // ─────────────────────────────────────────────────────────────
     // 3. WhatsApp Helpline Sync (across all pages, headers, footers)
     // ─────────────────────────────────────────────────────────────
-    const waPhone = settings.whatsapp_helpline || settings.contact_phone || '+91 96514 59549';
+    const waPhone = settings.whatsapp_helpline || settings.contact_phone || '+91 84484 46004';
     const cleanWa = cleanPhoneForWa(waPhone);
 
     document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
