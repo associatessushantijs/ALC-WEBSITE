@@ -1,0 +1,22 @@
+# Ambedkarite Lawyers Collective
+
+> The Ambedkarite Lawyers Collective (ALC) is a collective of legal professionals inspired by Dr. B. R. Ambedkar's constitutional vision. Its website explains how to contact ALC for legal aid referrals and membership enquiries, and describes its work on legal careers and institutional representation.
+
+## Key pages
+
+- [About ALC](https://alc-website-gamma.vercel.app/about.html): Mission, founder, and constitutional foundation.
+- [Seek legal aid](https://alc-website-gamma.vercel.app/seek-legal-aid.html): How to ask ALC about a legal aid referral.
+- [Access to justice](https://alc-website-gamma.vercel.app/access-to-justice.html): ALC's access-to-justice priorities and pro bono work.
+- [Membership](https://alc-website-gamma.vercel.app/join-alc.html): Who can express interest in joining and how to contact ALC.
+- [Careers and opportunities](https://alc-website-gamma.vercel.app/career.html): Information on legal careers and mentorship.
+- [Events](https://alc-website-gamma.vercel.app/events.html): ALC's public events calendar.
+- [Constitution Day slide](https://alc-website-gamma.vercel.app/#alc-events-showcase): Commemorative material from ALC and GASA.
+- [Representation audit](https://alc-website-gamma.vercel.app/representation-audit.html): Scope of ALC's institutional representation project.
+- [Newsletter](https://alc-website-gamma.vercel.app/newsletter.html): The ALC Dispatch and its Substack subscription link.
+- [Contact](https://alc-website-gamma.vercel.app/contact.html): ALC's public email and WhatsApp contact details.
+
+## Optional
+
+- [Privacy policy](https://alc-website-gamma.vercel.app/privacy.html): Information about correspondence and third-party services.
+- [Terms of use](https://alc-website-gamma.vercel.app/terms.html): Terms for using the website.
+- [Accessibility](https://alc-website-gamma.vercel.app/accessibility.html): Accessibility goals and feedback contact.

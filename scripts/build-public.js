@@ -3,7 +3,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'public');
-const rootAssets = new Set(['favicon.ico', 'manifest.json', 'robots.txt', 'sitemap.xml']);
+const rootAssets = new Set(['favicon.ico', 'manifest.json', 'robots.txt', 'sitemap.xml', 'llms.txt']);
 
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output);
