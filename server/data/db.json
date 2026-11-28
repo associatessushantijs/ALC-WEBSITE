@@ -1547,6 +1547,29 @@
   ],
   "applications": [
     {
+      "id": "ALC-APP-024905",
+      "created_at": "2026-11-28T22:13:44.905Z",
+      "ist_time": "29 Nov 2026, 3:43 am",
+      "name": "Advocate Test Registry",
+      "email": "test.registry@alc.org.in",
+      "phone": "+91 84484 46004",
+      "category": "Advocate",
+      "institution": "Supreme Court of India",
+      "court_bar": "SCBA",
+      "experience": "10 years",
+      "specialization": [
+        "Constitutional Law",
+        "Criminal Defense"
+      ],
+      "city_state": "New Delhi",
+      "linkedin": "https://linkedin.com/in/alc-test",
+      "contribution": [
+        "Pro Bono Panel",
+        "Mentorship"
+      ],
+      "statement": "Advancing institutional representation and pro bono legal assistance."
+    },
+    {
       "id": "ALC-APP-693981",
       "created_at": "2026-11-28T22:08:14.015Z",
       "ist_time": "29 Nov 2026, 3:38 am",

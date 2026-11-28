@@ -2352,29 +2352,68 @@ html, body {
 }
 
 /* ============================================================
-   HOMEPAGE THEME SYNCHRONIZATION FOR ALL PAGES
-   Brings the editorial typography, clean white/tint color scheme,
-   dignified hero headers, card elevation, and buttons of index.html
-   to every single page on the website.
+   HOMEPAGE EDITORIAL THEME SYNCHRONIZATION FOR ALL PAGES
+   Harmonizes the entire website with the prestigious editorial theme
+   of index.html: Cream (#f8f3e8), Deep Navy (#112740),
+   Editorial Gold (#9b6c28), Deep Ink (#1d1a17), and Source Serif 4.
    ============================================================ */
 
-/* 1. Global Typography: Force Source Serif 4 for All Headings */
+:root {
+  --editorial-navy: #112740;
+  --editorial-cream: #f8f3e8;
+  --editorial-ink: #1d1a17;
+  --editorial-gold: #9b6c28;
+  --editorial-gold-light: #e4d8c5;
+  --color-navy: #112740;
+  --color-cream: #f8f3e8;
+  --color-ink: #1d1a17;
+  --color-gold: #9b6c28;
+  --color-bg: #f8f3e8;
+  --alc-ink: #1d1a17;
+  --alc-tint: #f8f3e8;
+  --alc-line: #dfd5c4;
+  --alc-gold: #9b6c28;
+  --alc-blue: #112740;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-editorial: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+}
+
+/* 1. Global Page Background & Body */
+body {
+  background-color: var(--editorial-cream, #f8f3e8) !important;
+  color: var(--editorial-ink, #1d1a17) !important;
+}
+
+/* 2. Global Typography: Force Source Serif 4 for All Headings */
 h1, h2, h3, h4, h5, h6,
 .section-title, .page-title, .event-title, .opportunity-title,
 .about-pillar-card h3, .approach-card h3, .audit-card h3,
 .tier-card h3, .callout h3, .legal-aid-entry h3,
 [class*="hero"] h1, [class*="hero"] h2 {
   font-family: var(--font-editorial, "Source Serif 4", Georgia, "Times New Roman", serif) !important;
-  color: var(--alc-ink, #0d1117) !important;
+  color: var(--editorial-ink, #1d1a17) !important;
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
-/* 2. Unify Page Heroes Across All Pages */
-.page-hero, .audit-hero, [class*="-hero"]:not(.alc-compact-hero) {
-  background: #ffffff !important;
-  color: var(--alc-ink, #0d1117) !important;
-  padding: 44px 0 32px !important;
-  border-bottom: 1px solid var(--alc-line, #d0d7de) !important;
+/* 3. Header & Navigation (Editorial Cream with Gold Dividers) */
+.alc-header {
+  background-color: var(--editorial-cream, #f8f3e8) !important;
+  border-bottom: 1px solid var(--editorial-gold, #9b6c28) !important;
+}
+.alc-header a, .alc-nav a {
+  color: var(--editorial-ink, #1d1a17) !important;
+}
+.alc-topbar {
+  background: var(--editorial-navy, #112740) !important;
+  color: var(--editorial-cream, #f8f3e8) !important;
+}
+
+/* 4. Page Heroes Across All Pages (Prestigious Editorial Navy with Gold Borders) */
+.page-hero, .audit-hero, [class*="-hero"]:not(.alc-compact-hero):not(.editorial-hero) {
+  background: var(--editorial-navy, #112740) !important;
+  color: var(--editorial-cream, #f8f3e8) !important;
+  padding: clamp(40px, 5.5vw, 64px) 0 38px !important;
+  border-bottom: 2px solid var(--editorial-gold, #9b6c28) !important;
   position: relative !important;
   overflow: visible !important;
 }
@@ -2388,153 +2427,170 @@ h1, h2, h3, h4, h5, h6,
 }
 .page-hero h1, .audit-hero h1 {
   font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
-  font-size: clamp(2rem, 3.8vw, 2.75rem) !important;
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem) !important;
   font-weight: 700 !important;
-  color: var(--alc-ink, #0d1117) !important;
-  line-height: 1.2 !important;
-  margin: 6px 0 12px !important;
-  letter-spacing: -0.01em !important;
+  color: #ffffff !important;
+  line-height: 1.16 !important;
+  margin: 6px 0 14px !important;
+  letter-spacing: -0.02em !important;
 }
 .page-hero .page-hero-lead, .page-hero .lead, .page-hero p, .audit-hero p {
-  font-size: 1.02rem !important;
-  color: var(--alc-muted, #57606a) !important;
-  max-width: 720px !important;
-  line-height: 1.6 !important;
+  font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem) !important;
+  font-style: italic !important;
+  color: #f8f3e8 !important;
+  opacity: 0.95;
+  max-width: 740px !important;
+  line-height: 1.55 !important;
   margin: 0 !important;
 }
 .page-hero-label, .page-hero-eyebrow, .hero-eyebrow, .audit-hero-eyebrow, .breadcrumb {
-  font-size: 0.75rem !important;
+  font-size: 0.78rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: var(--alc-blue, #1a4a8a) !important;
-  margin-bottom: 8px !important;
+  color: var(--editorial-gold, #9b6c28) !important;
+  margin-bottom: 10px !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: 8px !important;
 }
 .breadcrumb a {
-  color: var(--alc-muted, #57606a) !important;
+  color: #e2e8f0 !important;
   text-decoration: none !important;
 }
 .breadcrumb a:hover {
-  color: var(--alc-ink, #0d1117) !important;
+  color: #ffffff !important;
   text-decoration: underline !important;
 }
 .breadcrumb span {
-  color: var(--alc-line, #d0d7de) !important;
+  color: var(--editorial-gold, #9b6c28) !important;
 }
 
-/* 3. Section Alternating Clean Layout */
-.section, main > section:not(.page-hero):not(.audit-hero) {
-  background: #ffffff;
+/* 5. Section Titles with Signature Editorial Gold Rule */
+.section, main > section:not(.page-hero):not(.audit-hero):not(.editorial-hero) {
+  background: var(--editorial-cream, #f8f3e8) !important;
   padding: 48px 0;
 }
 .section-alt, .bg-alt, .bg-gray-50 {
-  background: var(--alc-tint, #f6f8fa) !important;
-  border-top: 1px solid var(--alc-line, #d0d7de);
-  border-bottom: 1px solid var(--alc-line, #d0d7de);
+  background: #f1ebd9 !important; /* Slightly deeper warm cream tint */
+  border-top: 1px solid var(--editorial-gold, #9b6c28) !important;
+  border-bottom: 1px solid var(--editorial-gold, #9b6c28) !important;
 }
 .section-label {
   font-size: 0.75rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: var(--alc-blue, #1a4a8a) !important;
+  color: var(--editorial-gold, #9b6c28) !important;
   margin-bottom: 6px !important;
 }
 .section-title {
   font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
-  font-size: clamp(1.6rem, 2.8vw, 2.1rem) !important;
+  font-size: clamp(1.7rem, 3vw, 2.3rem) !important;
   font-weight: 700 !important;
-  color: var(--alc-ink, #0d1117) !important;
-  line-height: 1.25 !important;
-  margin: 0 0 12px !important;
+  color: var(--editorial-ink, #1d1a17) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  margin-bottom: 24px !important;
+}
+.section-title::after {
+  flex: 1;
+  height: 1px;
+  background: var(--editorial-gold, #9b6c28);
+  content: "";
 }
 .section-desc {
-  font-size: 0.95rem !important;
-  color: var(--alc-muted, #57606a) !important;
+  font-size: 0.98rem !important;
+  color: #4b463d !important;
   line-height: 1.6 !important;
-  max-width: 680px !important;
+  max-width: 700px !important;
 }
 
-/* 4. Card System: Aligned with Homepage Cards */
+/* 6. Card System: Clean Editorial Elevation with Gold Accents */
 .about-pillar-card, .approach-card, .event-card,
 .opportunity-card, .tier-card, .resource-card,
 .chapter-card, .audit-card, .audit-metric,
-.membership-list li, .legal-aid-entry {
+.membership-list li, .legal-aid-entry, .filter-bar,
+.callout, .notice-phase, .form-container, .contact-card {
   background: #ffffff !important;
-  border: 1px solid var(--alc-line, #d0d7de) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid var(--alc-line, #dfd5c4) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 8px rgba(17, 39, 64, 0.04) !important;
   transition: all 0.2s ease !important;
 }
 .about-pillar-card:hover, .approach-card:hover, .event-card:hover,
 .opportunity-card:hover, .tier-card:hover, .resource-card:hover,
 .chapter-card:hover, .membership-list li:hover {
   transform: translateY(-2px) !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
-  border-color: var(--alc-ink, #0d1117) !important;
+  border-color: var(--editorial-gold, #9b6c28) !important;
+  box-shadow: 0 6px 18px rgba(17, 39, 64, 0.08) !important;
 }
 .about-pillar-card::before, .legal-aid-entry::before {
   display: none !important; /* Remove dated top gradient bars */
 }
 
-/* 5. Stat Strips & Numbers */
+/* 7. Stat Strips & Numbers */
 .stat-strip {
-  background: var(--alc-tint, #f6f8fa) !important;
-  border-top: 1px solid var(--alc-line, #d0d7de) !important;
-  border-bottom: 1px solid var(--alc-line, #d0d7de) !important;
+  background: #f1ebd9 !important;
+  border-top: 1px solid var(--editorial-gold, #9b6c28) !important;
+  border-bottom: 1px solid var(--editorial-gold, #9b6c28) !important;
 }
 .stat-num, .metric-value, .audit-num {
   font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
-  font-size: clamp(1.8rem, 3vw, 2.4rem) !important;
+  font-size: clamp(2rem, 3.4vw, 2.6rem) !important;
   font-weight: 700 !important;
-  color: var(--alc-ink, #0d1117) !important;
+  color: var(--editorial-navy, #112740) !important;
 }
 .stat-label, .metric-label, .audit-label {
-  font-size: 0.76rem !important;
-  font-weight: 600 !important;
-  color: var(--alc-muted, #57606a) !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  color: var(--editorial-gold, #9b6c28) !important;
   text-transform: uppercase !important;
-  letter-spacing: 0.05em !important;
+  letter-spacing: 0.06em !important;
 }
 
-/* 6. Buttons: Homepage Style (Ink, Clean White, Alert Red) */
-.btn-primary, .btn-primary:visited, .btn-lg.btn-primary {
-  background: var(--alc-ink, #0d1117) !important;
-  color: #ffffff !important;
-  border: 1px solid var(--alc-ink, #0d1117) !important;
-  border-radius: 6px !important;
+/* 8. Buttons: Editorial Navy & Gold Borders */
+.btn-primary, .btn-primary:visited, .btn-lg.btn-primary,
+.editorial-button,
+button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn) {
+  background: var(--editorial-navy, #112740) !important;
+  color: var(--editorial-cream, #f8f3e8) !important;
+  border: 1px solid var(--editorial-navy, #112740) !important;
+  border-radius: 0 !important;
+  font-family: var(--font-ui, 'Inter', sans-serif) !important;
   font-weight: 600 !important;
-  padding: 10px 20px !important;
+  padding: 10px 22px !important;
   transition: all 0.2s ease !important;
   box-shadow: none !important;
 }
-.btn-primary:hover {
-  background: var(--alc-blue, #1a4a8a) !important;
-  border-color: var(--alc-blue, #1a4a8a) !important;
+.btn-primary:hover, .editorial-button:hover,
+button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn):hover {
+  background: #234361 !important;
+  border-color: #234361 !important;
   color: #ffffff !important;
 }
-.btn-secondary, .btn-outline, .btn-outline-blue {
-  background: #ffffff !important;
-  color: var(--alc-ink, #0d1117) !important;
-  border: 1px solid var(--alc-line, #d0d7de) !important;
-  border-radius: 6px !important;
+.btn-secondary, .btn-outline, .btn-outline-blue, .btn-ghost {
+  background: transparent !important;
+  color: var(--editorial-ink, #1d1a17) !important;
+  border: 1px solid var(--editorial-gold, #9b6c28) !important;
+  border-radius: 0 !important;
+  font-family: var(--font-ui, 'Inter', sans-serif) !important;
   font-weight: 600 !important;
   padding: 10px 20px !important;
   transition: all 0.2s ease !important;
 }
-.btn-secondary:hover, .btn-outline:hover, .btn-outline-blue:hover {
-  background: var(--alc-tint, #f6f8fa) !important;
-  border-color: var(--alc-ink, #0d1117) !important;
-  color: var(--alc-ink, #0d1117) !important;
+.btn-secondary:hover, .btn-outline:hover, .btn-outline-blue:hover, .btn-ghost:hover {
+  background: var(--editorial-navy, #112740) !important;
+  border-color: var(--editorial-navy, #112740) !important;
+  color: #ffffff !important;
 }
 .btn-danger, .btn-danger:visited {
-  background: var(--alc-red, #b91c1c) !important;
+  background: #b91c1c !important;
   color: #ffffff !important;
-  border: 1px solid var(--alc-red, #b91c1c) !important;
-  border-radius: 6px !important;
+  border: 1px solid #b91c1c !important;
+  border-radius: 0 !important;
   font-weight: 600 !important;
 }
 .btn-danger:hover {
@@ -2542,67 +2598,79 @@ h1, h2, h3, h4, h5, h6,
   border-color: #991b1b !important;
 }
 
-/* 7. Callouts & Information Panels */
+/* 9. Callouts & Information Panels */
 .callout, .callout-info {
-  background: #eff6ff !important;
-  border: 1px solid #bfdbfe !important;
-  border-left: 4px solid var(--alc-blue, #1a4a8a) !important;
-  border-radius: 6px !important;
-  color: #1e3a5f !important;
+  background: #ffffff !important;
+  border: 1px solid var(--alc-line, #dfd5c4) !important;
+  border-left: 4px solid var(--editorial-navy, #112740) !important;
+  color: var(--editorial-ink, #1d1a17) !important;
 }
 .callout-warn, .notice-phase {
-  background: var(--alc-gold-soft, #fff8e6) !important;
-  border: 1px solid #fde68a !important;
-  border-left: 4px solid var(--alc-gold, #c59b27) !important;
-  border-radius: 6px !important;
-  color: #78350f !important;
+  background: #fff9ed !important;
+  border: 1px solid #f2dfba !important;
+  border-left: 4px solid var(--editorial-gold, #9b6c28) !important;
+  color: #633c06 !important;
 }
 
-/* 8. Mission Quote & CTA Bands */
+/* 10. Mission Quote & CTA Bands (Deep Navy with Gold Border) */
 .cta-band {
-  background: var(--alc-ink, #0d1117) !important;
-  color: #ffffff !important;
-  border-radius: 8px !important;
-  padding: 36px 32px !important;
-  border: 1px solid var(--alc-ink, #0d1117) !important;
+  background: var(--editorial-navy, #112740) !important;
+  color: var(--editorial-cream, #f8f3e8) !important;
+  border: 1px solid var(--editorial-gold, #9b6c28) !important;
+  border-radius: 0 !important;
+  padding: 38px 32px !important;
   margin: 40px auto !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 4px 18px rgba(17, 39, 64, 0.12) !important;
 }
 .cta-band h2 {
   font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
   color: #ffffff !important;
-  font-size: 1.65rem !important;
+  font-size: 1.7rem !important;
 }
 .cta-band p {
   color: #cbd5e1 !important;
-  font-size: 0.95rem !important;
+  font-size: 0.98rem !important;
 }
 
-/* 9. Tabs & Filter Bars (Events & Opportunities) */
+/* 11. Tabs & Filter Bars (Events & Opportunities) */
 .events-tabs, .tab-list {
-  border-bottom: 2px solid var(--alc-line, #d0d7de) !important;
+  border-bottom: 2px solid var(--editorial-gold, #9b6c28) !important;
   gap: 16px !important;
 }
 .events-tabs [role="tab"], .tab-btn {
   font-family: var(--font-ui) !important;
   font-weight: 600 !important;
-  color: var(--alc-muted, #57606a) !important;
+  color: #57606a !important;
   border-bottom: 2px solid transparent !important;
   padding: 8px 14px !important;
 }
 .events-tabs [role="tab"][aria-selected="true"], .tab-btn[aria-selected="true"] {
-  color: var(--alc-ink, #0d1117) !important;
-  border-bottom-color: var(--alc-ink, #0d1117) !important;
+  color: var(--editorial-navy, #112740) !important;
+  border-bottom-color: var(--editorial-navy, #112740) !important;
   font-weight: 700 !important;
 }
 .filter-bar {
-  background: var(--alc-tint, #f6f8fa) !important;
-  border: 1px solid var(--alc-line, #d0d7de) !important;
-  border-radius: 8px !important;
+  background: #ffffff !important;
+  border: 1px solid var(--alc-line, #dfd5c4) !important;
   padding: 14px 18px !important;
 }
 .filter-bar input[type="search"], .filter-bar select {
-  border: 1px solid var(--alc-line, #d0d7de) !important;
-  border-radius: 6px !important;
+  border: 1px solid var(--alc-line, #dfd5c4) !important;
+  border-radius: 0 !important;
   font-family: inherit !important;
+}
+
+/* 12. Minimal Editorial Footer */
+.alc-footer {
+  background: var(--editorial-cream, #f8f3e8) !important;
+  border-top: 1px solid var(--editorial-gold, #9b6c28) !important;
+  color: var(--editorial-ink, #1d1a17) !important;
+}
+.alc-footer a {
+  color: var(--editorial-ink, #1d1a17) !important;
+}
+.alc-footer-search-section {
+  background: #f1ebd9 !important;
+  border: 1px solid var(--editorial-gold, #9b6c28) !important;
+  border-radius: 4px;
 }
