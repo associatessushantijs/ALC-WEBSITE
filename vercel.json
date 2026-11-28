@@ -3,7 +3,7 @@
   "outputDirectory": "public",
   "routes": [
     {
-      "src": "/(?:server|scripts)(?:/.*)?",
+      "src": "/(?:server|scripts|src|content)(?:/.*)?",
       "status": 404
     },
     {
