@@ -9,7 +9,7 @@
 const crypto = require('crypto');
 const { db, verifyPassword, hashPassword } = require('./db');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'alc_secret_key_constitutional_morality_2026';
+const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32);
 
 // Lightweight, dependency-free token generator and validator
 function base64UrlEncode(str) {

@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_OVERRIDE_KEY = 'alc_admin_override_data';
+  const STORAGE_OVERRIDE_KEY = 'alc_public_data_launch';
 
   // Format clean phone for WhatsApp wa.me links
   function cleanPhoneForWa(phone) {
@@ -175,19 +175,19 @@
             <div class="opp-card-top">
               <div class="card-meta">
                 <span class="badge badge-blue">${(o.category || 'OPPORTUNITY').toUpperCase()}</span>
-                <span class="badge badge-gray">${(o.type || 'FULL-TIME').toUpperCase()}</span>
+                <span class="badge badge-gray">${(o.type || '').toUpperCase()}</span>
                 ${o.featured ? '<span class="badge badge-amber">FEATURED</span>' : ''}
               </div>
               <h3 class="opp-title">
-                <a href="${o.apply_url || '#'}" target="_blank" rel="noopener noreferrer">${o.title}</a>
+                ${o.title}
               </h3>
-              <div class="opp-org">🏛️ ${o.organisation || 'ALC Network'}</div>
+              <div class="opp-org">${o.organisation || ''}</div>
               <p class="opp-desc">${o.description || ''}</p>
               ${o.eligibility ? `<div class="opp-meta"><strong>Eligibility:</strong> ${o.eligibility}</div>` : ''}
             </div>
             <div class="opp-card-bottom">
-              <span class="opp-meta"><strong>Deadline:</strong> ${o.deadline || 'Rolling'}</span>
-              <a href="${o.apply_url || '#'}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Apply Officially ↗</a>
+              <span class="opp-meta"><strong>Deadline:</strong> ${o.deadline || ''}</span>
+              ${o.apply_url ? `<a href="${o.apply_url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Apply Officially ↗</a>` : ''}
             </div>
           `;
           grid.appendChild(card);
@@ -223,14 +223,14 @@
             <span class="day">${dayNum}</span>
           </div>
           <div class="event-body">
-            <span class="badge badge-amber" style="margin-bottom:0.5rem;">${(e.category || 'WORKSHOP').toUpperCase()}</span>
-            <h3 class="event-title"><a href="${e.registration_url || '#'}">${e.title}</a></h3>
-            <div class="event-meta">📍 ${e.location || 'Online'} &bull; ⏰ ${e.time || '18:00 IST'}</div>
+            <span class="badge badge-amber" style="margin-bottom:0.5rem;">${(e.category || '').toUpperCase()}</span>
+            <h3 class="event-title">${e.title}</h3>
+            <div class="event-meta">${[e.location, e.time].filter(Boolean).join(' &bull; ')}</div>
             <p class="event-desc">${e.description || ''}</p>
             ${e.speaker ? `<div style="font-size:0.85rem; color:var(--alc-ink); margin-top:0.4rem;"><strong>Speaker:</strong> ${e.speaker}</div>` : ''}
           </div>
           <div class="event-card-actions">
-            <a href="${e.registration_url || '#'}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Register / Details ↗</a>
+            ${e.registration_url ? `<a href="${e.registration_url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Register / Details ↗</a>` : ''}
           </div>
         `;
         upcomingPanel.appendChild(card);
@@ -268,86 +268,6 @@
     }
   }
 
-  // Wire Public Form Submissions to API
-  function initFormSubmissions() {
-    const forms = document.querySelectorAll('form:not([data-bound="true"])');
-    forms.forEach(form => {
-      form.setAttribute('data-bound', 'true');
-      // Skip specialized forms that have their own dedicated handlers
-      if (form.id === 'alc-membership-form' || form.getAttribute('action') === '/api/applications') {
-        return;
-      }
-
-      let formType = 'contact';
-      if (window.location.pathname.includes('seek-legal-aid')) formType = 'legal_aid';
-      if (window.location.pathname.includes('join-alc')) formType = 'membership';
-
-      form.addEventListener('submit', async function (e) {
-        e.preventDefault();
-
-        const submitBtn = form.querySelector('button[type="submit"]') || form.querySelector('input[type="submit"]');
-        const origBtnText = submitBtn ? submitBtn.textContent : '';
-
-        const nameInput = form.querySelector('input[name="name"], #name, #contact-name');
-        const emailInput = form.querySelector('input[name="email"], #email, #contact-email');
-        const phoneInput = form.querySelector('input[name="phone"], #phone, #contact-phone');
-        const subjectInput = form.querySelector('select[name="subject"], #subject, #contact-subject');
-        const messageInput = form.querySelector('textarea[name="message"], #message, #contact-message');
-
-        const payload = {
-          form_type: formType,
-          name: nameInput ? nameInput.value : 'Anonymous',
-          email: emailInput ? emailInput.value : '',
-          phone: phoneInput ? phoneInput.value : '',
-          subject: subjectInput ? (subjectInput.value || subjectInput.options?.[subjectInput.selectedIndex]?.text) : 'Inquiry Submission',
-          message: messageInput ? messageInput.value : ''
-        };
-
-        if (!payload.email || !payload.message) {
-          alert('Please provide your email address and message before submitting.');
-          return;
-        }
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Transmitting securely...';
-        }
-
-        try {
-          const res = await fetch('/api/messages', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const result = await res.json();
-
-          if (!res.ok) throw new Error(result.error || 'Submission failed.');
-
-          let notice = form.parentElement.querySelector('.form-success-notice');
-          if (!notice) {
-            notice = document.createElement('div');
-            notice.className = 'form-success-notice';
-            notice.style.cssText = 'background:#DCFCE7; color:#166534; padding:1.25rem; border-radius:0.75rem; border-left:4px solid #16A34A; margin-top:1.5rem; font-size:0.95rem; line-height:1.6;';
-            form.parentElement.appendChild(notice);
-          }
-          notice.innerHTML = `
-            <strong>✓ Inquiry Received Successfully (Ref: #${result.id || Date.now().toString(36).toUpperCase()})</strong><br>
-            Your inquiry has been submitted securely to the Ambedkarite Lawyers Collective coordination desk.
-          `;
-
-          form.reset();
-        } catch (err) {
-          alert('Submission error: ' + err.message);
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = origBtnText;
-          }
-        }
-      });
-    });
-  }
-
   // Listen to cross-tab storage updates, custom admin update events, and BroadcastChannel
   try {
     const channel = new BroadcastChannel('alc_admin_channel');
@@ -380,10 +300,8 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
       loadPublicData();
-      initFormSubmissions();
     });
   } else {
     loadPublicData();
-    initFormSubmissions();
   }
 })();

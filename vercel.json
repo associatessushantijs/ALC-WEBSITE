@@ -1,9 +1,38 @@
 {
   "version": 2,
-  "rewrites": [
+  "outputDirectory": "public",
+  "routes": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/index.js"
+      "src": "/(?:server|scripts|src|content)(?:/.*)?",
+      "status": 404
+    },
+    {
+      "src": "/(?:robots|llms)\\.txt",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "continue": true
+    },
+    {
+      "src": "/sitemap\\.xml",
+      "headers": {
+        "Content-Type": "application/xml; charset=utf-8"
+      },
+      "continue": true
+    },
+    {
+      "src": "/api(?:/.*)?",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      },
+      "continue": true
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }

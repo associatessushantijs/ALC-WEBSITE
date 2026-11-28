@@ -25,7 +25,7 @@
       category: 'Events & Slides',
       type: 'event',
       keywords: 'constitution day slides photos dr ambedkar gasa 26 november symposium presentation gallery instagram google photos',
-      excerpt: 'Commemorative presentation slides, event photographs, and proceedings from ALC’s national symposia, including the Constitution Day joint convening with GASA.'
+      excerpt: 'Constitution Day commemorative slide from ALC and GASA.'
     },
     {
       id: 'p_newsletter',
@@ -33,8 +33,8 @@
       url: 'newsletter.html',
       category: 'Pages',
       type: 'page',
-      keywords: 'newsletter substack dispatch articles ambedkaritelawyers subscribe publications weekly legal updates',
-      excerpt: 'Official Substack publication of the Ambedkarite Lawyers Collective providing in-depth constitutional briefings, pro bono litigation case studies, and chamber mentorship announcements.'
+      keywords: 'newsletter substack dispatch articles ambedkaritelawyers subscribe publications',
+      excerpt: 'ALC’s newsletter on Substack.'
     },
     {
       id: 'p_about',
@@ -43,7 +43,7 @@
       category: 'Pages',
       type: 'page',
       keywords: 'about mission vision history principles founder sushant inderjeet singh soas london nlu delhi ambedkarite lawyers collective',
-      excerpt: 'Constitutional foundation, collective mission, leadership particulars, and organizational charter anchored in Dr. B.R. Ambedkar’s transformative legal doctrine.'
+      excerpt: 'Constitutional foundation, collective mission, leadership particulars, and organisational principles anchored in Dr. B.R. Ambedkar’s transformative legal doctrine.'
     },
     {
       id: 'p_seek_legal_aid',
@@ -52,16 +52,16 @@
       category: 'Legal Aid',
       type: 'legal-aid',
       keywords: 'seek legal aid pro bono lawyer advocate caste discrimination sc st poa act bail defense atrocity wrongful prosecution emergency helpline',
-      excerpt: 'Coordinated defense panel offering pro bono legal representation for victims of caste discrimination, wrongful prosecution, and constitutional rights violations across District and High Courts.'
+      excerpt: 'How to contact ALC about a legal aid referral.'
     },
     {
       id: 'p_join_alc',
-      title: 'Apply to Join ALC — Membership Application',
+      title: 'Apply to Join ALC — Membership Enquiries',
       url: 'join-alc.html',
       category: 'Pages',
       type: 'page',
       keywords: 'join apply membership form advocate enrollment law student researcher volunteer collective state chapter',
-      excerpt: 'Online membership application form for practicing advocates, judicial clerks, law students, and legal researchers joining the nationwide Ambedkarite collective.'
+      excerpt: 'Membership enquiries for practicing advocates, judicial clerks, law students, and legal researchers joining the nationwide Ambedkarite collective.'
     },
     {
       id: 'p_career',
@@ -70,7 +70,7 @@
       category: 'Careers & Mentorship',
       type: 'career',
       keywords: 'career mentorship clerkship supreme court high court internship fellowship scholarship llm foreign chamber placement first generation',
-      excerpt: 'Structured 1:1 mentorship connecting first-generation advocates with Supreme Court clerkships, appellate chambers, judicial exam prep, and foreign LL.M. scholarships.'
+      excerpt: 'Information on ALC’s mentorship initiative and legal career opportunities.'
     },
     {
       id: 'p_events',
@@ -79,34 +79,7 @@
       category: 'Events & Slides',
       type: 'event',
       keywords: 'events calendar workshops webinars moot courts conferences symposia constitution day roundtables dialogues',
-      excerpt: 'National calendar of upcoming constitutional law workshops, chamber mentorship briefings, moot court trainings, and commemorative public dialogues.'
-    },
-    {
-      id: 'p_evt_constitution_day',
-      title: 'Constitution Day Commemoration: Transformative Vision of Dr. B.R. Ambedkar',
-      url: 'events.html',
-      category: 'Events & Slides',
-      type: 'event',
-      keywords: 'constitution day 26 november dr ambedkar gasa transformative vision equality code fundamental rights symposium slide',
-      excerpt: 'Annual national symposium jointly convened by ALC and GASA exploring constitutional morality, the equality code, and institutional diversity in the higher judiciary.'
-    },
-    {
-      id: 'p_evt_chamber_workshop',
-      title: 'Workshop: Navigating Chamber Placements in High Courts & Tribunals',
-      url: 'events.html',
-      category: 'Events & Slides',
-      type: 'event',
-      keywords: 'chamber placement workshop high court appellate drafting filing rejoinders junior advocate court appearance',
-      excerpt: 'Practical briefing for first-generation advocates on navigating chamber culture, appellate court appearances, drafting rejoinders, and independent litigation practice.'
-    },
-    {
-      id: 'p_evt_roundtable',
-      title: 'Roundtable: Constitutional Morality & Judicial Diversity',
-      url: 'events.html',
-      category: 'Events & Slides',
-      type: 'event',
-      keywords: 'republic day roundtable collegium diversity benchmarks representation supreme court high courts judicial appointments',
-      excerpt: 'Keynote dialogue examining judicial diversity benchmarks, collegium appointment criteria, and Article 14 & 21 constitutional representation.'
+      excerpt: 'ALC’s calendar for confirmed events.'
     },
     {
       id: 'p_representation_audit',
@@ -124,7 +97,7 @@
       category: 'Legal Aid',
       type: 'legal-aid',
       keywords: 'access to justice legal literacy bail undertrials paralegal training grassroots clinics legal defense network',
-      excerpt: 'Grassroots legal clinics providing community legal literacy, undertrial defense support, and fundamental rights protection across district jurisdictions.'
+      excerpt: 'Information on ALC’s access-to-justice work and how to contact the collective.'
     },
     {
       id: 'p_contact',
@@ -136,22 +109,13 @@
       excerpt: 'Direct communications desk for institutional collaborations, pro bono inquiries, media requests, and official WhatsApp helpline (+91 84484 46004).'
     },
     {
-      id: 'p_community',
-      title: 'ALC Community Platform & Networking Forums',
-      url: 'community.html',
-      category: 'Pages',
-      type: 'page',
-      keywords: 'community member discussions research circles peer networking advocate forums',
-      excerpt: 'Dedicated member network for case discussions, appellate legal research, and peer collaboration across state chapters.'
-    },
-    {
       id: 'p_privacy',
       title: 'Privacy Policy & Data Protection',
       url: 'privacy.html',
       category: 'Pages',
       type: 'page',
       keywords: 'privacy policy data protection confidentiality applicant details gdpr dpdp attorney client privilege',
-      excerpt: 'Strict confidentiality and data security protocols protecting applicant submissions, legal aid beneficiary details, and member communications.'
+      excerpt: 'Information about how ALC handles correspondence and how its hosting provider processes site traffic.'
     },
     {
       id: 'p_terms',
@@ -164,12 +128,12 @@
     },
     {
       id: 'p_accessibility',
-      title: 'Accessibility Statement (WCAG 2.2 AA)',
+      title: 'Accessibility Statement',
       url: 'accessibility.html',
       category: 'Pages',
       type: 'page',
       keywords: 'accessibility statement wcag 2.2 aa screen reader contrast keyboard navigation assistive technology',
-      excerpt: 'ALC’s digital accessibility policy ensuring equitable access for persons with disabilities through WCAG 2.2 AA compliant markup and navigation.'
+      excerpt: 'ALC’s accessibility goals and how to report access issues.'
     }
   ];
 
