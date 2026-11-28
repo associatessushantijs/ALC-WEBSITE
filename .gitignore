@@ -25,3 +25,6 @@ Thumbs.db
 
 # Local application and CMS records
 /server/data/
+
+# Generated deployment files
+/public/
