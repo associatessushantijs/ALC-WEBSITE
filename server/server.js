@@ -181,6 +181,13 @@ app.get('/api/search', (req, res) => {
       url: 'representation-audit.html',
       category: 'Research',
       text: 'representation audit diversity collegium high court supreme court research statistics'
+    },
+    {
+      title: 'The ALC Dispatch — Substack Newsletter & Legal Articles',
+      description: 'Official Substack publication of the Ambedkarite Lawyers Collective delivering constitutional analysis, pro bono case studies, and mentorship notifications.',
+      url: 'newsletter.html',
+      category: 'Newsletter',
+      text: 'newsletter substack dispatch articles ambedkaritelawyers subscribe publications email'
     }
   ];
 

@@ -266,7 +266,8 @@ function getInitialSeed() {
       social_links: {
         twitter: 'https://twitter.com/alc_india',
         linkedin: 'https://linkedin.com/company/ambedkarite-lawyers-collective',
-        instagram: 'https://instagram.com/alc_india'
+        instagram: 'https://instagram.com/alc_india',
+        substack: 'https://ambedkaritelawyers.substack.com'
       },
       seo: {
         meta_title_template: '%s | Ambedkarite Lawyers Collective',

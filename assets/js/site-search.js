@@ -28,6 +28,15 @@
       excerpt: 'Commemorative presentation slides, event photographs, and proceedings from ALC’s national symposia, including the Constitution Day joint convening with GASA.'
     },
     {
+      id: 'p_newsletter',
+      title: 'The ALC Dispatch — Substack Newsletter & Legal Articles',
+      url: 'newsletter.html',
+      category: 'Pages',
+      type: 'page',
+      keywords: 'newsletter substack dispatch articles ambedkaritelawyers subscribe publications weekly legal updates',
+      excerpt: 'Official Substack publication of the Ambedkarite Lawyers Collective providing in-depth constitutional briefings, pro bono litigation case studies, and chamber mentorship announcements.'
+    },
+    {
       id: 'p_about',
       title: 'About ALC — Principles, Mission & Governance',
       url: 'about.html',
@@ -434,6 +443,7 @@
           <div class="alc-search-quick-tags">
             <button type="button" class="alc-quick-tag" onclick="window.alcSetSearch('Legal Aid')">⚖️ Pro Bono Legal Aid</button>
             <button type="button" class="alc-quick-tag" onclick="window.alcSetSearch('Constitution Day')">📜 Constitution Day Slides</button>
+            <button type="button" class="alc-quick-tag" onclick="window.alcSetSearch('Newsletter')">📰 ALC Substack Newsletter</button>
             <button type="button" class="alc-quick-tag" onclick="window.alcSetSearch('Mentorship')">🤝 Chamber Mentorship</button>
             <button type="button" class="alc-quick-tag" onclick="window.alcSetSearch('Bail')">🛡️ Criminal Defense & Bail</button>
             <button type="button" class="alc-quick-tag" onclick="window.alcSetSearch('Apply to Join')">📝 Membership Application</button>
@@ -506,6 +516,7 @@
     const clearBtn = document.getElementById('alc-search-clear-btn');
 
     if (modal && input) {
+      window.ALCNav?.close();
       modal.style.display = 'flex';
       document.body.style.overflow = 'hidden';
       if (initialQuery) {

@@ -30,7 +30,6 @@
     if (backdrop) {
       backdrop.classList.remove('open');
     }
-    document.body.style.overflow = '';
   }
 
   function openMobileNav() {
@@ -62,6 +61,7 @@
   }
 
   if (burgerBtn && siteNav) {
+    if (siteNav.id) burgerBtn.setAttribute('aria-controls', siteNav.id);
     burgerBtn.addEventListener('click', toggleMobileNav);
 
     // Close when tapping backdrop

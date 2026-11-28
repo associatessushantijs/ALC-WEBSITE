@@ -57,7 +57,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: var(--alc-header-height, 72px);
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
@@ -123,7 +123,7 @@ html, body {
   align-items: center;
   gap: 20px;
 }
-.alc-nav a {
+.alc-nav > a {
   font-family: var(--font-ui);
   font-size: 0.9rem;
   font-weight: 600;
@@ -133,7 +133,7 @@ html, body {
   position: relative;
   transition: color 0.15s;
 }
-.alc-nav a:hover {
+.alc-nav > a:hover {
   color: var(--alc-blue);
 }
 .alc-nav-badge {
@@ -1112,6 +1112,13 @@ html, body {
   .alc-header-inner {
     padding: 0 16px;
   }
+  .alc-brand {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .alc-brand-titles {
+    min-width: 0;
+  }
   .alc-burger {
     display: inline-flex;
   }
@@ -1128,7 +1135,9 @@ html, body {
     border-bottom: 2px solid var(--alc-gold);
     padding: 12px 20px 24px;
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
-    max-height: calc(100vh - 64px);
+    max-height: calc(100vh - var(--alc-header-height, 72px) - 2px);
+    max-height: calc(100dvh - var(--alc-header-height, 72px) - 2px);
+    overscroll-behavior-y: contain;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     z-index: 1001;
@@ -1137,7 +1146,7 @@ html, body {
     display: flex;
     animation: alcMenuSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
-  .alc-nav a {
+  .alc-nav > a {
     padding: 13px 4px;
     border-bottom: 1px solid var(--alc-line);
     font-size: 0.98rem;
@@ -1228,19 +1237,19 @@ html, body {
 }
 
 @media (max-width: 600px) {
+  .alc-header {
+    --alc-header-height: 62px;
+  }
   .alc-header-inner {
-    height: 62px;
     padding: 0 14px;
+    gap: 8px;
   }
   .alc-brand {
-    gap: 10px;
-    max-width: calc(100% - 92px);
+    gap: 8px;
   }
   .alc-brand-titles strong {
     font-size: 0.92rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
   }
   .alc-brand-titles small {
     display: none;
@@ -2219,5 +2228,125 @@ html, body {
   }
   .alc-search-btn {
     padding: 6px 9px;
+  }
+}
+
+/* ── Substack Newsletter Section & Page ── */
+.alc-newsletter-section {
+  background: #fff;
+  border: 1px solid var(--alc-line, #d0d7de);
+  border-radius: 8px;
+  padding: 32px 36px;
+  margin-top: 28px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+.alc-newsletter-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+.alc-newsletter-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.alc-substack-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 103, 25, 0.1);
+  color: #ff6719;
+  border: 1px solid rgba(255, 103, 25, 0.25);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.alc-newsletter-title {
+  font-family: var(--font-editorial);
+  font-size: 1.55rem;
+  color: var(--alc-ink);
+  line-height: 1.25;
+  margin: 0 0 10px;
+}
+.alc-newsletter-desc {
+  font-size: 0.9rem;
+  color: var(--alc-muted);
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+.alc-newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.alc-newsletter-input-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.alc-newsletter-input {
+  flex: 1 1 240px;
+  padding: 11px 16px;
+  border: 1px solid var(--alc-line);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.alc-newsletter-input:focus {
+  border-color: #ff6719;
+  box-shadow: 0 0 0 3px rgba(255, 103, 25, 0.14);
+}
+.alc-newsletter-btn {
+  background: #ff6719;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 20px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.alc-newsletter-btn:hover {
+  background: #e55307;
+}
+.alc-newsletter-subtext {
+  font-size: 0.76rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.alc-newsletter-archive-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ff6719;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.alc-newsletter-archive-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .alc-newsletter-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .alc-newsletter-section {
+    padding: 24px 20px;
   }
 }
