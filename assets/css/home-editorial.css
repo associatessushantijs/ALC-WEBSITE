@@ -161,16 +161,16 @@
 .editorial-portrait {
   position: absolute;
   inset: 0 calc((100% - 100vw) / 2) 0 auto;
-  width: 52vw;
+  width: 56vw;
   overflow: hidden;
 }
 
 .editorial-portrait img {
   position: absolute;
-  right: 0;
+  right: 4%;
   bottom: 0;
-  height: 100%;
-  max-height: 52vw;
+  height: 112%;
+  max-height: 58vw;
   width: auto;
   aspect-ratio: 1;
   object-fit: contain;
