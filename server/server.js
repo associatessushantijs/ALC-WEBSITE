@@ -25,21 +25,6 @@ app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Simulated Analytics Tracker in Memory
-const analytics = {
-  pageViews: 1420,
-  uniqueVisitors: 680,
-  dailyTrends: [
-    { date: 'Day -6', views: 180, inquiries: 2 },
-    { date: 'Day -5', views: 210, inquiries: 3 },
-    { date: 'Day -4', views: 195, inquiries: 1 },
-    { date: 'Day -3', views: 240, inquiries: 4 },
-    { date: 'Day -2', views: 280, inquiries: 6 },
-    { date: 'Day -1', views: 320, inquiries: 5 },
-    { date: 'Today',  views: 345, inquiries: 8 }
-  ]
-};
-
 // ----------------------------------------------------
 // 1. PUBLIC API ROUTES
 // ----------------------------------------------------
@@ -54,9 +39,6 @@ app.get('/api/public-data', (req, res) => {
   const events = db.get('events').filter(e => e.status !== 'draft');
   const resources = db.get('resources').filter(r => r.status === 'published');
 
-  // Increment view counter
-  analytics.pageViews += 1;
-
   const auth_config = {
     google_client_id: settings.google_client_id || process.env.GOOGLE_CLIENT_ID || '',
     whatsapp_helpline: settings.whatsapp_helpline || settings.contact_phone || '+918448446004',
@@ -64,7 +46,16 @@ app.get('/api/public-data', (req, res) => {
   };
 
   res.json({
-    settings,
+    settings: {
+      site_name: settings.site_name,
+      tagline: settings.tagline,
+      contact_email: settings.contact_email,
+      contact_phone: settings.contact_phone,
+      whatsapp_helpline: settings.whatsapp_helpline,
+      office_address: settings.office_address,
+      maintenance_mode: settings.maintenance_mode,
+      maintenance_message: settings.maintenance_message
+    },
     auth_config,
     navigation,
     hero,
@@ -95,7 +86,7 @@ app.get('/api/search', (req, res) => {
           type: 'event',
           category: 'Events & Slides',
           title: e.title,
-          description: e.description || `Event on ${e.date || 'upcoming date'} at ${e.location || 'Online'}`,
+          description: e.description || '',
           url: e.registration_url || 'events.html',
           date: e.date
         });
@@ -142,28 +133,28 @@ app.get('/api/search', (req, res) => {
   const staticTopics = [
     {
       title: 'Seek Pro Bono Legal Aid — Defense Panel',
-      description: 'Coordinated defense panel for constitutional rights, caste discrimination, and statutory safeguards across District and High Courts.',
+      description: 'How to contact ALC about a legal aid referral.',
       url: 'seek-legal-aid.html',
       category: 'Legal Aid',
       text: 'legal aid pro bono advocate lawyer caste discrimination bail defense wrongful prosecution'
     },
     {
-      title: 'Apply to Join ALC — Membership Application',
-      description: 'Membership application form for practicing advocates, judicial clerks, law students, and legal researchers.',
+      title: 'Apply to Join ALC — Membership Enquiries',
+      description: 'Contact ALC for membership application instructions.',
       url: 'join-alc.html',
       category: 'Membership',
       text: 'join apply membership form advocate enrollment student associate collective'
     },
     {
       title: 'Chamber Mentorship & Supreme Court Clerkships',
-      description: '1:1 mentorship connecting first-generation advocates and students with judicial clerkships and appellate chambers.',
+      description: 'Information on ALC’s mentorship initiative and legal career opportunities.',
       url: 'career.html',
       category: 'Careers & Mentorship',
       text: 'chamber mentorship clerkship supreme court high court internship fellowship scholarship'
     },
     {
       title: 'Constitution Day: Dr. B.R. Ambedkar Commemorative Symposium',
-      description: 'Annual joint commemoration by ALC and GASA remembering the transformative constitutional vision of Dr. B.R. Ambedkar.',
+      description: 'Constitution Day commemorative slide from ALC and GASA.',
       url: 'index.html#alc-events-showcase',
       category: 'Events & Slides',
       text: 'constitution day 26 november ambedkar gasa transformative vision equality code slide gallery'
@@ -177,14 +168,14 @@ app.get('/api/search', (req, res) => {
     },
     {
       title: 'Judicial Representation Audit & Diversity Benchmarks',
-      description: 'Empirical diversity research tracking representation in High Courts, Supreme Court, and collegium elevation benchmarks.',
+      description: 'ALC’s initiative for collecting and publishing sourced representation data.',
       url: 'representation-audit.html',
       category: 'Research',
       text: 'representation audit diversity collegium high court supreme court research statistics'
     },
     {
       title: 'The ALC Dispatch — Substack Newsletter & Legal Articles',
-      description: 'Official Substack publication of the Ambedkarite Lawyers Collective delivering constitutional analysis, pro bono case studies, and mentorship notifications.',
+      description: 'ALC’s newsletter on Substack.',
       url: 'newsletter.html',
       category: 'Newsletter',
       text: 'newsletter substack dispatch articles ambedkaritelawyers subscribe publications email'
@@ -213,6 +204,9 @@ app.get('/api/search', (req, res) => {
 
 // POST /api/messages — Public form ingest (Contact, Legal Aid, Membership)
 app.post('/api/messages', (req, res) => {
+  if (process.env.VERCEL) {
+    return res.status(503).json({ error: 'Please contact connectwithalc@gmail.com.' });
+  }
   const { form_type, name, email, phone, subject, message } = req.body;
 
   if (!name || !email || !message) {
@@ -331,6 +325,9 @@ function trySaveCsvToDisk(csvRow) {
 
 // POST /api/applications — Public application submission
 app.post('/api/applications', (req, res) => {
+  if (process.env.VERCEL) {
+    return res.status(503).json({ error: 'Please contact connectwithalc@gmail.com.' });
+  }
   try {
     const {
       name,
@@ -396,7 +393,7 @@ app.post('/api/applications', (req, res) => {
 });
 
 // GET /api/applications/export — Download CSV directly
-app.get('/api/applications/export', (req, res) => {
+app.get('/api/applications/export', authMiddleware, requireRole('super_admin'), (req, res) => {
   try {
     const csvData = generateApplicationsCsv();
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
@@ -408,7 +405,7 @@ app.get('/api/applications/export', (req, res) => {
 });
 
 // Alias for convenience: /api/applications.csv
-app.get('/api/applications.csv', (req, res) => {
+app.get('/api/applications.csv', authMiddleware, requireRole('super_admin'), (req, res) => {
   try {
     const csvData = generateApplicationsCsv();
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
@@ -430,16 +427,16 @@ app.get('/api/admin/stats', authMiddleware, (req, res) => {
   const publishedOpps = db.get('opportunities').filter(o => o.status === 'published').length;
   const publishedEvents = db.get('events').filter(e => e.status !== 'draft').length;
   const totalContent = db.get('content_items').length + publishedOpps + publishedEvents;
-  const activeUsers = db.get('users').filter(u => u.status === 'active').length;
+  const activeMembers = db.get('community_members').filter(member => member.status === 'active').length;
 
   res.json({
     kpis: {
-      totalViews: analytics.pageViews,
+      totalViews: null,
       unreadInquiries: unreadMessages,
       publishedContent: totalContent,
-      activeMembers: activeUsers + db.get('chapters').length * 25 // approximate network size
+      activeMembers
     },
-    trends: analytics.dailyTrends,
+    trends: [],
     recentActivity: db.get('audit_logs').slice(0, 10),
     recentMessages: messages.slice(0, 5)
   });
@@ -1060,6 +1057,20 @@ app.get('/api/admin/export/all', authMiddleware, requireRole('super_admin'), (re
 // ----------------------------------------------------
 // 11. STATIC FILE SERVING & ROUTE REWRITES
 // ----------------------------------------------------
+
+// Keep backend source and stored records outside public static routes.
+app.use((req, res, next) => {
+  let requestPath;
+  try {
+    requestPath = decodeURIComponent(req.path);
+  } catch {
+    return res.sendStatus(400);
+  }
+  if (path.posix.normalize(requestPath.replace(/\\/g, '/')).split('/')[1]?.toLowerCase() === 'server') {
+    return res.sendStatus(404);
+  }
+  next();
+});
 
 // Serve public static assets and pages
 app.use(express.static(ROOT_DIR));
