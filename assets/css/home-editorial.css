@@ -108,44 +108,74 @@
 }
 
 .editorial-hero {
-  position: relative;
-  background: var(--editorial-navy);
-}
-
-.editorial-hero img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.hero-accessible-text {
-  position: absolute;
-  width: 1px;
-  height: 1px;
   overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  background: var(--editorial-navy);
+  color: var(--editorial-cream);
 }
 
-/* The link centres follow the printed buttons as the artwork scales. */
-.editorial-hero a {
+.editorial-hero-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(370px, 42vw, 545px);
+}
+
+.editorial-hero-copy {
+  position: relative;
+  z-index: 1;
+  width: 63%;
+  padding: 48px 0;
+}
+
+.editorial-hero h1 {
+  margin: 0 0 16px;
+  color: inherit;
+  font: 700 clamp(4rem, 7.8vw, 8rem)/.91 var(--font-editorial);
+  letter-spacing: -.038em;
+}
+
+.editorial-hero p {
+  max-width: 27ch;
+  margin: 0 0 26px;
+  font: italic 500 clamp(1.25rem, 2.45vw, 2.15rem)/1.16 var(--font-editorial);
+}
+
+.editorial-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 34px;
+}
+
+.editorial-hero-actions > a:last-child {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+
+.editorial-button-light {
+  background: var(--editorial-cream);
+  color: var(--editorial-navy);
+}
+
+.editorial-portrait {
   position: absolute;
-  top: 84.1%;
-  transform: translateY(-50%);
-  height: 12%;
-  min-height: 44px;
-  color: white;
+  inset: 0 calc((100% - 100vw) / 2) 0 auto;
+  width: 52vw;
+  overflow: hidden;
 }
 
-.hero-legal-aid {
-  left: 5.87%;
-  width: 23.48%;
-}
-
-.hero-about {
-  left: 32%;
-  width: 14%;
-  min-width: 44px;
+.editorial-portrait img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  max-height: 52vw;
+  width: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: bottom;
+  display: block;
 }
 
 .editorial-stories {
@@ -324,6 +354,9 @@
     color: var(--editorial-navy);
   }
 
+  .editorial-portrait {
+    right: -18px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -341,6 +374,36 @@
   .editorial-monogram {
     font-size: clamp(2rem, 8vw, 2.85rem);
     padding-right: 10px;
+  }
+
+  .editorial-hero-inner {
+    min-height: clamp(205px, 46vw, 286px);
+  }
+
+  .editorial-hero-copy {
+    width: 60%;
+    padding: 18px 0;
+  }
+
+  .editorial-hero h1 {
+    margin-bottom: 8px;
+    font-size: clamp(1.8rem, 8.4vw, 3.25rem);
+  }
+
+  .editorial-hero p {
+    max-width: 30ch;
+    margin-bottom: 10px;
+    font-size: clamp(.8rem, 3vw, 1.15rem);
+  }
+
+  .editorial-hero-actions {
+    gap: 10px;
+    font-size: .8rem;
+  }
+
+  .editorial-hero-actions .editorial-button {
+    padding: 6px 10px;
+    font-size: .8rem;
   }
 
   .editorial-stories, .editorial-dispatch {
