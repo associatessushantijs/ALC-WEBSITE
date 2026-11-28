@@ -234,6 +234,19 @@
   ],
   "messages": [
     {
+      "id": "msg_1795903493005_1ffkl",
+      "form_type": "contact",
+      "name": "Test",
+      "email": "test@example.com",
+      "phone": "",
+      "subject": "Website Submission",
+      "message": "Hello",
+      "status": "new",
+      "internal_notes": "",
+      "is_read": false,
+      "created_at": "2026-11-28T22:04:53.005Z"
+    },
+    {
       "id": "msg_1795715159374_c5ahc",
       "form_type": "contact",
       "name": "Advocate Meena",
@@ -377,6 +390,15 @@
     "meta_whatsapp_token": ""
   },
   "audit_logs": [
+    {
+      "id": "log_1795903493035_89afx",
+      "user_email": "public",
+      "action": "SUBMIT_FORM",
+      "entity_type": "message",
+      "entity_id": "msg_1795903493005_1ffkl",
+      "details": "{\"form_type\":\"contact\",\"from\":\"test@example.com\"}",
+      "created_at": "2026-11-28T22:04:53.035Z"
+    },
     {
       "id": "log_1795726502920_wb46g",
       "user_email": "admin@alc.org.in",
@@ -1523,5 +1545,50 @@
       "created_at": "2026-11-26T18:21:36.683Z"
     }
   ],
-  "applications": []
+  "applications": [
+    {
+      "id": "ALC-APP-693981",
+      "created_at": "2026-11-28T22:08:14.015Z",
+      "ist_time": "29 Nov 2026, 3:38 am",
+      "name": "Demo Advocate",
+      "email": "demo.advocate@alc.org.in",
+      "phone": "+91 84484 46004",
+      "category": "Advocate",
+      "institution": "Delhi High Court",
+      "court_bar": "DHC Bar Association",
+      "experience": "7 years",
+      "specialization": [
+        "Constitutional Defense",
+        "Civil Rights"
+      ],
+      "city_state": "New Delhi, Delhi",
+      "linkedin": "https://linkedin.com/in/demo-advocate",
+      "contribution": [
+        "Pro Bono Defense",
+        "Mentorship"
+      ],
+      "statement": "Committed to constitutional morality and Dr. Ambedkar’s principles."
+    },
+    {
+      "id": "ALC-APP-047617",
+      "created_at": "2026-11-28T21:57:27.697Z",
+      "ist_time": "29 Nov 2026, 3:27 am",
+      "name": "Test Verification User",
+      "email": "test@example.com",
+      "phone": "+91 99999 88888",
+      "category": "Advocate",
+      "institution": "Delhi HC",
+      "court_bar": "DHC Bar",
+      "experience": "5 years",
+      "specialization": [
+        "Constitutional Law"
+      ],
+      "city_state": "New Delhi, Delhi",
+      "linkedin": "",
+      "contribution": [
+        "Pro Bono Litigation"
+      ],
+      "statement": "Test application"
+    }
+  ]
 }

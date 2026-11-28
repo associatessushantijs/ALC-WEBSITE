@@ -643,9 +643,14 @@ class Database {
 
   init() {
     try {
-      if (!fs.existsSync(DATA_DIR)) {
-        fs.mkdirSync(DATA_DIR, { recursive: true });
+      try {
+        if (!fs.existsSync(DATA_DIR)) {
+          fs.mkdirSync(DATA_DIR, { recursive: true });
+        }
+      } catch (dirErr) {
+        // Read-only serverless environment
       }
+
       let raw = null;
       if (fs.existsSync(TMP_DB_FILE)) {
         try { raw = fs.readFileSync(TMP_DB_FILE, 'utf-8'); } catch (e) {}

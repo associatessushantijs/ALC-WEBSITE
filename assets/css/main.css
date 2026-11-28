@@ -27,7 +27,8 @@
   --color-text-light:  #475569;
 
   /* Typography */
-  --font-serif:  'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-serif:  'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-editorial: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-sans:   'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-mono:   'JetBrains Mono', 'Courier New', monospace;
 
@@ -570,25 +571,25 @@ h1, h2, h3, h4, h5, h6 {
 .audit-metric .metric-value { font-size: var(--text-4xl); font-family: var(--font-serif); font-weight: 700; color: var(--color-navy); }
 .audit-metric .metric-note  { font-size: var(--text-xs); color: var(--color-text-light); margin-top: var(--space-2); }
 
-/* ── Page Header ── */
+/* ── Page Header (Aligned with Homepage Theme) ── */
 .page-hero {
-  background: linear-gradient(135deg, var(--color-navy) 0%, #163359 100%);
-  color: white; padding-block: var(--space-20);
-  position: relative; overflow: hidden;
+  background: #ffffff;
+  color: #0d1117;
+  padding: 44px 0 32px;
+  border-bottom: 1px solid #d0d7de;
+  position: relative;
+  overflow: visible;
 }
 .page-hero::after {
-  content: '';
-  position: absolute; bottom: -1px; left: 0; right: 0; height: 60px;
-  background: var(--color-white);
-  clip-path: ellipse(55% 100% at 50% 100%);
+  display: none;
 }
 .page-hero .container { position: relative; z-index: 1; }
-.page-hero h1 { color: white; font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl)); margin-bottom: var(--space-4); }
-.page-hero .lead { font-size: var(--text-xl); color: rgba(255,255,255,0.8); max-width: 640px; line-height: 1.65; }
-.breadcrumb { font-size: var(--text-sm); color: rgba(255,255,255,0.6); margin-bottom: var(--space-4); }
-.breadcrumb a { color: rgba(255,255,255,0.8); text-decoration: none; }
-.breadcrumb a:hover { color: white; text-decoration: underline; }
-.breadcrumb span { margin-inline: var(--space-2); }
+.page-hero h1 { color: #0d1117; font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(2rem, 3.8vw, 2.75rem); font-weight: 700; margin: 6px 0 12px; line-height: 1.2; }
+.page-hero .lead, .page-hero .page-hero-lead { font-size: 1.05rem; color: #57606a; max-width: 680px; line-height: 1.6; margin: 0; }
+.breadcrumb { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1a4a8a; margin-bottom: 8px; display: inline-flex; align-items: center; gap: 6px; }
+.breadcrumb a { color: #57606a; text-decoration: none; }
+.breadcrumb a:hover { color: #0d1117; text-decoration: underline; }
+.breadcrumb span { margin-inline: 4px; color: #d0d7de; }
 
 /* ── Stat Strip ── */
 .stat-strip {
@@ -741,15 +742,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 .notice-phase::before { content: '⚠️'; flex-shrink: 0; margin-top: 1px; }
 
-/* ── CTA Band ── */
+/* ── CTA Band (Aligned with Homepage Theme) ── */
 .cta-band {
-  background: var(--color-sky); border-top: 1px solid var(--color-gray-200);
-  padding: var(--space-16);
+  background: #0d1117;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 36px 32px;
   display: flex; gap: var(--space-8); align-items: center; justify-content: space-between;
   flex-wrap: wrap;
+  margin: 36px 0;
 }
-.cta-band h2 { font-size: var(--text-2xl); margin-bottom: var(--space-2); }
-.cta-band p  { color: var(--color-text-light); font-size: var(--text-base); }
+.cta-band h2 { font-family: 'Source Serif 4', Georgia, serif; font-size: var(--text-2xl); color: #ffffff; margin-bottom: var(--space-2); }
+.cta-band p  { color: #cbd5e1; font-size: var(--text-base); margin: 0; }
 .cta-band-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; flex-shrink: 0; }
 
 /* ── Legal Aid Entry ── */

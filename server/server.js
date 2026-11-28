@@ -21,6 +21,13 @@ const app = express();
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 // Middlewares
+// Vercel Serverless compatibility: if runtime already parsed body, avoid hung streams in express.json
+app.use((req, res, next) => {
+  if (req.body && typeof req.body === 'object') {
+    req._body = true;
+  }
+  next();
+});
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
@@ -45,7 +52,7 @@ const analytics = {
 // ----------------------------------------------------
 
 // GET /api/public-data — Hydrates public site with live dynamic content & settings
-app.get('/api/public-data', (req, res) => {
+app.get(['/api/public-data', '/public-data'], (req, res) => {
   const settings = db.memoryData.settings;
   const navigation = db.get('navigation').filter(n => n.is_visible);
   const hero = db.get('content_items').find(c => c.section === 'hero' && c.status === 'published');
@@ -76,7 +83,7 @@ app.get('/api/public-data', (req, res) => {
 });
 
 // GET /api/search — Public content search across events, opportunities, resources, and articles
-app.get('/api/search', (req, res) => {
+app.get(['/api/search', '/search'], (req, res) => {
   const q = (req.query.q || '').trim().toLowerCase();
   if (!q) {
     return res.json({ query: '', count: 0, results: [] });
@@ -212,7 +219,7 @@ app.get('/api/search', (req, res) => {
 });
 
 // POST /api/messages — Public form ingest (Contact, Legal Aid, Membership)
-app.post('/api/messages', (req, res) => {
+app.post(['/api/messages', '/messages'], (req, res) => {
   const { form_type, name, email, phone, subject, message } = req.body;
 
   if (!name || !email || !message) {
@@ -330,7 +337,7 @@ function trySaveCsvToDisk(csvRow) {
 }
 
 // POST /api/applications — Public application submission
-app.post('/api/applications', (req, res) => {
+app.post(['/api/applications', '/applications'], (req, res) => {
   try {
     const {
       name,
@@ -396,7 +403,7 @@ app.post('/api/applications', (req, res) => {
 });
 
 // GET /api/applications/export — Download CSV directly
-app.get('/api/applications/export', (req, res) => {
+app.get(['/api/applications/export', '/applications/export'], (req, res) => {
   try {
     const csvData = generateApplicationsCsv();
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
@@ -408,7 +415,7 @@ app.get('/api/applications/export', (req, res) => {
 });
 
 // Alias for convenience: /api/applications.csv
-app.get('/api/applications.csv', (req, res) => {
+app.get(['/api/applications.csv', '/applications.csv'], (req, res) => {
   try {
     const csvData = generateApplicationsCsv();
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
