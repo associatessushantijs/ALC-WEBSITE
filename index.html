@@ -138,143 +138,132 @@
       </div>
     </section>
 
-    <div class="editorial-container" style="padding-top: 36px; padding-bottom: 36px;">
-      <!-- ── ALC Dynamic Spotlight Section (Auto-Reshuffles on visit/reload) ── -->
-      <section class="alc-events-section-wrap alc-spotlight-section" id="alc-spotlight-section" aria-labelledby="alc-spotlight-heading">
-        
-        <!-- Section Top Bar -->
-        <div class="alc-events-top-bar">
-          <div class="alc-events-title-box">
-            <div class="alc-eyebrow" style="color:var(--alc-blue, #1e3a8a); font-weight:700; text-transform:uppercase; letter-spacing:0.08em; font-size:0.75rem;">
-              Spotlight &bull; Events, Fellowships &amp; Opportunities
-            </div>
-            <h2 id="alc-spotlight-heading">Spotlight</h2>
-            <p>
-              Dynamic updates on latest convenings, chamber mentorships, and constitutional advocacy. Automatically reshuffles on every visit.
+    <div class="editorial-container" style="padding-top: 28px; padding-bottom: 28px;">
+      <!-- ── 1. OUR WORK SECTION (3 Strategic Pillars Grid) ── -->
+      <section class="alc-pillars-section" aria-labelledby="work-heading">
+        <div class="alc-section-top-header">
+          <div class="alc-title-box">
+            <div class="alc-eyebrow">Strategic Pillars &bull; Collective Action</div>
+            <h2 id="work-heading">Our Work</h2>
+            <p class="alc-lead-note">
+              Three core operational missions delivering constitutional advocacy, pro bono defense, and empirical diversity audits.
             </p>
           </div>
-          
-          <div class="alc-events-channel-links">
-            <button type="button" class="alc-channel-pill alc-spotlight-shuffle-btn" id="alc-spotlight-shuffle-btn" aria-label="Shuffle Spotlight (View another highlight)">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="alc-shuffle-icon">
-                <polyline points="16 3 21 3 21 8"></polyline>
-                <line x1="4" y1="20" x2="21" y2="3"></line>
-                <polyline points="21 16 21 21 16 21"></polyline>
-                <line x1="15" y1="15" x2="21" y2="21"></line>
-                <line x1="4" y1="4" x2="9" y2="9"></line>
-              </svg>
-              <span>Shuffle Spotlight 🔀</span>
-            </button>
-            <a href="events.html" class="alc-channel-pill">
-              All Events &rarr;
-            </a>
-            <a href="career.html" class="alc-channel-pill" style="background:var(--editorial-navy, #112740); color:#fff; border-color:var(--editorial-navy, #112740);">
-              Opportunities Hub &rarr;
-            </a>
-          </div>
+          <a href="about.html" class="alc-channel-pill" style="padding:6px 14px; font-size:0.8rem;">
+            About ALC &rarr;
+          </a>
         </div>
 
-        <!-- Dynamic Spotlight Showcase Card -->
-        <div class="alc-featured-event-showcase alc-spotlight-card" id="alc-spotlight-card" aria-live="polite">
-          <div class="alc-slide-viewport" style="cursor:pointer;" onclick="window.alcOpenSpotlightModal && window.alcOpenSpotlightModal();" role="button" tabindex="0" aria-label="Open full slide preview">
-            <span class="alc-slide-badge" id="alc-spotlight-badge">📸 Featured Event Slide &bull; 26 Nov</span>
-            <img src="assets/img/uploads/1795716623974_fin_sl_1.png" alt="Constitution Day Commemorative Slide - ALC and GASA" title="Click to view full slide" id="alc-spotlight-slide-img">
-          </div>
-
-          <div class="alc-event-details-pane">
+        <div class="alc-pillars-grid">
+          <!-- Pillar 1: Access to Justice -->
+          <a href="access-to-justice.html" class="alc-pillar-card">
             <div>
-              <div class="alc-event-tags" id="alc-spotlight-tags">
-                <span class="alc-event-tag">Commemorative Symposium</span>
-                <span class="alc-event-tag joint">ALC &amp; GASA Joint Convening</span>
+              <div class="alc-pillar-top">
+                <span class="alc-pillar-badge" style="background:#eff6ff; color:#1e40af;">⚖️ Legal Defense</span>
+                <span class="alc-pillar-arrow" aria-hidden="true">&rarr;</span>
               </div>
-              
-              <h3 class="alc-event-title" id="alc-spotlight-title">
-                Constitution Day: Remembering the Transformative Vision of Dr. B.R. Ambedkar
-              </h3>
-              
-              <div class="alc-event-org" id="alc-spotlight-org">
-                <strong>Jointly Convened by:</strong> Ambedkarite Lawyers Collective (ALC) &amp; Global Ambedkarite Scholars Association (GASA)
-              </div>
-
-              <p class="alc-event-desc" id="alc-spotlight-desc">
-                Annual commemorative symposium and release of the Constitution Day archival slide, examining Dr. Ambedkar’s transformative constitutional morality, substantive equality under Article 14, and social democracy.
+              <h3 class="alc-pillar-title">Access to Justice</h3>
+              <p class="alc-pillar-desc">
+                Pro bono legal aid, bail jurisprudence, and active district court defense for marginalized litigants facing discrimination and custodial violations.
               </p>
+            </div>
+            <div class="alc-pillar-bottom">
+              <span class="alc-pillar-link">Learn More &amp; Seek Aid &rarr;</span>
+            </div>
+          </a>
 
-              <div class="alc-event-meta-items" id="alc-spotlight-meta">
-                <div class="alc-event-meta-item">
-                  <span>🗓️</span> <span><strong>Date:</strong> 26 November (Annual Flagship)</span>
-                </div>
-                <div class="alc-event-meta-item">
-                  <span>🏛️</span> <span><strong>Conveners:</strong> ALC &amp; GASA Joint Assembly</span>
-                </div>
+          <!-- Pillar 2: Careers & Mentorship -->
+          <a href="career.html" class="alc-pillar-card">
+            <div>
+              <div class="alc-pillar-top">
+                <span class="alc-pillar-badge" style="background:#fef3c7; color:#92400e;">🎓 Mentorship &amp; Placements</span>
+                <span class="alc-pillar-arrow" aria-hidden="true">&rarr;</span>
               </div>
+              <h3 class="alc-pillar-title">Careers &amp; Mentorship</h3>
+              <p class="alc-pillar-desc">
+                Litigation fellowships, senior chamber placements, judicial clerkships, and global LL.M. scholarship advisory for first-generation advocates.
+              </p>
             </div>
-
-            <div class="alc-event-actions" id="alc-spotlight-actions">
-              <a href="events.html" class="alc-btn alc-btn-primary" style="padding:10px 20px; font-size:0.86rem;">
-                Browse Events Calendar &rarr;
-              </a>
-              <button type="button" class="alc-btn" style="background:#fff; border:1px solid var(--alc-line, #e2e8f0); color:var(--alc-ink, #0A1931); padding:10px 18px; font-size:0.86rem; cursor:pointer;" onclick="window.alcOpenSpotlightModal && window.alcOpenSpotlightModal();">
-                View Full Slide ↗
-              </button>
-              <a href="https://wa.me/918448446004?text=Hello%20ALC%2C%20I%20would%20like%20to%20inquire%20about%20ALC%20events." target="_blank" rel="noopener" class="alc-btn" style="background:#fff; border:1px solid var(--alc-line, #e2e8f0); color:var(--alc-ink, #0A1931); padding:10px 18px; font-size:0.86rem; text-decoration:none;">
-                Inquire via WhatsApp
-              </a>
+            <div class="alc-pillar-bottom">
+              <span class="alc-pillar-link">Explore Opportunities &rarr;</span>
             </div>
+          </a>
 
-            <!-- Spotlight Counter & Switcher -->
-            <div class="alc-spotlight-footer-bar" style="margin-top:16px; padding-top:12px; border-top:1px dashed var(--alc-line, #e2e8f0); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <span style="font-size:0.78rem; color:var(--alc-muted, #64748b);">
-                ⚡ Spotlight <strong id="alc-spotlight-index-label" style="color:var(--alc-ink, #0a1931);">1</strong> of <strong id="alc-spotlight-total-label">6</strong> &bull; Reshuffles on reload
-              </span>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="alc-spotlight-nav-btn" onclick="window.alcPrevSpotlight && window.alcPrevSpotlight()" aria-label="Previous Spotlight" style="background:#fff; border:1px solid var(--alc-line, #cbd5e1); border-radius:4px; padding:3px 8px; font-size:0.75rem; cursor:pointer;">&larr; Prev</button>
-                <button type="button" class="alc-spotlight-nav-btn" onclick="window.alcNextSpotlight && window.alcNextSpotlight()" aria-label="Next Spotlight" style="background:#fff; border:1px solid var(--alc-line, #cbd5e1); border-radius:4px; padding:3px 8px; font-size:0.75rem; cursor:pointer;">Next &rarr;</button>
+          <!-- Pillar 3: Representation Audit -->
+          <a href="representation-audit.html" class="alc-pillar-card">
+            <div>
+              <div class="alc-pillar-top">
+                <span class="alc-pillar-badge" style="background:#f1f5f9; color:#0f172a;">📊 Empirical Research</span>
+                <span class="alc-pillar-arrow" aria-hidden="true">&rarr;</span>
               </div>
+              <h3 class="alc-pillar-title">Representation Audit</h3>
+              <p class="alc-pillar-desc">
+                Auditing caste diversity, social representation, and collegium recommendations across 25 High Courts and the Supreme Court of India.
+              </p>
             </div>
-          </div>
+            <div class="alc-pillar-bottom">
+              <span class="alc-pillar-link">View Research Dossier &rarr;</span>
+            </div>
+          </a>
         </div>
-
       </section>
 
-      <!-- Fullscreen Slide Modal Overlay -->
-      <div id="alc-slide-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:99999; align-items:center; justify-content:center; padding:20px;" onclick="this.style.display='none';">
-        <div style="position:relative; max-width:900px; width:100%; text-align:center;" onclick="event.stopPropagation();">
-          <button type="button" onclick="document.getElementById('alc-slide-modal').style.display='none';" style="position:absolute; top:-40px; right:0; background:none; border:none; color:#fff; font-size:1.8rem; cursor:pointer;" aria-label="Close modal">&times;</button>
-          <img id="alc-modal-img" src="assets/img/uploads/1795716623974_fin_sl_1.png" alt="Spotlight Slide Preview" style="max-width:100%; max-height:85vh; border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,0.6);">
-          <div id="alc-modal-caption" style="color:#e2e8f0; margin-top:10px; font-size:0.9rem;">Constitution Day: Remembering the Transformative Vision of Dr. B.R. Ambedkar</div>
+      <!-- ── 2. FULL-WIDTH HORIZONTAL: The ALC Dispatch (Substack Newsletter) ── -->
+      <section class="alc-fullwidth-newsletter-section" aria-labelledby="dispatch-heading">
+        <div class="alc-newsletter-horizontal-grid">
+          
+          <!-- Left: Newsletter Info -->
+          <div class="alc-newsletter-info">
+            <div class="alc-newsletter-badge-row" style="margin-bottom:10px;">
+              <span class="alc-substack-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+                Official Substack Publication
+              </span>
+              <span style="font-size:0.75rem; color:var(--alc-muted, #64748b); font-weight:600;">&bull; Free Constitutional Dispatch</span>
+            </div>
+
+            <h3 id="dispatch-heading">The ALC Dispatch</h3>
+            <p>
+              The Ambedkarite Lawyers Collective newsletter on Substack. Receive critical constitutional commentaries, judicial diversity audits, litigation dockets, and event convenings directly in your inbox.
+            </p>
+
+            <div class="alc-newsletter-links">
+              <a href="https://ambedkaritelawyers.substack.com" target="_blank" rel="noopener">
+                Browse Substack Archive ↗
+              </a>
+              <span style="color:var(--alc-line, #cbd5e1);">&bull;</span>
+              <a href="newsletter.html">
+                Newsletter Overview &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Direct Email Subscription Form Box -->
+          <div class="alc-substack-form-box">
+            <label for="alc-substack-email" class="alc-substack-form-label">
+              Subscribe directly to ALC newsletter &amp; updates:
+            </label>
+            <form class="alc-substack-form" onsubmit="event.preventDefault(); window.alcHandleSubstackSubmit && window.alcHandleSubstackSubmit(this);">
+              <div class="alc-substack-input-row">
+                <input type="email" id="alc-substack-email" name="email" class="alc-substack-input" placeholder="Enter your email address..." required aria-label="Your email address for Substack newsletter">
+                <button type="submit" class="alc-substack-btn">
+                  <span>Subscribe</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+              </div>
+              <div id="alc-substack-msg" style="display:none; margin-top:8px; font-size:0.82rem; color:#047857; font-weight:600;"></div>
+              <div class="alc-substack-trust">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free on Substack &bull; No spam &bull; One-click unsubscribe anytime</span>
+              </div>
+            </form>
+          </div>
+
         </div>
-      </div>
+      </section>
 
-      <!-- Work & Newsletter Grid -->
-      <div class="editorial-stories" style="padding-top:16px;">
-        <section class="editorial-our-work" aria-labelledby="work-heading" style="border-left:none; padding-left:0;">
-          <h2 class="editorial-section-title" id="work-heading">Our Work</h2>
-          <ul>
-            <li><a href="access-to-justice.html">Access to Justice <span aria-hidden="true">→</span></a></li>
-            <li><a href="career.html">Careers &amp; Mentorship <span aria-hidden="true">→</span></a></li>
-            <li><a href="representation-audit.html">Representation Audit <span aria-hidden="true">→</span></a></li>
-          </ul>
-        </section>
-
-        <section class="editorial-dispatch" aria-labelledby="dispatch-heading">
-          <div class="alc-newsletter-badge-row" style="margin-bottom:10px;">
-            <span class="alc-substack-pill">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-              Official Substack Newsletter
-            </span>
-          </div>
-          <h2 id="dispatch-heading">The ALC Dispatch</h2>
-          <p>The Ambedkarite Lawyers Collective newsletter on Substack.</p>
-          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:14px;">
-            <a class="editorial-button" href="https://ambedkaritelawyers.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a>
-            <a href="newsletter.html" style="font-size:0.86rem; color:var(--editorial-ink, #1d1a17); font-weight:600; text-decoration:none;">View Overview &rarr;</a>
-          </div>
-        </section>
-      </div>
-
-      <!-- Mission Quote -->
-      <div style="margin:28px 0 16px; background:var(--editorial-navy, #112740); color:#fff; padding:28px 32px; border-radius:4px; text-align:center;">
+      <!-- ── 3. Mission Quote ── -->
+      <div style="margin:20px 0 16px; background:var(--editorial-navy, #112740); color:#fff; padding:26px 32px; border-radius:4px; text-align:center;">
         <p style="font-family:var(--font-editorial, 'Source Serif 4', Georgia, serif); font-style:italic; font-size:1.15rem; line-height:1.55; margin:0 auto; max-width:850px;">
           “This initiative is not a caste specific movement but a platform for everyone who has a strong resolve to fight discrimination and ensure ends of justice are met with people who have been left behind in the societal development of our country.”
         </p>
@@ -329,10 +318,27 @@
   </footer>
 
   <!-- Unified Auth & Interactive Script -->
-
   <script src="assets/js/main.js"></script>
   <script src="assets/js/dynamic-content.js"></script>
-  <script src="assets/js/spotlight.js"></script>
   <script src="assets/js/site-search.js"></script>
+  <script>
+    // Substack Form Submission Handler with direct subscription redirection
+    window.alcHandleSubstackSubmit = function(form) {
+      var emailInput = form.querySelector('input[type="email"]');
+      var msgEl = document.getElementById('alc-substack-msg');
+      if (!emailInput || !emailInput.value) return;
+
+      var email = emailInput.value.trim();
+      var substackUrl = 'https://ambedkaritelawyers.substack.com/subscribe?email=' + encodeURIComponent(email);
+      
+      // Open Substack subscribe in new tab with email populated
+      window.open(substackUrl, '_blank', 'noopener,noreferrer');
+
+      if (msgEl) {
+        msgEl.innerHTML = '✓ Opening Substack for <strong>' + email + '</strong>. Please confirm your subscription!';
+        msgEl.style.display = 'block';
+      }
+    };
+  </script>
 </body>
 </html>

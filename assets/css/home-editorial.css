@@ -525,3 +525,273 @@
     scroll-margin-top: 85px;
   }
 }
+
+/* ==========================================================================
+   ALC EDITORIAL HOMEPAGE: 3-COLUMN OUR WORK & HORIZONTAL SUBSTACK DISPATCH
+   ========================================================================== */
+
+/* Section Top Header */
+.alc-section-top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 16px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.alc-section-top-header .alc-title-box h2 {
+  font-family: var(--font-editorial, 'Source Serif 4', Georgia, serif);
+  font-size: 1.65rem;
+  color: var(--alc-ink, #0a1931);
+  margin: 4px 0 0;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.alc-section-top-header .alc-title-box h2::after {
+  content: "";
+  flex: 1;
+  min-width: 40px;
+  height: 1px;
+  background: var(--editorial-gold, #9b6c28);
+}
+.alc-section-top-header .alc-eyebrow {
+  color: var(--alc-blue, #1e3a8a);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  margin-bottom: 2px;
+}
+.alc-section-top-header .alc-lead-note {
+  font-size: 0.88rem;
+  color: #475569;
+  margin: 4px 0 0;
+}
+
+/* Three-Column Strategic Pillars Grid */
+.alc-pillars-section {
+  margin-bottom: 28px;
+}
+.alc-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.alc-pillar-card {
+  background: #ffffff;
+  border: 1px solid var(--alc-line, #e2e8f0);
+  border-radius: 8px;
+  padding: 24px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.alc-pillar-card:hover {
+  border-color: var(--editorial-navy, #112740);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(17, 39, 64, 0.1);
+}
+.alc-pillar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.alc-pillar-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.alc-pillar-arrow {
+  color: var(--alc-muted, #64748b);
+  font-size: 1.05rem;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+.alc-pillar-card:hover .alc-pillar-arrow {
+  color: var(--alc-ink, #0a1931);
+  transform: translateX(4px);
+}
+.alc-pillar-title {
+  font-family: var(--font-editorial, 'Source Serif 4', Georgia, serif);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--alc-ink, #0a1931);
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+.alc-pillar-desc {
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+.alc-pillar-bottom {
+  padding-top: 10px;
+  border-top: 1px dashed var(--alc-line, #e2e8f0);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.alc-pillar-link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--alc-blue, #1e3a8a);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.alc-pillar-card:hover .alc-pillar-link {
+  color: var(--alc-ink, #0a1931);
+}
+
+/* Full-Width Horizontal Substack Newsletter Section */
+.alc-fullwidth-newsletter-section {
+  background: #ffffff;
+  border: 1px solid var(--alc-line, #e2e8f0);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  padding: 28px 36px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.alc-fullwidth-newsletter-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 5px;
+  background: #ff6719;
+}
+.alc-newsletter-horizontal-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+.alc-newsletter-info h3 {
+  font-family: var(--font-editorial, 'Source Serif 4', Georgia, serif);
+  font-size: 1.6rem;
+  color: var(--alc-ink, #0a1931);
+  margin: 4px 0 8px;
+  line-height: 1.2;
+}
+.alc-newsletter-info p {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.55;
+  margin: 0 0 12px;
+  max-width: 580px;
+}
+.alc-newsletter-links {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.alc-newsletter-links a {
+  font-weight: 600;
+  color: var(--alc-muted, #64748b);
+  text-decoration: none;
+}
+.alc-newsletter-links a:hover {
+  color: #ff6719;
+  text-decoration: underline;
+}
+
+/* Direct Substack Subscription Form Box */
+.alc-substack-form-box {
+  background: #fafaf9;
+  border: 1px solid var(--alc-line, #e2e8f0);
+  border-radius: 7px;
+  padding: 18px 20px;
+}
+.alc-substack-form-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--alc-ink, #0a1931);
+  margin-bottom: 8px;
+  display: block;
+}
+.alc-substack-input-row {
+  display: flex;
+  gap: 8px;
+}
+.alc-substack-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid var(--alc-line, #cbd5e1);
+  border-radius: 5px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s ease;
+  background: #fff;
+}
+.alc-substack-input:focus {
+  border-color: #ff6719;
+  box-shadow: 0 0 0 3px rgba(255, 103, 25, 0.15);
+}
+.alc-substack-btn {
+  background: #ff6719;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 18px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.alc-substack-btn:hover {
+  background: #e05307;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(255, 103, 25, 0.25);
+}
+.alc-substack-trust {
+  font-size: 0.74rem;
+  color: var(--alc-muted, #64748b);
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 900px) {
+  .alc-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .alc-newsletter-horizontal-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .alc-fullwidth-newsletter-section {
+    padding: 20px 16px;
+  }
+  .alc-substack-input-row {
+    flex-direction: column;
+  }
+  .alc-substack-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

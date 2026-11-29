@@ -248,13 +248,14 @@
       const actionsEl = document.getElementById('alc-spotlight-actions');
       if (actionsEl) {
         actionsEl.innerHTML = item.actions
+          .slice(0, 2)
           .map(a => {
             if (a.primary) {
-              return `<a href="${a.href}" class="alc-btn alc-btn-primary" style="padding:10px 20px; font-size:0.86rem;">${a.text}</a>`;
+              return `<a href="${a.href}" class="alc-btn alc-btn-primary alc-btn-sm">${a.text}</a>`;
             } else if (a.onclick) {
-              return `<button type="button" class="alc-btn" style="background:#fff; border:1px solid var(--alc-line, #e2e8f0); color:var(--alc-ink, #0A1931); padding:10px 18px; font-size:0.86rem; cursor:pointer;" onclick="${a.onclick}">${a.text}</button>`;
+              return `<button type="button" class="alc-btn alc-btn-secondary alc-btn-sm" onclick="${a.onclick}">${a.text}</button>`;
             } else {
-              return `<a href="${a.href}" target="_blank" rel="noopener" class="alc-btn" style="background:#fff; border:1px solid var(--alc-line, #e2e8f0); color:var(--alc-ink, #0A1931); padding:10px 18px; font-size:0.86rem; text-decoration:none;">${a.text}</a>`;
+              return `<a href="${a.href}" target="_blank" rel="noopener" class="alc-btn alc-btn-secondary alc-btn-sm">${a.text}</a>`;
             }
           })
           .join('');
