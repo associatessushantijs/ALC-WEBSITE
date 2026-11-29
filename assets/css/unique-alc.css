@@ -1529,6 +1529,53 @@ html, body {
   border-color: #db2777;
 }
 
+/* ── ALC Dynamic Spotlight Section & Shuffle Controls ── */
+.alc-spotlight-shuffle-btn {
+  background: #f8fafc;
+  color: var(--alc-ink, #0a1931);
+  border: 1.5px solid var(--alc-line, #cbd5e1);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.alc-spotlight-shuffle-btn:hover {
+  background: var(--alc-gold-soft, #fef3c7);
+  border-color: #d97706;
+  color: #78350f;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.16);
+}
+.alc-spotlight-shuffle-btn:active {
+  transform: translateY(0);
+}
+.alc-shuffle-icon {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.alc-spotlight-shuffle-btn:hover .alc-shuffle-icon,
+.alc-spotlight-shuffle-btn.is-spinning .alc-shuffle-icon {
+  transform: rotate(180deg);
+}
+.alc-spotlight-card {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.alc-spotlight-card.is-shuffling {
+  opacity: 0.35;
+  transform: translateY(4px);
+}
+.alc-spotlight-nav-btn {
+  transition: all 0.15s ease;
+}
+.alc-spotlight-nav-btn:hover {
+  background: var(--alc-ink, #0a1931) !important;
+  color: #fff !important;
+  border-color: var(--alc-ink, #0a1931) !important;
+}
+
 /* Featured Event Showcase Card */
 .alc-featured-event-showcase {
   display: grid;

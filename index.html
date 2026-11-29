@@ -139,87 +139,110 @@
     </section>
 
     <div class="editorial-container" style="padding-top: 36px; padding-bottom: 36px;">
-      <!-- ── ALC Events & Slide Showcase ── -->
-      <div class="alc-events-section-wrap" id="alc-events-showcase">
+      <!-- ── ALC Dynamic Spotlight Section (Auto-Reshuffles on visit/reload) ── -->
+      <section class="alc-events-section-wrap alc-spotlight-section" id="alc-spotlight-section" aria-labelledby="alc-spotlight-heading">
         
         <!-- Section Top Bar -->
         <div class="alc-events-top-bar">
           <div class="alc-events-title-box">
             <div class="alc-eyebrow" style="color:var(--alc-blue, #1e3a8a); font-weight:700; text-transform:uppercase; letter-spacing:0.08em; font-size:0.75rem;">
-              Events &amp; Convenings &bull; Collective Action
+              Spotlight &bull; Events, Fellowships &amp; Opportunities
             </div>
-            <h2>Our Events &amp; Slide Gallery</h2>
+            <h2 id="alc-spotlight-heading">Spotlight</h2>
             <p>
-              View the Constitution Day commemorative slide from ALC and GASA.
+              Dynamic updates on latest convenings, chamber mentorships, and constitutional advocacy. Automatically reshuffles on every visit.
             </p>
           </div>
           
           <div class="alc-events-channel-links">
-            <a href="https://instagram.com/alc_india" target="_blank" rel="noopener" class="alc-channel-pill instagram" title="Follow ALC on Instagram">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-              Instagram (@alc_india)
-            </a>
-            <a href="events.html" class="alc-channel-pill" style="background:var(--editorial-navy, #112740); color:#fff; border-color:var(--editorial-navy, #112740);">
+            <button type="button" class="alc-channel-pill alc-spotlight-shuffle-btn" id="alc-spotlight-shuffle-btn" aria-label="Shuffle Spotlight (View another highlight)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="alc-shuffle-icon">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              <span>Shuffle Spotlight 🔀</span>
+            </button>
+            <a href="events.html" class="alc-channel-pill">
               All Events &rarr;
+            </a>
+            <a href="career.html" class="alc-channel-pill" style="background:var(--editorial-navy, #112740); color:#fff; border-color:var(--editorial-navy, #112740);">
+              Opportunities Hub &rarr;
             </a>
           </div>
         </div>
 
-        <!-- Featured Event & Slide Showcase Card -->
-        <div class="alc-featured-event-showcase">
-          <div class="alc-slide-viewport" style="cursor:pointer;" onclick="document.getElementById('alc-slide-modal').style.display='flex';" role="button" tabindex="0" aria-label="Open full slide image">
-            <span class="alc-slide-badge">📸 Featured Event Slide &bull; 26 Nov</span>
-            <img src="assets/img/uploads/1795716623974_fin_sl_1.png" alt="Constitution Day Commemorative Slide - ALC and GASA remembering Dr. B.R. Ambedkar" title="Click to view full slide" id="alc-featured-slide-img">
+        <!-- Dynamic Spotlight Showcase Card -->
+        <div class="alc-featured-event-showcase alc-spotlight-card" id="alc-spotlight-card" aria-live="polite">
+          <div class="alc-slide-viewport" style="cursor:pointer;" onclick="window.alcOpenSpotlightModal && window.alcOpenSpotlightModal();" role="button" tabindex="0" aria-label="Open full slide preview">
+            <span class="alc-slide-badge" id="alc-spotlight-badge">📸 Featured Event Slide &bull; 26 Nov</span>
+            <img src="assets/img/uploads/1795716623974_fin_sl_1.png" alt="Constitution Day Commemorative Slide - ALC and GASA" title="Click to view full slide" id="alc-spotlight-slide-img">
           </div>
 
           <div class="alc-event-details-pane">
             <div>
-              <div class="alc-event-tags">
+              <div class="alc-event-tags" id="alc-spotlight-tags">
                 <span class="alc-event-tag">Commemorative Symposium</span>
                 <span class="alc-event-tag joint">ALC &amp; GASA Joint Convening</span>
               </div>
               
-              <h3 class="alc-event-title">
+              <h3 class="alc-event-title" id="alc-spotlight-title">
                 Constitution Day: Remembering the Transformative Vision of Dr. B.R. Ambedkar
               </h3>
               
-              <div class="alc-event-org">
+              <div class="alc-event-org" id="alc-spotlight-org">
                 <strong>Jointly Convened by:</strong> Ambedkarite Lawyers Collective (ALC) &amp; Global Ambedkarite Scholars Association (GASA)
               </div>
 
-              <p class="alc-event-desc">
-                A Constitution Day commemorative slide from ALC and GASA remembering the Constitution’s transformative vision and Dr. B.R. Ambedkar.
+              <p class="alc-event-desc" id="alc-spotlight-desc">
+                Annual commemorative symposium and release of the Constitution Day archival slide, examining Dr. Ambedkar’s transformative constitutional morality, substantive equality under Article 14, and social democracy.
               </p>
 
-              <div class="alc-event-meta-items">
+              <div class="alc-event-meta-items" id="alc-spotlight-meta">
                 <div class="alc-event-meta-item">
-                  <span>🗓️</span> <span><strong>Date:</strong> 26 November</span>
+                  <span>🗓️</span> <span><strong>Date:</strong> 26 November (Annual Flagship)</span>
+                </div>
+                <div class="alc-event-meta-item">
+                  <span>🏛️</span> <span><strong>Conveners:</strong> ALC &amp; GASA Joint Assembly</span>
                 </div>
               </div>
             </div>
 
-            <div class="alc-event-actions">
+            <div class="alc-event-actions" id="alc-spotlight-actions">
               <a href="events.html" class="alc-btn alc-btn-primary" style="padding:10px 20px; font-size:0.86rem;">
                 Browse Events Calendar &rarr;
               </a>
-              <button type="button" class="alc-btn" style="background:#fff; border:1px solid var(--alc-line, #e2e8f0); color:var(--alc-ink, #0A1931); padding:10px 18px; font-size:0.86rem; cursor:pointer;" onclick="document.getElementById('alc-slide-modal').style.display='flex';">
+              <button type="button" class="alc-btn" style="background:#fff; border:1px solid var(--alc-line, #e2e8f0); color:var(--alc-ink, #0A1931); padding:10px 18px; font-size:0.86rem; cursor:pointer;" onclick="window.alcOpenSpotlightModal && window.alcOpenSpotlightModal();">
                 View Full Slide ↗
               </button>
-              <a href="https://wa.me/918448446004?text=Hello%20Adv.%20Sushant%20Inderjeet%20Singh%2C%20I%20would%20like%20to%20inquire%20about%20ALC%20events%20and%20slide%20materials." target="_blank" rel="noopener" class="alc-btn" style="background:#fff; border:1px solid var(--alc-line, #e2e8f0); color:var(--alc-ink, #0A1931); padding:10px 18px; font-size:0.86rem; text-decoration:none;">
+              <a href="https://wa.me/918448446004?text=Hello%20ALC%2C%20I%20would%20like%20to%20inquire%20about%20ALC%20events." target="_blank" rel="noopener" class="alc-btn" style="background:#fff; border:1px solid var(--alc-line, #e2e8f0); color:var(--alc-ink, #0A1931); padding:10px 18px; font-size:0.86rem; text-decoration:none;">
                 Inquire via WhatsApp
               </a>
+            </div>
+
+            <!-- Spotlight Counter & Switcher -->
+            <div class="alc-spotlight-footer-bar" style="margin-top:16px; padding-top:12px; border-top:1px dashed var(--alc-line, #e2e8f0); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <span style="font-size:0.78rem; color:var(--alc-muted, #64748b);">
+                ⚡ Spotlight <strong id="alc-spotlight-index-label" style="color:var(--alc-ink, #0a1931);">1</strong> of <strong id="alc-spotlight-total-label">6</strong> &bull; Reshuffles on reload
+              </span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="alc-spotlight-nav-btn" onclick="window.alcPrevSpotlight && window.alcPrevSpotlight()" aria-label="Previous Spotlight" style="background:#fff; border:1px solid var(--alc-line, #cbd5e1); border-radius:4px; padding:3px 8px; font-size:0.75rem; cursor:pointer;">&larr; Prev</button>
+                <button type="button" class="alc-spotlight-nav-btn" onclick="window.alcNextSpotlight && window.alcNextSpotlight()" aria-label="Next Spotlight" style="background:#fff; border:1px solid var(--alc-line, #cbd5e1); border-radius:4px; padding:3px 8px; font-size:0.75rem; cursor:pointer;">Next &rarr;</button>
+              </div>
             </div>
           </div>
         </div>
 
-      </div>
+      </section>
 
       <!-- Fullscreen Slide Modal Overlay -->
       <div id="alc-slide-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:99999; align-items:center; justify-content:center; padding:20px;" onclick="this.style.display='none';">
         <div style="position:relative; max-width:900px; width:100%; text-align:center;" onclick="event.stopPropagation();">
           <button type="button" onclick="document.getElementById('alc-slide-modal').style.display='none';" style="position:absolute; top:-40px; right:0; background:none; border:none; color:#fff; font-size:1.8rem; cursor:pointer;" aria-label="Close modal">&times;</button>
-          <img src="assets/img/uploads/1795716623974_fin_sl_1.png" alt="Constitution Day Slide" style="max-width:100%; max-height:85vh; border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,0.6);">
-          <div style="color:#e2e8f0; margin-top:10px; font-size:0.9rem;">Constitution Day: Remembering the Constitution's transformative vision and Dr. B.R. Ambedkar</div>
+          <img id="alc-modal-img" src="assets/img/uploads/1795716623974_fin_sl_1.png" alt="Spotlight Slide Preview" style="max-width:100%; max-height:85vh; border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,0.6);">
+          <div id="alc-modal-caption" style="color:#e2e8f0; margin-top:10px; font-size:0.9rem;">Constitution Day: Remembering the Transformative Vision of Dr. B.R. Ambedkar</div>
         </div>
       </div>
 
@@ -309,6 +332,7 @@
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/dynamic-content.js"></script>
+  <script src="assets/js/spotlight.js"></script>
   <script src="assets/js/site-search.js"></script>
 </body>
 </html>
