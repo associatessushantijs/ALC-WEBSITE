@@ -375,10 +375,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: clamp(22px, 3.35vw, 46px) 0;
+  padding: clamp(18px, 2.8vw, 38px) 0;
   border-bottom: 1px solid var(--editorial-gold);
   color: var(--editorial-ink);
-  font: 700 clamp(1.55rem, 3vw, 3rem)/1.08 var(--font-editorial);
+  font: 700 clamp(1.28rem, 3.2vw, 2.6rem)/1.15 var(--font-editorial);
   text-decoration: none;
 }
 
@@ -390,6 +390,8 @@
 .editorial-our-work a span {
   color: var(--editorial-navy);
   font-family: var(--font-ui);
+  flex-shrink: 0;
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
 }
 
 .editorial-dispatch {
@@ -762,12 +764,21 @@
   transform: translateY(-1px);
   box-shadow: 0 4px 10px rgba(255, 103, 25, 0.25);
 }
+.alc-newsletter-badge-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
 .alc-substack-trust {
   font-size: 0.74rem;
   color: var(--alc-muted, #64748b);
   margin-top: 8px;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 5px;
 }
 
@@ -784,8 +795,15 @@
 }
 
 @media (max-width: 680px) {
+  .editorial-our-work a {
+    font-size: clamp(1.15rem, 4.8vw, 1.45rem);
+    padding: 16px 0;
+  }
+  .editorial-our-work a span {
+    font-size: 1.25rem;
+  }
   .alc-fullwidth-newsletter-section {
-    padding: 20px 16px;
+    padding: 18px 14px;
   }
   .alc-substack-input-row {
     flex-direction: column;
