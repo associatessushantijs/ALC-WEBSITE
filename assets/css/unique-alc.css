@@ -2400,8 +2400,11 @@ h1, h2, h3, h4, h5, h6,
   background-color: var(--editorial-cream, #f8f3e8) !important;
   border-bottom: 1px solid var(--editorial-gold, #9b6c28) !important;
 }
-.alc-header a, .alc-nav a {
+.alc-header a:not(.editorial-button):not(.alc-btn):not(.alc-btn-primary), .alc-nav a:not(.editorial-button):not(.alc-btn):not(.alc-btn-primary) {
   color: var(--editorial-ink, #1d1a17) !important;
+}
+.alc-header a.editorial-button, .alc-header a.alc-btn-primary, .alc-nav a.editorial-button, .alc-nav a.alc-btn-primary {
+  color: var(--editorial-cream, #f8f3e8) !important;
 }
 .alc-topbar {
   background: var(--editorial-navy, #112740) !important;

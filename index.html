@@ -114,18 +114,26 @@
 
   <main id="main-content">
     <section class="editorial-hero" aria-labelledby="home-title">
-      <div class="editorial-container editorial-hero-inner">
-        <div class="editorial-hero-copy">
-          <h1 id="home-title">Justice<br>Through Law</h1>
+      <div class="editorial-hero-banner">
+        <picture>
+          <source srcset="assets/img/hero-justice-through-law.png" type="image/png">
+          <img src="assets/img/hero-justice-through-law.jpg"
+               alt="Justice Through Law — A collective of legal professionals inspired by Dr. B. R. Ambedkar’s constitutional vision."
+               width="1024"
+               height="445"
+               class="editorial-hero-img"
+               fetchpriority="high">
+        </picture>
+
+        <!-- Accessible SEO Heading & Description -->
+        <div class="hero-accessible-text">
+          <h1 id="home-title">Justice Through Law</h1>
           <p>A collective of legal professionals inspired by Dr. B. R. Ambedkar’s constitutional vision.</p>
-          <div class="editorial-hero-actions">
-            <a class="editorial-button editorial-button-light" href="seek-legal-aid.html">Seek Legal Aid</a>
-            <a href="about.html">About ALC</a>
-          </div>
         </div>
-        <div class="editorial-portrait">
-          <img src="assets/img/ambedkar-hero.png" alt="Dr. B. R. Ambedkar" width="394" height="263" fetchpriority="high">
-        </div>
+
+        <!-- Interactive Hotspots mapped directly to the artwork click targets -->
+        <a class="hero-hotspot hero-hotspot-legal-aid" href="seek-legal-aid.html" title="Seek Legal Aid" aria-label="Seek Legal Aid"></a>
+        <a class="hero-hotspot hero-hotspot-about" href="about.html" title="About ALC" aria-label="About ALC"></a>
       </div>
     </section>
 
