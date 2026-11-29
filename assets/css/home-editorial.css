@@ -134,16 +134,16 @@
   overflow: hidden;
 }
 
-/* Left Text Column: Mathematically proportioned to artwork */
+/* Left Text Column: Proportioned with ample breathing room */
 .editorial-hero-copy {
   position: absolute;
   top: 0;
   left: 0;
   bottom: 0;
-  width: 58cqi;
-  padding-left: clamp(16px, 5.2cqi, 75px);
-  padding-top: 5.6cqi;
-  padding-bottom: 4.8cqi;
+  width: 53cqi;
+  padding-left: clamp(16px, 5cqi, 75px);
+  padding-top: 5.2cqi;
+  padding-bottom: 4.5cqi;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -240,13 +240,13 @@
   text-decoration-color: #ffffff !important;
 }
 
-/* Right Portrait Column: Dr. B. R. Ambedkar (52% width, 100% height, flush to right and bottom) */
+/* Right Portrait Column: Dr. B. R. Ambedkar (flush to right and bottom) */
 .editorial-hero-portrait {
   position: absolute;
   right: 0;
   bottom: 0;
   top: 0;
-  width: 52cqi;
+  width: 49cqi;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -264,11 +264,43 @@
   object-position: bottom right;
   border: none !important;
 }
-    padding: 12px 24px;
-    font-size: 1rem;
+
+/* Dedicated mobile phone refinements: zero overlap, crisp legibility */
+@media (max-width: 600px) {
+  .editorial-hero-banner {
+    aspect-ratio: auto;
+    min-height: 195px;
+  }
+  .editorial-hero-copy {
+    width: 54%;
+    padding: 16px 6px 16px 14px;
+  }
+  .editorial-hero h1 {
+    font-size: clamp(21px, 6.2vw, 25px);
+    line-height: 0.94;
+    margin-bottom: 6px;
+  }
+  .editorial-hero-lead {
+    font-size: clamp(10px, 2.75vw, 11.5px);
+    line-height: 1.25;
+    margin-bottom: 11px;
+    max-width: 24ch;
+  }
+  .editorial-hero-actions {
+    gap: 8px 12px;
+    flex-wrap: wrap;
+  }
+  .editorial-button-light {
+    font-size: clamp(9.5px, 2.5vw, 11px) !important;
+    padding: 5px 12px !important;
+    white-space: nowrap;
   }
   .editorial-hero-link {
-    font-size: 1rem;
+    font-size: clamp(9.5px, 2.5vw, 11px) !important;
+    white-space: nowrap;
+  }
+  .editorial-hero-portrait {
+    width: 48%;
   }
 }
 
