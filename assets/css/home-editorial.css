@@ -140,7 +140,7 @@
   top: 0;
   left: 0;
   bottom: 0;
-  width: 53cqi;
+  width: 50cqi;
   padding-left: clamp(16px, 5cqi, 75px);
   padding-top: 5.2cqi;
   padding-bottom: 4.5cqi;
@@ -246,7 +246,7 @@
   right: 0;
   bottom: 0;
   top: 0;
-  width: 49cqi;
+  width: 50cqi;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -265,30 +265,32 @@
   border: none !important;
 }
 
-/* Dedicated mobile phone refinements: zero overlap, crisp legibility */
+/* Dedicated mobile phone refinements: zero overlap, crisp legibility, 100% full portrait */
 @media (max-width: 600px) {
   .editorial-hero-banner {
     aspect-ratio: auto;
-    min-height: 195px;
+    min-height: 220px;
   }
   .editorial-hero-copy {
-    width: 54%;
-    padding: 16px 6px 16px 14px;
+    width: 48%;
+    padding: 16px 4px 16px 14px;
   }
   .editorial-hero h1 {
-    font-size: clamp(21px, 6.2vw, 25px);
+    font-size: clamp(20px, 6vw, 24px);
     line-height: 0.94;
     margin-bottom: 6px;
   }
   .editorial-hero-lead {
-    font-size: clamp(10px, 2.75vw, 11.5px);
+    font-size: clamp(9.5px, 2.7vw, 11px);
     line-height: 1.25;
-    margin-bottom: 11px;
-    max-width: 24ch;
+    margin-bottom: 12px;
+    max-width: 22ch;
   }
   .editorial-hero-actions {
-    gap: 8px 12px;
-    flex-wrap: wrap;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
   .editorial-button-light {
     font-size: clamp(9.5px, 2.5vw, 11px) !important;
@@ -300,7 +302,7 @@
     white-space: nowrap;
   }
   .editorial-hero-portrait {
-    width: 48%;
+    width: 52%;
   }
 }
 
