@@ -2389,10 +2389,20 @@ h1, h2, h3, h4, h5, h6,
 .section-title, .page-title, .event-title, .opportunity-title,
 .about-pillar-card h3, .approach-card h3, .audit-card h3,
 .tier-card h3, .callout h3, .legal-aid-entry h3,
-[class*="hero"] h1, [class*="hero"] h2 {
+.page-hero h1, .page-hero h2, .audit-hero h1, .audit-hero h2 {
   font-family: var(--font-editorial, "Source Serif 4", Georgia, "Times New Roman", serif) !important;
   color: var(--editorial-ink, #1d1a17) !important;
   font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Explicit Hero Exemption: Interactive Editorial Hero Text Must Be Cream */
+.editorial-hero h1,
+.editorial-hero #home-title,
+#home-title {
+  color: var(--editorial-cream, #f8f3e8) !important;
+}
+.editorial-hero-lead {
+  color: var(--editorial-cream, #f8f3e8) !important;
 }
 
 /* 3. Header & Navigation (Editorial Cream with Gold Dividers) */
@@ -2412,7 +2422,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* 4. Page Heroes Across All Pages (Prestigious Editorial Navy with Gold Borders) */
-.page-hero, .audit-hero, [class*="-hero"]:not(.alc-compact-hero):not(.editorial-hero) {
+.page-hero, .audit-hero, header.hero, section.hero:not(.editorial-hero) {
   background: var(--editorial-navy, #112740) !important;
   color: var(--editorial-cream, #f8f3e8) !important;
   padding: clamp(40px, 5.5vw, 64px) 0 38px !important;
@@ -2556,7 +2566,7 @@ h1, h2, h3, h4, h5, h6,
 
 /* 8. Buttons: Editorial Navy & Gold Borders */
 .btn-primary, .btn-primary:visited, .btn-lg.btn-primary,
-.editorial-button,
+.editorial-button:not(.editorial-button-light),
 button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn) {
   background: var(--editorial-navy, #112740) !important;
   color: var(--editorial-cream, #f8f3e8) !important;
@@ -2568,11 +2578,32 @@ button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn) {
   transition: all 0.2s ease !important;
   box-shadow: none !important;
 }
-.btn-primary:hover, .editorial-button:hover,
+.btn-primary:hover, .editorial-button:not(.editorial-button-light):hover,
 button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn):hover {
   background: #234361 !important;
   border-color: #234361 !important;
   color: #ffffff !important;
+}
+.editorial-button-light {
+  background: var(--editorial-cream, #f8f3e8) !important;
+  color: #112641 !important;
+  border: 1px solid var(--editorial-cream, #f8f3e8) !important;
+  border-radius: 0 !important;
+  font-family: var(--font-ui, 'Inter', sans-serif) !important;
+  font-weight: 700 !important;
+  padding: 12px 28px !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+.editorial-button-light:hover, .editorial-button-light:focus-visible {
+  background: #ffffff !important;
+  color: #0a1931 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+  transform: translateY(-1px) !important;
 }
 .btn-secondary, .btn-outline, .btn-outline-blue, .btn-ghost {
   background: transparent !important;
