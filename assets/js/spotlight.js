@@ -21,7 +21,7 @@
         { label: 'ALC & GASA Joint Convening', isJoint: true }
       ],
       title: 'Constitution Day: Remembering the Transformative Vision of Dr. B.R. Ambedkar',
-      org: '<strong>Jointly Convened by:</strong> Ambedkarite Lawyers Collective (ALC) &amp; Global Ambedkarite Scholars Association (GASA)',
+      org: '<strong>Jointly Convened by:</strong> Ambedkarite Lawyers Collective (ALC) & Global Ambedkarite Scholars Association (GASA)',
       desc: 'Annual commemorative symposium and release of the Constitution Day archival slide, examining Dr. Ambedkar’s transformative constitutional morality, substantive equality under Article 14, and social democracy.',
       meta: [
         { icon: '🗓️', label: 'Date', value: '26 November (Annual Flagship)' },
@@ -46,9 +46,9 @@
         { label: 'First-Generation Advocates', isJoint: true },
         { label: 'Stipend Provided', isJoint: false }
       ],
-      title: '2026 Chamber Mentorship &amp; Litigation Placement Fellowship',
-      org: '<strong>Administered by:</strong> ALC Careers &amp; Mentorship Desk in partnership with Senior Advocates',
-      desc: 'Structured 6-month litigation fellowship pairing early-career Dalit, Bahujan, and Adivasi advocates with leading chambers in the Supreme Court and State High Courts. Includes monthly stipend, trial &amp; appellate drafting mentorship, and court appearance exposure.',
+      title: '2026 Chamber Mentorship & Litigation Placement Fellowship',
+      org: '<strong>Administered by:</strong> ALC Careers & Mentorship Desk in partnership with Senior Advocates',
+      desc: 'Structured 6-month litigation fellowship pairing early-career Dalit, Bahujan, and Adivasi advocates with leading chambers in the Supreme Court and State High Courts. Includes monthly stipend, trial & appellate drafting mentorship, and court appearance exposure.',
       meta: [
         { icon: '⚖️', label: 'Eligibility', value: 'Law Graduates & Advocates (0–3 Yrs PQE)' },
         { icon: '🏛️', label: 'Placements', value: 'Supreme Court & High Court Chambers' },
@@ -56,7 +56,7 @@
         { icon: '📅', label: 'Timeline', value: 'Spring / Summer 2026 Cohort' }
       ],
       actions: [
-        { text: 'View Fellowship &amp; Apply &rarr;', href: 'career.html', primary: true },
+        { text: 'View Fellowship & Apply &rarr;', href: 'career.html', primary: true },
         { text: 'View Full Slide ↗', onclick: 'window.alcOpenSpotlightModal()', primary: false },
         { text: 'Apply / Inquire via WhatsApp', href: 'https://wa.me/918448446004?text=Hello%20ALC%2C%20I%20am%20interested%20in%20the%202026%20Chamber%20Mentorship%20Fellowship.', isExternal: true }
       ]
@@ -73,7 +73,7 @@
         { label: 'Open Data Dossier', isJoint: false }
       ],
       title: 'Higher Judiciary Representation Audit: 2026 High Court Baseline Report',
-      org: '<strong>Conducted by:</strong> ALC Research &amp; Data Intelligence Wing',
+      org: '<strong>Conducted by:</strong> ALC Research & Data Intelligence Wing',
       desc: 'Comprehensive empirical survey auditing social diversity, caste composition, and collegium recommendations across all 25 High Courts and the Supreme Court of India, establishing empirical baselines for equitable judicial appointments.',
       meta: [
         { icon: '🏛️', label: 'Audit Scope', value: 'Supreme Court & 25 State High Courts' },
@@ -99,7 +99,7 @@
         { label: 'Grassroots Representation', isJoint: false }
       ],
       title: 'District Court Pro Bono Legal Defense Docket',
-      org: '<strong>Coordinated by:</strong> ALC Access to Justice Mission &amp; Community Legal Defense Cell',
+      org: '<strong>Coordinated by:</strong> ALC Access to Justice Mission & Community Legal Defense Cell',
       desc: 'ALC is actively onboarding pro bono defense advocates across tier-2 and tier-3 district courts to provide free legal representation for marginalized individuals facing caste discrimination, arbitrary arrests, and custodial violations.',
       meta: [
         { icon: '📍', label: 'Coverage', value: 'Pan-India District & Sessions Courts' },
@@ -124,9 +124,9 @@
         { label: 'Article 32 & 226 Practice', isJoint: true },
         { label: 'Cohort Training', isJoint: false }
       ],
-      title: 'Constitutional Law Masterclass &amp; Appellate PIL Drafting Bootcamp',
-      org: '<strong>Convened by:</strong> ALC Academic &amp; Practical Advocacy Cell',
-      desc: 'Intensive practical weekend workshop led by experienced constitutional lawyers. Topics include formulating substantive Article 14 &amp; 21 arguments, drafting high-impact writ petitions, evidentiary requirements for PILs, and oral advocacy before High Courts.',
+      title: 'Constitutional Law Masterclass & Appellate PIL Drafting Bootcamp',
+      org: '<strong>Convened by:</strong> ALC Academic & Practical Advocacy Cell',
+      desc: 'Intensive practical weekend workshop led by experienced constitutional lawyers. Topics include formulating substantive Article 14 & 21 arguments, drafting high-impact writ petitions, evidentiary requirements for PILs, and oral advocacy before High Courts.',
       meta: [
         { icon: '📜', label: 'Curriculum', value: 'Writ Drafting & Substantive Equality' },
         { icon: '🏛️', label: 'Faculty', value: 'Senior Constitutional Practitioners' },
@@ -150,8 +150,8 @@
         { label: 'Ph.D. Routes', isJoint: true },
         { label: '1-on-1 Mentorship', isJoint: false }
       ],
-      title: 'Global Scholarships &amp; Higher Education Desk: International LL.M. Pathways',
-      org: '<strong>Organized by:</strong> ALC Higher Education &amp; International Pathways Desk',
+      title: 'Global Scholarships & Higher Education Desk: International LL.M. Pathways',
+      org: '<strong>Organized by:</strong> ALC Higher Education & International Pathways Desk',
       desc: 'Specialized mentorship, statement-of-purpose (SOP) reviews, and funding guidance for Dalit and Bahujan law graduates targeting Chevening, Commonwealth, Inlaks, and Fulbright scholarships for LL.M. and doctoral studies abroad.',
       meta: [
         { icon: '🎓', label: 'Target Degrees', value: 'International LL.M. & Ph.D. in Law' },
@@ -270,7 +270,7 @@
       const modalImg = document.getElementById('alc-modal-img');
       if (modalImg) modalImg.src = item.slideImg;
       const modalCap = document.getElementById('alc-modal-caption');
-      if (modalCap) modalCap.textContent = item.title.replace(/&amp;/g, '&');
+      if (modalCap) modalCap.textContent = item.title.replace(/&/g, '&');
 
       if (card) {
         card.classList.remove('is-shuffling');
