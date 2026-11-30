@@ -1220,3 +1220,214 @@
     padding: 20px 16px;
   }
 }
+
+/* ── Mentorship Subpage Editorial Styles ── */
+.alc-mentorship-hero {
+  background: var(--editorial-navy, #112740) !important;
+  color: var(--editorial-cream, #f8f3e8) !important;
+  padding: clamp(36px, 5vw, 56px) 0 36px !important;
+  border-bottom: 2px solid var(--editorial-gold, #9b6c28) !important;
+}
+.alc-mentorship-hero-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--editorial-gold, #9b6c28) !important;
+  margin-bottom: 12px;
+}
+.alc-mentorship-hero h1 {
+  font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem) !important;
+  line-height: 1.15 !important;
+  margin: 0 0 16px !important;
+  color: var(--editorial-cream, #f8f3e8) !important;
+}
+.alc-mentorship-hero-lead {
+  font-size: clamp(1rem, 1.8vw, 1.15rem) !important;
+  line-height: 1.6 !important;
+  color: #cbd5e1 !important;
+  max-width: 840px;
+  margin: 0 0 28px !important;
+}
+.alc-mentorship-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(155, 108, 40, 0.45);
+}
+.alc-mentorship-stat-box {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(155, 108, 40, 0.45) !important;
+  border-radius: 4px;
+  padding: 14px 18px;
+}
+.alc-mentorship-stat-num {
+  font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  color: var(--editorial-gold, #9b6c28) !important;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.alc-mentorship-stat-label {
+  font-size: 0.76rem !important;
+  color: var(--editorial-cream, #f8f3e8) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+/* Mentorship Section Headers & Containers */
+.alc-mentorship-section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--editorial-rule, #dcd4c3);
+}
+.alc-mentorship-section:last-of-type {
+  border-bottom: none;
+}
+.alc-mentorship-sec-header {
+  margin-bottom: 26px;
+}
+.alc-mentorship-sec-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--editorial-gold, #9b6c28);
+  margin-bottom: 6px;
+}
+.alc-mentorship-sec-title {
+  font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem) !important;
+  color: var(--editorial-ink, #112740) !important;
+  margin: 0 0 10px !important;
+  line-height: 1.25;
+}
+.alc-mentorship-sec-lead {
+  font-size: 1rem;
+  color: var(--editorial-muted, #475569);
+  max-width: 780px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Mentorship Grid & Cards */
+.alc-mentorship-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.alc-mentorship-card {
+  background: #ffffff;
+  border: 1px solid var(--editorial-rule, #dcd4c3);
+  border-top: 3px solid var(--editorial-navy, #112740);
+  border-radius: 4px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+  box-shadow: 0 2px 8px rgba(17, 39, 64, 0.04);
+}
+.alc-mentorship-card:hover {
+  transform: translateY(-2px);
+  border-top-color: var(--editorial-gold, #9b6c28);
+  box-shadow: 0 6px 16px rgba(17, 39, 64, 0.08);
+}
+.alc-mentorship-card h3 {
+  font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
+  font-size: 1.25rem !important;
+  color: var(--editorial-ink, #112740) !important;
+  margin: 0 0 8px !important;
+}
+.alc-mentorship-card p {
+  font-size: 0.92rem;
+  color: var(--editorial-muted, #475569);
+  line-height: 1.6;
+  margin: 0 0 14px;
+  flex-grow: 1;
+}
+.alc-mentorship-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.alc-mentorship-card ul li {
+  font-size: 0.88rem;
+  color: var(--editorial-ink, #112740);
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(220, 212, 195, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.alc-mentorship-card ul li:last-child {
+  border-bottom: none;
+}
+.alc-mentorship-card ul li::before {
+  content: "•";
+  color: var(--editorial-gold, #9b6c28);
+  font-weight: bold;
+}
+
+/* Highlight / Banner Box */
+.alc-mentorship-highlight-box {
+  background: var(--editorial-cream, #f8f3e8);
+  border: 1px solid var(--editorial-rule, #dcd4c3);
+  border-left: 4px solid var(--editorial-gold, #9b6c28);
+  border-radius: 4px;
+  padding: 24px 28px;
+  margin: 24px 0;
+}
+.alc-mentorship-highlight-box h4 {
+  font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
+  font-size: 1.2rem !important;
+  color: var(--editorial-ink, #112740) !important;
+  margin: 0 0 8px !important;
+}
+.alc-mentorship-highlight-box p {
+  font-size: 0.95rem;
+  color: var(--editorial-muted, #475569);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Quote banner */
+.alc-mentorship-quote {
+  background: #0d2238;
+  color: #f8f3e8;
+  border-left: 4px solid var(--editorial-gold, #9b6c28);
+  padding: 30px 36px;
+  margin: 36px 0;
+  border-radius: 4px;
+}
+.alc-mentorship-quote blockquote {
+  font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem) !important;
+  font-style: italic;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+.alc-mentorship-quote cite {
+  font-size: 0.85rem;
+  color: var(--editorial-gold, #9b6c28);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 680px) {
+  .alc-mentorship-grid {
+    grid-template-columns: 1fr;
+  }
+  .alc-mentorship-highlight-box {
+    padding: 18px 20px;
+  }
+  .alc-mentorship-quote {
+    padding: 22px 20px;
+  }
+}
+

@@ -65,12 +65,12 @@
     },
     {
       id: 'p_career',
-      title: 'Careers & Mentorship — Chamber Placements & Clerkships',
+      title: 'Mentorship — Chamber Placements & Litigation Guidance',
       url: 'career.html',
-      category: 'Careers & Mentorship',
+      category: 'Mentorship',
       type: 'career',
       keywords: 'career mentorship clerkship supreme court high court internship fellowship scholarship llm foreign chamber placement first generation',
-      excerpt: 'Information on ALC’s mentorship initiative and legal career opportunities.'
+      excerpt: 'Information on ALC’s mentorship initiative, litigation practice domains, and chamber placements.'
     },
     {
       id: 'p_events',
@@ -155,7 +155,7 @@
               id: 'opp_' + (opp.id || Math.random()),
               title: opp.title,
               url: opp.apply_url || 'career.html',
-              category: 'Careers & Mentorship',
+              category: 'Mentorship',
               type: 'career',
               keywords: `${opp.title} ${opp.organisation || ''} ${opp.category || ''} ${opp.eligibility || ''}`,
               excerpt: `${opp.organisation ? opp.organisation + ' — ' : ''}${opp.description || opp.eligibility || 'Career opportunity / fellowship'}`
@@ -307,7 +307,7 @@
         <div class="alc-search-tabs" role="tablist" aria-label="Filter search results">
           <button type="button" class="alc-search-tab is-active" data-cat="All">All Results</button>
           <button type="button" class="alc-search-tab" data-cat="Legal Aid">⚖️ Legal Aid</button>
-          <button type="button" class="alc-search-tab" data-cat="Careers & Mentorship">🤝 Mentorship</button>
+          <button type="button" class="alc-search-tab" data-cat="Mentorship">🤝 Mentorship</button>
           <button type="button" class="alc-search-tab" data-cat="Events & Slides">📅 Events & Slides</button>
           <button type="button" class="alc-search-tab" data-cat="Pages">📄 Pages</button>
         </div>
@@ -452,7 +452,7 @@
 
       let badgeClass = 'alc-badge-default';
       if (item.category === 'Legal Aid') badgeClass = 'alc-badge-red';
-      else if (item.category === 'Careers & Mentorship') badgeClass = 'alc-badge-blue';
+      else if (item.category === 'Mentorship') badgeClass = 'alc-badge-blue';
       else if (item.category === 'Events & Slides') badgeClass = 'alc-badge-gold';
 
       html += `
