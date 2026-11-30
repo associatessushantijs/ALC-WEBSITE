@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#0d2238">
   <title>ALC Content Panel</title>
   <link rel="stylesheet" href="assets/css/panel.css">
+  <script src="assets/vendor/markdown-it.min.js" defer></script>
   <script src="assets/js/panel.js" defer></script>
 </head>
 <body>
@@ -126,10 +127,20 @@
           <div class="photo-area"><div><strong>Event photos</strong><p>Upload JPEG, PNG or WebP images. Photos are optimised before upload.</p></div><label class="button light photo-picker">Add photos<input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label><div id="photo-list" class="photo-list"></div></div>
         </div>
         <div id="opportunity-fields" hidden>
-          <div class="field-row"><label>Organisation<input name="organizer" maxlength="160"></label><label>Category<select name="opportunity_category"><option>Fellowship</option><option>Scholarship</option><option>Internship</option><option>Event</option><option>Research</option><option>Other</option></select></label></div>
+          <div class="field-row"><label>Organisation<input name="organizer" maxlength="160"></label><label>Category<select name="opportunity_category"><option>Legal Vacancy</option><option>Fellowship</option><option>Scholarship</option><option>Internship</option><option>Event</option><option>Research</option><option>Other</option></select></label></div>
           <label>Official details / application link<input name="url" type="url" placeholder="https://"></label>
           <label>Deadline (optional)<input name="deadline" type="date"></label>
-          <label>Summary (optional)<textarea name="summary" rows="4" maxlength="3000"></textarea></label>
+          <div class="rich-editor">
+            <label for="opportunity-body">Formatted description (optional)</label>
+            <p>Use the buttons to format headings, paragraphs, lists and links. The preview shows how the listing will appear.</p>
+            <div class="format-toolbar" role="toolbar" aria-label="Description formatting">
+              <button type="button" data-format="heading">Heading</button><button type="button" data-format="subheading">Subheading</button><button type="button" data-format="bold">Bold</button><button type="button" data-format="italic">Italic</button><button type="button" data-format="bullets">Bullets</button><button type="button" data-format="numbers">Numbers</button><button type="button" data-format="quote">Quote</button><button type="button" data-format="link">Link</button>
+            </div>
+            <textarea id="opportunity-body" name="body" rows="10" maxlength="12000" aria-describedby="opportunity-format-help"></textarea>
+            <p id="opportunity-format-help">Leave a blank line between paragraphs. You can also type Markdown directly.</p>
+            <div class="rich-preview"><strong>Preview</strong><div id="opportunity-preview" class="formatted-content"></div></div>
+          </div>
+          <div class="photo-area"><div><strong>Opportunity image</strong><p>Upload one JPEG, PNG or WebP image. It will be displayed with this listing.</p></div><label class="button light photo-picker">Add image<input id="opportunity-image-input" type="file" accept="image/jpeg,image/png,image/webp" hidden></label><div id="opportunity-image-preview" class="photo-list"></div></div>
         </div>
         <label>Visibility<select name="status"><option value="draft">Draft — only in panel</option><option value="published">Published — visible on website</option></select></label>
         <p class="message" id="editor-message" role="status"></p>

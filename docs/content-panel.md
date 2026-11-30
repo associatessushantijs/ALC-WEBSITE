@@ -22,7 +22,7 @@ Use a unique password of at least 14 characters. Enter the resulting hash in Ver
 ## Publishing
 
 - **Events:** Fill in a title and date, optionally add time, location, description and official registration link. Upload up to 12 photos. Select Draft or Published and save.
-- **Opportunities:** Fill in title, organisation and an HTTPS official link. Add category, deadline and summary as available. Select Draft or Published and save.
+- **Opportunities:** Fill in title, organisation and an HTTPS official link. Select a category, including **Legal Vacancy**, and add a deadline if available. Use the formatting toolbar for headings, subheadings, emphasis, lists, quotes and links. Check the live preview, optionally upload one image, then select Draft or Published and save. Existing plain summaries remain visible and can be edited in the new formatted description field.
 - The public pages show published records. Drafts are visible only in the panel. Deleting an item removes its listing from the public page.
 - Panel edits are stored in the database and appear on the website immediately. As requested, they are not automatically committed to GitHub. Website code changes continue to be committed and deployed through Git.
 - Photos are compressed in the browser to WebP before upload. The API accepts at most 4 MB per image and checks the file signature. Removing an image from an event removes its listing reference; it does not erase the stored Blob file.

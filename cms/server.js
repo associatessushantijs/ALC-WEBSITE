@@ -120,6 +120,12 @@ function httpsUrl(value) {
   catch { return ''; }
 }
 
+function blobUrl(value) {
+  const url = httpsUrl(value);
+  try { return new URL(url).hostname.endsWith('.public.blob.vercel-storage.com') ? url : ''; }
+  catch { return ''; }
+}
+
 function date(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return '';
   const parsed = new Date(value + 'T12:00:00Z');
@@ -133,10 +139,7 @@ function cleanItem(kind, input) {
   if (kind === 'events') {
     const eventDate = date(input.date);
     if (!eventDate) throw new Error('A valid event date is required.');
-    const photos = Array.isArray(input.photos) ? input.photos.slice(0, 12).map(httpsUrl).filter(url => {
-      try { return new URL(url).hostname.endsWith('.public.blob.vercel-storage.com'); }
-      catch { return false; }
-    }) : [];
+    const photos = Array.isArray(input.photos) ? input.photos.slice(0, 12).map(blobUrl).filter(Boolean) : [];
     if (input.registration_url && !httpsUrl(input.registration_url)) throw new Error('Registration link must use HTTPS.');
     return { status, data: { title, date: eventDate, time: text(input.time, 80), category: text(input.category, 60) || 'event', location: text(input.location, 160), description: text(input.description, 6000), registration_url: httpsUrl(input.registration_url), photos } };
   }
@@ -144,7 +147,8 @@ function cleanItem(kind, input) {
   const url = httpsUrl(input.url);
   if (!organizer || !url) throw new Error('Organisation and an HTTPS official link are required.');
   if (input.deadline && !date(input.deadline)) throw new Error('Deadline must be a valid date.');
-  return { status, data: { title, organizer, url, category: text(input.category, 60) || 'Opportunity', deadline: date(input.deadline), summary: text(input.summary, 3000) } };
+  if (input.image && !blobUrl(input.image)) throw new Error('Image must come from the panel upload.');
+  return { status, data: { title, organizer, url, category: text(input.category, 60) || 'Opportunity', deadline: date(input.deadline), body: text(input.body, 12000), summary: text(input.summary, 3000), image: blobUrl(input.image) } };
 }
 
 async function audit(userId, action, kind, id) {
@@ -262,8 +266,9 @@ app.post('/api/cms/photos', sameOrigin, authenticate, express.raw({ type: ['imag
       (mime === 'image/webp' && body.toString('ascii', 0, 4) === 'RIFF' && body.toString('ascii', 8, 12) === 'WEBP');
     if (!valid) return res.status(400).json({ error: 'Only valid JPEG, PNG or WebP photos are accepted.' });
     const ext = mime === 'image/jpeg' ? 'jpg' : mime === 'image/png' ? 'png' : 'webp';
-    const blob = await put(`events/${crypto.randomUUID()}.${ext}`, body, { access: 'public', contentType: mime, addRandomSuffix: true });
-    await audit(req.cmsUser.id, 'upload_photo', 'events', null);
+    const kind = req.query.kind === 'opportunities' ? 'opportunities' : 'events';
+    const blob = await put(`${kind}/${crypto.randomUUID()}.${ext}`, body, { access: 'public', contentType: mime, addRandomSuffix: true });
+    await audit(req.cmsUser.id, 'upload_photo', kind, null);
     res.status(201).json({ url: blob.url });
   } catch (error) { next(error); }
 });

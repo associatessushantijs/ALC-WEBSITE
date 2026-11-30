@@ -2,6 +2,8 @@
   const list = document.getElementById('mentorship-opportunities-list');
   const empty = document.getElementById('mentorship-opportunities-empty');
   if (!list || !empty) return;
+  const markdown = window.markdownit({ html: false, linkify: false, breaks: true });
+  markdown.disable('image');
 
   fetch('/api/cms/opportunities', { cache: 'no-store' })
     .then((response) => {
@@ -30,10 +32,18 @@
         const organizer = document.createElement('p');
         organizer.textContent = item.organizer;
         article.append(category, title, organizer);
-        if (item.summary) {
-          const summary = document.createElement('p');
-          summary.textContent = item.summary;
-          article.append(summary);
+        if (item.image) {
+          const image = document.createElement('img');
+          image.className = 'alc-opportunity-image'; image.src = item.image;
+          image.alt = `${item.title} opportunity image`; image.loading = 'lazy';
+          article.append(image);
+        }
+        if (item.body || item.summary) {
+          const content = document.createElement('div');
+          content.className = 'alc-opportunity-content formatted-content';
+          if (item.body) content.innerHTML = markdown.render(item.body);
+          else content.textContent = item.summary;
+          article.append(content);
         }
         if (item.deadline) {
           const deadline = document.createElement('p');

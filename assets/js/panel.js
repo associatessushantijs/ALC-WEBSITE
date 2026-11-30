@@ -1,6 +1,8 @@
 (() => {
   const $ = (selector) => document.querySelector(selector);
-  const state = { user: null, events: [], opportunities: [], users: [], audit: [], view: 'overview', kind: 'events', id: null, photos: [] };
+  const state = { user: null, events: [], opportunities: [], users: [], audit: [], view: 'overview', kind: 'events', id: null, photos: [], opportunityImage: '' };
+  const markdown = window.markdownit({ html: false, linkify: false, breaks: true });
+  markdown.disable('image');
   const labels = { overview: 'Overview', events: 'Events', opportunities: 'Opportunities', users: 'Team access', activity: 'Activity', security: 'Security' };
 
   async function request(path, options = {}) {
@@ -122,20 +124,57 @@
     });
   }
 
+  function renderOpportunityImage() {
+    const list = $('#opportunity-image-preview'); list.replaceChildren();
+    if (!state.opportunityImage) return;
+    const tile = make('div', 'photo-tile'); const img = make('img'); img.src = state.opportunityImage; img.alt = 'Opportunity image preview';
+    const remove = make('button', '', '×'); remove.type = 'button'; remove.setAttribute('aria-label', 'Remove opportunity image');
+    remove.addEventListener('click', () => { state.opportunityImage = ''; renderOpportunityImage(); });
+    tile.append(img, remove); list.append(tile);
+  }
+
+  function renderOpportunityBody() {
+    $('#opportunity-preview').innerHTML = markdown.render($('#opportunity-body').value || '');
+  }
+
+  function formatOpportunity(type) {
+    const area = $('#opportunity-body'); const start = area.selectionStart; const end = area.selectionEnd;
+    const selected = area.value.slice(start, end); const lineStart = area.value.lastIndexOf('\n', start - 1) + 1;
+    const formats = { heading: ['#### ', 'Heading'], subheading: ['##### ', 'Subheading'], bullets: ['- ', 'List item'], numbers: ['1. ', 'List item'], quote: ['> ', 'Quote'] };
+    let replacement;
+    if (formats[type]) {
+      const [prefix, placeholder] = formats[type];
+      const lineEnd = area.value.indexOf('\n', end);
+      const blockEnd = lineEnd === -1 ? area.value.length : lineEnd;
+      const content = area.value.slice(lineStart, blockEnd) || placeholder;
+      replacement = content.split('\n').map(line => prefix + line).join('\n');
+      area.setRangeText(replacement, lineStart, blockEnd);
+    } else if (type === 'link') {
+      replacement = `[${selected || 'link text'}](https://)`;
+      area.setRangeText(replacement, start, end);
+    } else {
+      const marker = type === 'bold' ? '**' : '*';
+      replacement = marker + (selected || 'text') + marker;
+      area.setRangeText(replacement, start, end);
+    }
+    area.focus(); renderOpportunityBody();
+  }
+
   function openEditor(kind, item = null) {
-    state.kind = kind; state.id = item?.id || null; state.photos = [...(item?.photos || [])];
+    state.kind = kind; state.id = item?.id || null; state.photos = [...(item?.photos || [])]; state.opportunityImage = item?.image || '';
     const form = $('#editor-form'); form.reset();
     $('#editor-kind').textContent = kind === 'events' ? 'Event editor' : 'Opportunity editor';
     $('#editor-title').textContent = `${item ? 'Edit' : 'New'} ${kind === 'events' ? 'event' : 'opportunity'}`;
     $('#event-fields').hidden = kind !== 'events'; $('#opportunity-fields').hidden = kind !== 'opportunities';
     $('#editor-message').textContent = '';
     if (item) {
-      for (const field of ['title','date','time','location','description','registration_url','organizer','url','deadline','summary','status']) {
+      for (const field of ['title','date','time','location','description','registration_url','organizer','url','deadline','status']) {
         if (form.elements[field] && item[field] !== undefined) form.elements[field].value = item[field];
       }
       form.elements[kind === 'events' ? 'event_category' : 'opportunity_category'].value = item.category || '';
+      if (kind === 'opportunities') form.elements.body.value = item.body || item.summary || '';
     }
-    renderPhotos(); $('#editor-dialog').showModal();
+    renderPhotos(); renderOpportunityImage(); renderOpportunityBody(); $('#editor-dialog').showModal();
   }
 
   async function deleteItem(kind, item) {
@@ -167,6 +206,20 @@
     }
   });
 
+  $('#opportunity-image-input').addEventListener('change', async (event) => {
+    const file = event.target.files[0]; event.target.value = ''; if (!file) return;
+    try {
+      $('#editor-message').textContent = `Uploading ${file.name}…`;
+      const image = await optimiseImage(file);
+      if (image.size > 4 * 1024 * 1024) throw new Error('Image is too large after optimisation.');
+      const result = await request('/photos?kind=opportunities', { method: 'POST', headers: { 'Content-Type': 'image/webp' }, body: image });
+      state.opportunityImage = result.url; renderOpportunityImage(); $('#editor-message').textContent = 'Image ready. Save the opportunity to publish it.';
+    } catch (error) { $('#editor-message').textContent = error.message; }
+  });
+
+  $('#opportunity-body').addEventListener('input', renderOpportunityBody);
+  document.querySelectorAll('[data-format]').forEach(button => button.addEventListener('click', () => formatOpportunity(button.dataset.format)));
+
   $('#editor-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.currentTarget; const data = Object.fromEntries(new FormData(form));
@@ -176,7 +229,7 @@
       photos: state.photos, status: data.status
     } : {
       title: data.title, organizer: data.organizer, category: data.opportunity_category,
-      url: data.url, deadline: data.deadline, summary: data.summary, status: data.status
+      url: data.url, deadline: data.deadline, body: data.body, image: state.opportunityImage, status: data.status
     };
     const button = $('#save-editor'); button.disabled = true; button.textContent = 'Saving…';
     try {
