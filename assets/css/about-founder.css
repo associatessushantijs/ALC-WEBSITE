@@ -1,0 +1,86 @@
+.founder-section {
+  background: #f6f1e8;
+}
+.founder-section .section-label {
+  color: #8b5a20;
+  margin-bottom: 1.5rem;
+}
+.founder-profile {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+  background: #fff;
+  border: 1px solid #e6dccd;
+  box-shadow: 0 18px 50px rgba(13, 34, 56, 0.08);
+  overflow: hidden;
+}
+.founder-photo-wrap {
+  min-height: 520px;
+  background: #d9d4cb;
+}
+.founder-photo-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+}
+.founder-profile-content {
+  padding: clamp(1.75rem, 4vw, 4rem);
+  align-self: center;
+}
+.founder-overline {
+  color: #8b5a20;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.founder-profile h2 {
+  color: #0d2238;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.founder-profile-content > p:not(.founder-overline) {
+  color: #3e4a56;
+  line-height: 1.75;
+  margin-bottom: 1.1rem;
+}
+.founder-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.7rem 0 1.25rem;
+}
+.founder-socials a {
+  border: 1px solid #c9d3dc;
+  color: #0d2238;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.65rem 0.85rem;
+  text-decoration: none;
+}
+.founder-socials a:hover,
+.founder-socials a:focus-visible {
+  background: #0d2238;
+  border-color: #0d2238;
+  color: white;
+}
+.founder-bio-link {
+  color: #164876;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 800px) {
+  .founder-profile { grid-template-columns: 1fr; }
+  .founder-photo-wrap { min-height: 0; aspect-ratio: 4 / 3; }
+  .founder-photo-wrap img { object-position: center 20%; }
+}
+@media (max-width: 480px) {
+  .founder-photo-wrap { aspect-ratio: 1 / 1; }
+  .founder-profile-content { padding: 1.5rem; }
+  .founder-socials a { flex: 1 1 auto; text-align: center; }
+}
