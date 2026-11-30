@@ -2469,7 +2469,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* 4. Page Heroes Across All Pages (Prestigious Editorial Navy with Gold Borders) */
-.page-hero, .audit-hero, header.hero, section.hero:not(.editorial-hero) {
+.page-hero, .audit-hero, .alc-network-hero, header.hero, section.hero:not(.editorial-hero) {
   background: var(--editorial-navy, #112740) !important;
   color: var(--editorial-cream, #f8f3e8) !important;
   padding: clamp(40px, 5.5vw, 64px) 0 38px !important;
@@ -2528,7 +2528,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* 5. Section Titles with Signature Editorial Gold Rule */
-.section, main > section:not(.page-hero):not(.audit-hero):not(.editorial-hero) {
+.section, main > section:not(.page-hero):not(.audit-hero):not(.editorial-hero):not(.alc-network-hero) {
   background: var(--editorial-cream, #f8f3e8) !important;
   padding: 48px 0;
 }

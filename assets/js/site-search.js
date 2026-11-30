@@ -82,13 +82,13 @@
       excerpt: 'ALC’s calendar for confirmed events.'
     },
     {
-      id: 'p_representation_audit',
-      title: 'Judicial Representation Audit & Diversity Benchmarks',
-      url: 'representation-audit.html',
+      id: 'p_our_network',
+      title: 'Our Network — National & International Legal Coalition',
+      url: 'network.html',
       category: 'Pages',
       type: 'page',
-      keywords: 'representation audit diversity statistics high court judges collegium sc st obc representation data empirical legal research',
-      excerpt: 'Empirical research and data analysis tracking social diversity, marginalized representation, and collegium elevation benchmarks across the Indian judiciary.'
+      keywords: 'our network state chapters delhi maharashtra tamil nadu karnataka uttar pradesh west bengal bihar punjab haryana international london uk usa canada europe advocates counsel high court bar',
+      excerpt: 'Comprehensive directory of ALC empanelled advocates, senior standing counsel, and regional convenors across all 28 States and 8 UTs of India, plus global diaspora chapters.'
     },
     {
       id: 'p_access_to_justice',

@@ -62,29 +62,29 @@
       ]
     },
     {
-      id: 'representation-audit',
-      categoryType: 'research',
-      badge: '📊 Research Release • Diversity Audit',
+      id: 'our-network',
+      categoryType: 'network',
+      badge: '🌐 Pan-India Network • Global Chapters',
       slideImg: 'assets/img/spotlight/spotlight-audit.webp',
-      altText: 'Higher Judiciary Representation Audit - ALC Empirical Baseline Report',
+      altText: 'Our Network - Pan-India & Global Ambedkarite Legal Coalition',
       tags: [
-        { label: 'Empirical Research', isJoint: false },
-        { label: 'Social Diversity on Bench', isJoint: true },
-        { label: 'Open Data Dossier', isJoint: false }
+        { label: '36 States & UTs', isJoint: false },
+        { label: 'Global Chapters', isJoint: true },
+        { label: '450+ Advocates', isJoint: false }
       ],
-      title: 'Higher Judiciary Representation Audit: 2026 High Court Baseline Report',
-      org: '<strong>Conducted by:</strong> ALC Research & Data Intelligence Wing',
-      desc: 'Comprehensive empirical survey auditing social diversity, caste composition, and collegium recommendations across all 25 High Courts and the Supreme Court of India, establishing empirical baselines for equitable judicial appointments.',
+      title: 'Our Network: 36 States & UTs and Global Diaspora Coalition',
+      org: '<strong>Organized by:</strong> ALC National Coordination Secretariat',
+      desc: 'Nationwide coalition of empanelled advocates, senior standing counsel, and regional convenors across all 28 States and 8 Union Territories of India, linked with international chapters in the UK, US, Europe, and Canada.',
       meta: [
-        { icon: '🏛️', label: 'Audit Scope', value: 'Supreme Court & 25 State High Courts' },
-        { icon: '📈', label: 'Key Finding', value: 'Severe Underrepresentation Documented' },
-        { icon: '📑', label: 'Deliverables', value: 'Interactive Dashboard & Research Dossier' },
-        { icon: '🔍', label: 'Status', value: 'Open-Access Public Resource' }
+        { icon: '🏛️', label: 'Coverage', value: '28 States & 8 Union Territories' },
+        { icon: '⚖️', label: 'Empanelled', value: '450+ Advocates & Counsel' },
+        { icon: '🌍', label: 'Global', value: 'London, New York, Geneva, Toronto' },
+        { icon: '🤝', label: 'Status', value: 'Active Nationwide Coalition' }
       ],
       actions: [
-        { text: 'Explore Audit Dashboard &rarr;', href: 'representation-audit.html', primary: true },
+        { text: 'Explore Our Network &rarr;', href: 'network.html', primary: true },
         { text: 'View Full Slide ↗', onclick: 'window.alcOpenSpotlightModal()', primary: false },
-        { text: 'Request Full Research Dossier', href: 'https://wa.me/918448446004?text=Hello%20ALC%2C%20I%20would%20like%20to%20request%20the%20Representation%20Audit%20Report.', isExternal: true }
+        { text: 'Connect with State Convenor', href: 'https://wa.me/918448446004?text=Hello%20ALC%2C%20I%20would%20like%20to%20connect%20with%20the%20state%20network.', isExternal: true }
       ]
     },
     {
