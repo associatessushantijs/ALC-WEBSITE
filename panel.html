@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0d2238">
+  <title>ALC Content Panel</title>
+  <link rel="stylesheet" href="assets/css/panel.css">
+  <script src="assets/js/panel.js" defer></script>
+</head>
+<body>
+  <div class="panel-login" id="login-view">
+    <div class="login-mark">ALC <span>Content Panel</span></div>
+    <form id="login-form" class="login-card">
+      <p class="eyebrow">Private workspace</p>
+      <h1>Welcome back</h1>
+      <p>Sign in to manage ALC events, photos and opportunities.</p>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="button primary">Sign in</button>
+      <p id="login-message" class="message" role="status"></p>
+    </form>
+    <a class="site-link" href="/">← Back to ALC website</a>
+  </div>
+
+  <div class="panel-app" id="app-view" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="ALC website">ALC <span>Content Panel</span></a>
+      <nav aria-label="Panel navigation">
+        <button class="nav-button active" data-view="overview" type="button">Overview</button>
+        <button class="nav-button" data-view="events" type="button">Events</button>
+        <button class="nav-button" data-view="opportunities" type="button">Opportunities</button>
+        <button class="nav-button owner-only" data-view="users" type="button">Team access</button>
+        <button class="nav-button owner-only" data-view="activity" type="button">Activity</button>
+        <button class="nav-button" data-view="security" type="button">Security</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="/events.html" target="_blank" rel="noopener">View Events ↗</a>
+        <a href="/career.html#opportunities" target="_blank" rel="noopener">View Opportunities ↗</a>
+        <button type="button" id="logout-button">Sign out</button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div><span class="mobile-brand">ALC Panel</span><span id="crumb">Overview</span></div>
+        <div class="account"><span id="account-name"></span><span class="account-dot" aria-hidden="true"></span></div>
+      </header>
+      <nav class="mobile-nav" aria-label="Mobile panel navigation">
+        <button data-view="overview" type="button">Overview</button>
+        <button data-view="events" type="button">Events</button>
+        <button data-view="opportunities" type="button">Opportunities</button>
+        <button data-view="users" class="owner-only" type="button">Team</button>
+        <button data-view="activity" class="owner-only" type="button">Activity</button>
+        <button data-view="security" type="button">Security</button>
+      </nav>
+      <main class="main">
+        <p id="app-message" class="toast" role="status" hidden></p>
+
+        <section class="view" id="view-overview">
+          <p class="eyebrow">Editorial workspace</p>
+          <h1>Overview</h1>
+          <p class="view-intro">Manage published information from one place. Drafts stay private until you publish them.</p>
+          <div class="metrics">
+            <div class="metric"><strong id="event-count">0</strong><span>Events</span></div>
+            <div class="metric"><strong id="opportunity-count">0</strong><span>Opportunities</span></div>
+            <div class="metric"><strong id="draft-count">0</strong><span>Drafts</span></div>
+          </div>
+          <div class="quick-actions">
+            <button class="button primary" type="button" data-new="events">Add event</button>
+            <button class="button light" type="button" data-new="opportunities">Add opportunity</button>
+          </div>
+          <div class="info-card"><h2>Publishing workflow</h2><p>Create a draft, check the details and photos, then publish. Public pages update from the panel database without a new website deployment.</p></div>
+        </section>
+
+        <section class="view" id="view-events" hidden>
+          <div class="view-heading"><div><p class="eyebrow">Calendar & gallery</p><h1>Events</h1><p class="view-intro">Create events and add photos directly from your device.</p></div><button class="button primary" type="button" data-new="events">Add event</button></div>
+          <div class="toolbar"><input id="events-search" type="search" placeholder="Search events" aria-label="Search events"><select id="events-status" aria-label="Filter events"><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Draft</option></select></div>
+          <div class="item-list" id="events-list"></div>
+        </section>
+
+        <section class="view" id="view-opportunities" hidden>
+          <div class="view-heading"><div><p class="eyebrow">Guidance resources</p><h1>Opportunities</h1><p class="view-intro">Publish verified openings with official links and deadlines.</p></div><button class="button primary" type="button" data-new="opportunities">Add opportunity</button></div>
+          <div class="toolbar"><input id="opportunities-search" type="search" placeholder="Search opportunities" aria-label="Search opportunities"><select id="opportunities-status" aria-label="Filter opportunities"><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Draft</option></select></div>
+          <div class="item-list" id="opportunities-list"></div>
+        </section>
+
+        <section class="view owner-only" id="view-users" hidden>
+          <p class="eyebrow">Access control</p><h1>Team access</h1><p class="view-intro">Only invited people can sign in. Editors can manage content; owners can also manage accounts.</p>
+          <form id="user-form" class="user-form">
+            <label>Name<input name="name" required maxlength="100"></label>
+            <label>Email<input name="email" type="email" required></label>
+            <label>Temporary password<input name="password" type="password" minlength="14" required autocomplete="new-password"></label>
+            <label>Role<select name="role"><option value="editor">Editor</option><option value="owner">Owner</option></select></label>
+            <button class="button primary" type="submit">Add team member</button>
+          </form>
+          <div class="item-list" id="users-list"></div>
+        </section>
+
+        <section class="view owner-only" id="view-activity" hidden>
+          <p class="eyebrow">Accountability</p><h1>Activity</h1><p class="view-intro">Recent content and account changes.</p><div class="item-list" id="activity-list"></div>
+        </section>
+
+        <section class="view" id="view-security" hidden>
+          <p class="eyebrow">Your account</p><h1>Security</h1><p class="view-intro">Change your password regularly. Other active sessions for your account will be signed out.</p>
+          <form id="password-form" class="user-form">
+            <label>Current password<input name="current" type="password" autocomplete="current-password" required></label>
+            <label>New password<input name="next" type="password" minlength="14" autocomplete="new-password" required></label>
+            <button class="button primary" type="submit">Change password</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="editor-dialog" class="editor-dialog">
+    <form id="editor-form">
+      <div class="dialog-head"><div><p class="eyebrow" id="editor-kind"></p><h2 id="editor-title"></h2></div><button class="icon-button" type="button" id="close-editor" aria-label="Close editor">×</button></div>
+      <div class="dialog-body">
+        <label>Title<input name="title" maxlength="160" required></label>
+        <div id="event-fields">
+          <div class="field-row"><label>Date<input name="date" type="date"></label><label>Time<input name="time" type="time"></label></div>
+          <div class="field-row"><label>Category<select name="event_category"><option value="workshop">Workshop</option><option value="seminar">Seminar</option><option value="webinar">Webinar</option><option value="networking">Networking</option><option value="moot-court">Moot Court</option><option value="conference">Conference</option><option value="event">Other event</option></select></label><label>Location<input name="location" maxlength="160" placeholder="Venue or Online"></label></div>
+          <label>Description<textarea name="description" rows="5" maxlength="6000"></textarea></label>
+          <label>Registration link (optional)<input name="registration_url" type="url" placeholder="https://"></label>
+          <div class="photo-area"><div><strong>Event photos</strong><p>Upload JPEG, PNG or WebP images. Photos are optimised before upload.</p></div><label class="button light photo-picker">Add photos<input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label><div id="photo-list" class="photo-list"></div></div>
+        </div>
+        <div id="opportunity-fields" hidden>
+          <div class="field-row"><label>Organisation<input name="organizer" maxlength="160"></label><label>Category<select name="opportunity_category"><option>Fellowship</option><option>Scholarship</option><option>Internship</option><option>Event</option><option>Research</option><option>Other</option></select></label></div>
+          <label>Official details / application link<input name="url" type="url" placeholder="https://"></label>
+          <label>Deadline (optional)<input name="deadline" type="date"></label>
+          <label>Summary (optional)<textarea name="summary" rows="4" maxlength="3000"></textarea></label>
+        </div>
+        <label>Visibility<select name="status"><option value="draft">Draft — only in panel</option><option value="published">Published — visible on website</option></select></label>
+        <p class="message" id="editor-message" role="status"></p>
+      </div>
+      <div class="dialog-actions"><button class="button light" type="button" id="cancel-editor">Cancel</button><button class="button primary" type="submit" id="save-editor">Save changes</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

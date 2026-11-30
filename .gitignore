@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
 
 # Environment & Credentials
 .env
@@ -28,3 +27,4 @@ Thumbs.db
 
 # Generated deployment files
 /public/
+.env*

@@ -2,7 +2,9 @@
 
 **Public website for the Ambedkarite Lawyers Collective (ALC).**
 
-Built as a Phase 1 static site: no paid services, no server required, deployable free on Cloudflare Pages, Netlify, or GitHub Pages.
+The public pages are static HTML. The login-protected content panel uses a PostgreSQL database and Vercel Blob to publish events, photos and opportunities without redeploying the site.
+
+See [Content panel setup](docs/content-panel.md) for the production configuration and editor workflow.
 
 ---
 

@@ -167,6 +167,10 @@
     }
 
     /* Event Card */
+    .event-cover { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+    .event-gallery { display:flex; gap:.4rem; padding:0 1.25rem 1rem; overflow:auto; }
+    .event-gallery a { flex:0 0 68px; }
+    .event-gallery img { display:block; width:68px; height:68px; object-fit:cover; border-radius:4px; }
     .event-card {
       display: flex;
       flex-direction: column;
@@ -988,9 +992,12 @@
         applyFilters(panel);
       });
 
+      window.addEventListener('alc:events-loaded', () => panels.forEach(applyFilters));
+
     })();
   </script>
 
+  <script src="assets/js/events-feed.js" defer></script>
   <script src="assets/js/dynamic-content.js" defer></script>
   <script src="assets/js/site-search.js" defer></script>
   </body>

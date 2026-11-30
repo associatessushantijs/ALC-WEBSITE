@@ -3,6 +3,17 @@
   "outputDirectory": "public",
   "routes": [
     {
+      "src": "/panel\\.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow, noarchive",
+        "Cache-Control": "no-store",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.public.blob.vercel-storage.com; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+      },
+      "continue": true
+    },
+    {
       "src": "/(?:server|scripts|src|content)(?:/.*)?",
       "status": 404
     },
@@ -19,6 +30,18 @@
         "Content-Type": "application/xml; charset=utf-8"
       },
       "continue": true
+    },
+    {
+      "src": "/api/cms(?:/.*)?",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-store"
+      },
+      "continue": true
+    },
+    {
+      "src": "/api/cms/(.*)",
+      "dest": "/api/cms.js"
     },
     {
       "src": "/api(?:/.*)?",

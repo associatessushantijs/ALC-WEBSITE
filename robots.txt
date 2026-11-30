@@ -5,6 +5,7 @@ Disallow: /server/
 Disallow: /scripts/
 Disallow: /src/
 Disallow: /content/
+Disallow: /panel.html
 
 User-agent: Googlebot
 User-agent: Bingbot
@@ -30,5 +31,6 @@ Disallow: /server/
 Disallow: /scripts/
 Disallow: /src/
 Disallow: /content/
+Disallow: /panel.html
 
 Sitemap: https://alc-website-gamma.vercel.app/sitemap.xml

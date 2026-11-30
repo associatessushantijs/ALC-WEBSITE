@@ -3,7 +3,7 @@
   const empty = document.getElementById('mentorship-opportunities-empty');
   if (!list || !empty) return;
 
-  fetch('assets/data/mentorship-opportunities.json')
+  fetch('/api/cms/opportunities', { cache: 'no-store' })
     .then((response) => {
       if (!response.ok) throw new Error('Opportunities unavailable');
       return response.json();
@@ -30,6 +30,11 @@
         const organizer = document.createElement('p');
         organizer.textContent = item.organizer;
         article.append(category, title, organizer);
+        if (item.summary) {
+          const summary = document.createElement('p');
+          summary.textContent = item.summary;
+          article.append(summary);
+        }
         if (item.deadline) {
           const deadline = document.createElement('p');
           deadline.className = 'alc-opportunity-deadline';
