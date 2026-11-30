@@ -8,7 +8,7 @@
 - [Seek legal aid](https://alc-website-gamma.vercel.app/seek-legal-aid.html): How to ask ALC about a legal aid referral.
 - [Access to justice](https://alc-website-gamma.vercel.app/access-to-justice.html): ALC's access-to-justice priorities and pro bono work.
 - [Membership](https://alc-website-gamma.vercel.app/join-alc.html): Who can express interest in joining and how to contact ALC.
-- [Careers and opportunities](https://alc-website-gamma.vercel.app/career.html): Information on legal careers and mentorship.
+- [Mentorship and opportunities](https://alc-website-gamma.vercel.app/career.html): Guidance on legal practice and education, with verified opportunities when available.
 - [Events](https://alc-website-gamma.vercel.app/events.html): ALC's public events calendar.
 - [Constitution Day slide](https://alc-website-gamma.vercel.app/#alc-events-showcase): Commemorative material from ALC and GASA.
 - [Representation audit](https://alc-website-gamma.vercel.app/representation-audit.html): Scope of ALC's institutional representation project.
