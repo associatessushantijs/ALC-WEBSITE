@@ -2445,10 +2445,15 @@ h1, h2, h3, h4, h5, h6,
 /* Explicit Hero Exemption: Interactive Editorial Hero Text Must Be Cream */
 .editorial-hero h1,
 .editorial-hero #home-title,
-#home-title {
+#home-title,
+.alc-network-hero h1,
+.alc-network-hero #network-hero-title,
+.alc-network-cta h3,
+.alc-network-cta #cta-network-heading {
   color: var(--editorial-cream, #f8f3e8) !important;
 }
-.editorial-hero-lead {
+.editorial-hero-lead,
+.alc-network-cta p {
   color: var(--editorial-cream, #f8f3e8) !important;
 }
 

@@ -1090,32 +1090,121 @@
 
 /* Network CTA Banner */
 .alc-network-cta {
-  background: var(--editorial-navy);
-  color: #fff;
-  border-radius: 4px;
-  padding: 32px;
-  margin-bottom: 48px;
+  background: #0d2238 !important;
+  color: var(--editorial-cream, #f8f3e8) !important;
+  border-radius: 6px;
+  padding: clamp(36px, 5vw, 54px) clamp(20px, 4vw, 44px);
+  margin: 24px 0 48px;
   text-align: center;
-  border: 1px solid var(--editorial-gold);
+  border: 2px solid var(--editorial-gold, #9b6c28);
+  box-shadow: 0 6px 24px rgba(13, 34, 56, 0.16);
+  position: relative;
+  overflow: hidden;
 }
-.alc-network-cta h3 {
-  font-family: var(--font-editorial);
-  font-size: 1.7rem;
-  margin: 0 0 10px;
-  color: #fff;
+.alc-network-cta-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--editorial-gold, #9b6c28) !important;
+  margin-bottom: 12px;
+}
+.alc-network-cta h3,
+.alc-network-cta #cta-network-heading {
+  font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem) !important;
+  line-height: 1.2 !important;
+  margin: 0 0 14px !important;
+  color: var(--editorial-cream, #f8f3e8) !important;
 }
 .alc-network-cta p {
-  color: #cbd5e1;
-  font-size: 0.95rem;
-  max-width: 650px;
-  margin: 0 auto 20px;
-  line-height: 1.55;
+  color: #cbd5e1 !important;
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem) !important;
+  max-width: 740px;
+  margin: 0 auto 28px !important;
+  line-height: 1.65;
 }
 .alc-network-cta-buttons {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 14px;
   flex-wrap: wrap;
+}
+.alc-network-btn-apply {
+  background: var(--editorial-cream, #f8f3e8) !important;
+  color: #0d2238 !important;
+  border: 2px solid var(--editorial-cream, #f8f3e8) !important;
+  padding: 13px 26px !important;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  transition: all 0.2s ease;
+}
+.alc-network-btn-apply:hover {
+  background: #fff !important;
+  color: #081624 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.alc-network-btn-whatsapp {
+  background: #25d366 !important;
+  color: #ffffff !important;
+  border: 2px solid #25d366 !important;
+  padding: 13px 24px !important;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  transition: all 0.2s ease;
+}
+.alc-network-btn-whatsapp:hover {
+  background: #20ba59 !important;
+  border-color: #20ba59 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+}
+.alc-network-btn-whatsapp svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+.alc-network-btn-email {
+  background: transparent !important;
+  color: var(--editorial-cream, #f8f3e8) !important;
+  border: 2px solid var(--editorial-gold, #9b6c28) !important;
+  padding: 13px 24px !important;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+.alc-network-btn-email:hover {
+  background: rgba(155, 108, 40, 0.22) !important;
+  color: #fff !important;
+  border-color: #d4a359 !important;
+  transform: translateY(-2px);
+}
+.alc-network-btn-email svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  flex-shrink: 0;
 }
 
 @media (max-width: 680px) {
