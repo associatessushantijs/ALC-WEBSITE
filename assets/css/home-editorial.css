@@ -189,6 +189,7 @@
 }
 
 .editorial-button-light {
+  min-height: auto !important;
   background: var(--editorial-cream, #f8f3e8) !important;
   color: #0d2238 !important;
   font-family: var(--font-ui, 'Inter', sans-serif);
@@ -296,8 +297,9 @@
     flex-wrap: nowrap;
   }
   .editorial-button-light {
-    font-size: clamp(9px, 2.45vw, 11px) !important;
-    padding: 5px clamp(8px, 2.2vw, 12px) !important;
+    min-height: auto !important;
+    font-size: clamp(9.5px, 2.5vw, 11.5px) !important;
+    padding: 6px clamp(12px, 3.2vw, 16px) !important;
     white-space: nowrap;
   }
   .editorial-hero-link {
