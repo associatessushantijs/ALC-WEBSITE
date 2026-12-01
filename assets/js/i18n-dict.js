@@ -1242,3 +1242,16 @@ Object.assign(window.ALC_I18N_DICT.text, {
   'Membership figures have not been supplied for this region.': 'इस क्षेत्र के लिए सदस्यता के आँकड़े उपलब्ध नहीं कराए गए हैं।',
   'Figures supplied by ALC. Regions shown in grey have no supplied membership figures. “Outside India” is available in the list above.': 'आँकड़े एएलसी द्वारा दिए गए हैं। धूसर क्षेत्रों के लिए सदस्यता आँकड़े उपलब्ध नहीं हैं। “भारत के बाहर” ऊपर की सूची में है।'
 });
+
+Object.assign(window.ALC_I18N_DICT.text, {
+  'See the full network first, then select a state or union territory for details.': 'पहले पूरा नेटवर्क देखें, फिर विवरण के लिए राज्य या केंद्र शासित प्रदेश चुनें।',
+  'View the total or choose a state or union territory': 'कुल नेटवर्क देखें या राज्य या केंद्र शासित प्रदेश चुनें',
+  'Total network': 'कुल नेटवर्क',
+  'ALC at a glance': 'एएलसी एक नज़र में',
+  'Our total network': 'हमारा पूरा नेटवर्क',
+  'Members across India and outside India': 'भारत और विदेशों में सदस्य',
+  'Current members across the network': 'पूरे नेटवर्क में वर्तमान सदस्य',
+  'States and UTs with members': 'सदस्यों वाले राज्य और केंद्र शासित प्रदेश',
+  'Members outside India': 'भारत के बाहर सदस्य',
+  'Explore a state or UT': 'राज्य या केंद्र शासित प्रदेश देखें'
+});

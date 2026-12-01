@@ -24,6 +24,10 @@
     const records = new Map(members.states.map(row => [row.name, row]));
     records.set('Outside India', members.outsideIndia);
     const names = geometry.features.map(feature => feature.properties.name).sort((a, b) => a.localeCompare(b));
+    const allOption = document.createElement('option');
+    allOption.value = '';
+    allOption.textContent = 'Total network';
+    select.append(allOption);
     for (const name of [...names, 'Outside India']) {
       const option = document.createElement('option');
       option.value = name;
@@ -56,10 +60,29 @@
     }
 
     function choose(name, updateHash = false) {
-      if (!names.includes(name) && name !== 'Outside India') return;
+      if (name && !names.includes(name) && name !== 'Outside India') return;
       selected = name;
       select.value = name;
       detail.replaceChildren();
+      if (!name) {
+        detail.append(text('p', 'ALC at a glance', 'network-detail-kicker'));
+        detail.append(text('h3', 'Our total network'));
+        detail.append(text('p', 'Members across India and outside India', 'network-detail-lead'));
+        detail.append(text('p', members.total.current, 'network-current'));
+        detail.append(text('p', 'Current members across the network', 'network-current-label'));
+        const breakdown = text('div', '', 'network-breakdown');
+        breakdown.append(fact(members.total.advocates, 'Advocates'), fact(members.total.lawStudents, 'Law students'), fact(members.total.others, 'Others'));
+        detail.append(breakdown);
+        const facts = text('div', '', 'network-facts');
+        facts.append(fact(members.total.placesCovered, 'Districts / cities covered'), fact(members.states.length, 'States and UTs with members'), fact(members.outsideIndia.current, 'Members outside India'));
+        detail.append(facts);
+        const explore = text('a', 'Explore a state or UT', 'network-permalink');
+        explore.href = '#network-region-select';
+        detail.append(explore);
+        for (const link of links.values()) link.removeAttribute('aria-current');
+        if (updateHash) history.replaceState(null, '', location.pathname + location.search);
+        return;
+      }
       const anchor = document.createElement('span');
       anchor.id = `state-${slug(name)}`;
       detail.append(anchor);
@@ -96,10 +119,10 @@
     select.addEventListener('change', () => choose(select.value, true));
     window.addEventListener('hashchange', () => {
       const requested = [...names, 'Outside India'].find(name => location.hash === `#state-${slug(name)}`);
-      if (requested && requested !== selected) choose(requested);
+      if (requested !== selected) choose(requested || '');
     });
     const requested = [...names, 'Outside India'].find(name => location.hash === `#state-${slug(name)}`);
-    choose(requested || 'Delhi');
+    choose(requested || '');
   }).catch(() => {
     detail.append(text('p', 'The map could not load. Please try again later.', 'network-empty'));
   });
