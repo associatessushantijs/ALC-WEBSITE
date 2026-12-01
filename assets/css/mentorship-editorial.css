@@ -1,0 +1,195 @@
+body.alc-mentorship-page main#main-content > section.mentorship-page-hero {
+  background: var(--editorial-navy) !important;
+  color: var(--editorial-cream);
+  border-bottom: 2px solid var(--editorial-gold);
+  padding: 0 !important;
+}
+.mentorship-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(230px, .6fr);
+  gap: clamp(32px, 6vw, 100px);
+  align-items: end;
+  padding-block: clamp(56px, 7vw, 94px);
+}
+.mentorship-hero-eyebrow {
+  margin: 0 0 15px;
+  color: var(--editorial-gold);
+  font: 700 .76rem/1.3 var(--font-ui);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#mentorship-hero-title {
+  margin: 0 0 20px;
+  color: var(--editorial-cream) !important;
+  font: 700 clamp(3.4rem, 7vw, 6.5rem)/.96 var(--font-editorial);
+  letter-spacing: -.045em;
+}
+#mentorship-hero-title em { font-weight: 400; }
+.mentorship-hero-lead {
+  max-width: 670px;
+  margin: 0 0 28px;
+  color: #e8e2d7;
+  font: 400 clamp(1.1rem, 2vw, 1.5rem)/1.5 var(--font-editorial);
+}
+.mentorship-page-hero .editorial-button-light { color: var(--editorial-navy) !important; }
+.mentorship-hero-mark {
+  border-left: 1px solid var(--editorial-gold);
+  padding-left: clamp(24px, 4vw, 55px);
+  color: #e4d6be;
+  font: 600 clamp(2.2rem, 4vw, 4.1rem)/1.04 var(--font-editorial);
+  letter-spacing: -.035em;
+}
+.mentorship-hero-mark span {
+  display: block;
+  margin-top: 32px;
+  color: var(--editorial-gold);
+  font: 700 .75rem var(--font-ui);
+  letter-spacing: .14em;
+}
+.mentorship-content { padding-bottom: 44px; counter-reset: mentorship-section; }
+.mentorship-content .alc-mentorship-section {
+  counter-increment: mentorship-section;
+  padding-block: clamp(46px, 6vw, 78px);
+  border-bottom: 1px solid #d9c8aa;
+  scroll-margin-top: 28px;
+}
+.mentorship-content .alc-mentorship-section:first-child { padding-top: clamp(42px, 5vw, 68px); }
+.mentorship-content .alc-mentorship-sec-header {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  column-gap: 25px;
+  margin-bottom: 30px;
+}
+.mentorship-content .alc-mentorship-sec-header::before {
+  content: counter(mentorship-section, decimal-leading-zero);
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  color: var(--editorial-gold);
+  font: 400 1.1rem var(--font-editorial);
+  border-top: 1px solid var(--editorial-gold);
+  padding-top: 10px;
+}
+.mentorship-content .alc-mentorship-sec-header > * { grid-column: 2; }
+.mentorship-content .alc-mentorship-sec-eyebrow {
+  margin: 0 0 12px;
+  color: var(--editorial-gold);
+  font-size: .76rem;
+  letter-spacing: .13em;
+}
+.mentorship-content .alc-mentorship-sec-title {
+  max-width: 850px;
+  font: 700 clamp(2rem, 3.6vw, 3.5rem)/1.07 var(--font-editorial) !important;
+  letter-spacing: -.035em;
+  margin-bottom: 18px !important;
+}
+.mentorship-content .alc-mentorship-sec-lead {
+  max-width: 790px;
+  color: #33445a;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.75;
+}
+.mentorship-content .alc-opportunities-empty {
+  background: transparent;
+  border: 0;
+  border-block: 1px solid #d9c8aa;
+  padding: 24px 0;
+  color: #33445a;
+}
+.mentorship-content .alc-opportunity-card {
+  background: transparent;
+  border: 1px solid #d9c8aa;
+  border-top: 2px solid var(--editorial-gold);
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(22px, 3vw, 34px);
+}
+.mentorship-jump-nav {
+  margin: 0 !important;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--editorial-gold);
+}
+.mentorship-jump-nav .alc-network-filter-pills { gap: 0; }
+.mentorship-jump-nav .alc-network-pill,
+.mentorship-jump-nav .alc-network-pill.active,
+.mentorship-jump-nav .alc-network-pill:hover {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--editorial-navy);
+  box-shadow: none;
+  padding: 5px 16px;
+  font-size: .88rem;
+  text-decoration: none;
+}
+.mentorship-jump-nav .alc-network-pill:first-child { padding-left: 0; }
+.mentorship-jump-nav .alc-network-pill + .alc-network-pill { border-left: 1px solid var(--editorial-gold); }
+.mentorship-jump-nav .alc-network-pill:hover,.mentorship-jump-nav .alc-network-pill:focus-visible { text-decoration: underline; }
+.mentorship-content .alc-mentorship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid #d9c8aa; }
+.mentorship-content .alc-mentorship-card,
+.mentorship-content .alc-mentorship-card:hover {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #d9c8aa;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  padding: 28px 28px 28px 0;
+}
+.mentorship-content .alc-mentorship-card:nth-child(even) { padding-left: 28px; border-left: 1px solid #d9c8aa; }
+.mentorship-content .alc-mentorship-card h3 { font-size: clamp(1.25rem, 1.8vw, 1.65rem) !important; }
+.mentorship-content .alc-mentorship-card p { color: #33445a; font-size: .96rem; }
+.mentorship-content .alc-mentorship-card ul li { border-bottom: 1px solid #e6dbc8; }
+.mentorship-content .alc-mentorship-highlight-box {
+  background: #eee5d3 !important;
+  border: 0;
+  border-left: 3px solid var(--editorial-gold);
+  border-radius: 0;
+  box-shadow: none;
+  margin: 28px 0;
+}
+.mentorship-content .alc-mentorship-highlight-box .alc-network-btn-whatsapp {
+  background: var(--editorial-navy) !important;
+  border: 1px solid var(--editorial-navy) !important;
+  color: var(--editorial-cream) !important;
+  box-shadow: none;
+  border-radius: 0;
+}
+.mentorship-content .alc-network-cta {
+  border: 0;
+  border-top: 2px solid var(--editorial-gold);
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+  margin: 40px 0 0;
+}
+.mentorship-content .alc-network-cta h3 { font-size: clamp(2rem, 3.6vw, 3.5rem) !important; }
+.mentorship-content .alc-network-cta p { margin-left: 0 !important; }
+.mentorship-content .alc-network-cta-buttons { justify-content: flex-start; }
+.mentorship-content .alc-network-cta-buttons a {
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+.mentorship-content .alc-network-btn-whatsapp,
+.mentorship-content .alc-network-btn-email {
+  background: transparent !important;
+  border: 1px solid var(--editorial-gold) !important;
+  color: var(--editorial-cream) !important;
+}
+.mentorship-content .alc-network-btn-whatsapp:hover,
+.mentorship-content .alc-network-btn-email:hover { background: #234361 !important; }
+@media (max-width: 760px) {
+  .mentorship-hero-inner { grid-template-columns: 1fr; }
+  .mentorship-hero-mark { display: none; }
+  .mentorship-content .alc-mentorship-grid { grid-template-columns: 1fr; }
+  .mentorship-content .alc-mentorship-card:nth-child(even) { padding-left: 0; border-left: 0; }
+  .mentorship-jump-nav .alc-network-filter-pills { gap: 8px; }
+  .mentorship-jump-nav .alc-network-pill,
+  .mentorship-jump-nav .alc-network-pill.active,
+  .mentorship-jump-nav .alc-network-pill:hover { border: 1px solid #d9c8aa !important; padding: 7px 10px !important; }
+}
+@media (max-width: 480px) {
+  #mentorship-hero-title { font-size: clamp(3rem, 13vw, 4.8rem); }
+  .mentorship-content .alc-mentorship-sec-header { grid-template-columns: 30px minmax(0, 1fr); column-gap: 14px; }
+  .mentorship-content .alc-mentorship-card { padding-right: 0; }
+}
