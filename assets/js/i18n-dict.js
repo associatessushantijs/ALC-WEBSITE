@@ -1265,6 +1265,15 @@ Object.assign(window.ALC_I18N_DICT.text, {
   'Complete your subscription on Substack.': 'सबस्टैक पर अपनी सदस्यता पूरी करें।',
   'Not now': 'अभी नहीं'
 });
+
+Object.assign(window.ALC_I18N_DICT.text, {
+  'Writs, rights and affirmative action.': 'रिट याचिकाएँ, अधिकार और सकारात्मक कार्रवाई।',
+  'Bail, trials and special laws.': 'ज़मानत, मुकदमे और विशेष कानून।',
+  'Pleadings, injunctions and appeals.': 'अभिवचन, निषेधाज्ञा और अपील।',
+  'Petitions and legal research.': 'याचिकाएँ और विधिक शोध।',
+  'Filing, listing and court procedure.': 'दाखिला, सूचीकरण और न्यायालयी प्रक्रिया।',
+  'Court research and clerkship preparation.': 'न्यायालयी शोध और क्लर्कशिप की तैयारी।'
+});
 Object.assign(window.ALC_I18N_DICT.placeholders, {
   'Enter your email': 'अपना ईमेल दर्ज करें'
 });
