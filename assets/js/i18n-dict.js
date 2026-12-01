@@ -141,7 +141,7 @@
     'Subscribe directly to ALC newsletter & updates:': 'एएलसी न्यूज़लेटर और अपडेट सीधे प्राप्त करने के लिए सब्सक्राइब करें:',
     'Subscribe': 'सब्सक्राइब करें',
     'Free on Substack • No spam • One-click unsubscribe anytime': 'सबस्टैक पर नि:शुल्क • कोई स्पैम नहीं • कभी भी एक क्लिक में अनसब्सक्राइब करें',
-    '“This initiative is not a caste specific movement but a platform for everyone who has a strong resolve to fight discrimination and ensure ends of justice are met with people who have been left behind in the societal development of our country.”': '“यह पहल किसी एक जाति तक सीमित आंदोलन नहीं है, बल्कि हर उस व्यक्ति का मंच है जिसमें भेदभाव से लड़ने और हमारे देश के सामाजिक विकास में पीछे छूट गए लोगों तक न्याय पहुँचाने का दृढ़ संकल्प है।”',
+    'A platform for all who stand against discrimination and for justice for those left behind.': 'भेदभाव के विरुद्ध और पीछे छूट गए लोगों के लिए न्याय के पक्ष में खड़े सभी लोगों का मंच।',
 
     // ── About Page ──
     'Constitutional Vision • Collective Strength': 'संवैधानिक दृष्टिकोण • सामूहिक शक्ति',
