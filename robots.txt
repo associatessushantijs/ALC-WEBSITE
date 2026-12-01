@@ -33,4 +33,4 @@ Disallow: /src/
 Disallow: /content/
 Disallow: /panel.html
 
-Sitemap: https://alc-website-gamma.vercel.app/sitemap.xml
+Sitemap: https://alc-website-olive.vercel.app/sitemap.xml
