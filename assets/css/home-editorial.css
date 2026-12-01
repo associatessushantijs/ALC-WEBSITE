@@ -1431,3 +1431,52 @@
   }
 }
 
+
+/* ── Editorial Navigation Language Switcher & Devanagari Polish ── */
+.editorial-nav-lang-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 12px;
+  border-left: 1px solid var(--editorial-gold);
+  margin-right: 12px;
+}
+
+.alc-lang-util-mobile {
+  display: none;
+}
+
+html[lang="hi"] .editorial-nav > a {
+  font-size: clamp(.78rem, 1.15vw, .96rem);
+  padding: 3px 8px;
+}
+
+html[lang="hi"] .editorial-hero-copy h1 {
+  font-size: clamp(20px, 6cqi, 64px);
+  line-height: 1.08;
+}
+
+@media (max-width: 860px) {
+  .alc-lang-util-mobile {
+    display: inline-flex;
+  }
+
+  .editorial-nav-lang-wrap {
+    border-left: 0;
+    padding: 12px 4px;
+    justify-content: flex-start;
+    margin-right: 0;
+    border-top: 1px solid rgba(155, 108, 40, 0.25);
+  }
+
+  html[lang="hi"] .editorial-hero-copy h1 {
+    font-size: clamp(20px, 5.4vw, 27px);
+    line-height: 1.1;
+  }
+}
+
+@media (max-width: 620px) {
+  html[lang="hi"] .editorial-brand {
+    font-size: clamp(.78rem, 3vw, 1.02rem);
+  }
+}
