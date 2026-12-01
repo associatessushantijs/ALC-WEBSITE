@@ -65,12 +65,12 @@
     },
     {
       id: 'p_career',
-      title: 'Mentorship — Chamber Placements & Litigation Guidance',
+      title: 'Mentorship & Guidance',
       url: 'career.html',
       category: 'Mentorship',
       type: 'career',
-      keywords: 'career mentorship clerkship supreme court high court internship fellowship scholarship llm foreign chamber placement first generation',
-      excerpt: 'Information on ALC’s mentorship initiative, litigation practice domains, and chamber placements.'
+      keywords: 'career mentorship clerkship internship fellowship scholarship llm first generation legal vacancy',
+      excerpt: 'Guidance on legal practice and study, plus verified opportunities.'
     },
     {
       id: 'p_events',
@@ -83,20 +83,20 @@
     },
     {
       id: 'p_our_network',
-      title: 'Our Network — National & International Legal Coalition',
+      title: 'Our Network',
       url: 'network.html',
       category: 'Pages',
       type: 'page',
-      keywords: 'our network state chapters delhi maharashtra tamil nadu karnataka uttar pradesh west bengal bihar punjab haryana international london uk usa canada europe advocates counsel high court bar',
-      excerpt: 'Comprehensive directory of ALC empanelled advocates, senior standing counsel, and regional convenors across all 28 States and 8 UTs of India, plus global diaspora chapters.'
+      keywords: 'our network india map states union territories advocates law students membership',
+      excerpt: 'Explore ALC membership by state and union territory on an interactive map.'
     },
     {
       id: 'p_access_to_justice',
-      title: 'Access to Justice & Grassroots Defense Clinics',
+      title: 'Access to Justice',
       url: 'access-to-justice.html',
       category: 'Legal Aid',
       type: 'legal-aid',
-      keywords: 'access to justice legal literacy bail undertrials paralegal training grassroots clinics legal defense network',
+      keywords: 'access to justice legal aid constitutional rights pro bono advocacy resources',
       excerpt: 'Information on ALC’s access-to-justice work and how to contact the collective.'
     },
     {

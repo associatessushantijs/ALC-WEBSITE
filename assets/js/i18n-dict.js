@@ -1223,3 +1223,22 @@ Object.assign(window.ALC_I18N_DICT.text, {
   'View official details ↗': 'आधिकारिक विवरण देखें ↗',
   'Official event details ↗': 'आधिकारिक कार्यक्रम विवरण ↗'
 });
+
+Object.assign(window.ALC_I18N_DICT.text, {
+  'Connect with ALC': 'एएलसी से जुड़ें',
+  "Explore ALC's current membership across states and union territories.": 'राज्यों और केंद्र शासित प्रदेशों में एएलसी की वर्तमान सदस्यता देखें।',
+  'Explore by state': 'राज्य के अनुसार देखें',
+  'Select a state or union territory to see its membership details.': 'सदस्यता विवरण देखने के लिए राज्य या केंद्र शासित प्रदेश चुनें।',
+  'Choose a state or union territory': 'राज्य या केंद्र शासित प्रदेश चुनें',
+  'State profile': 'राज्य विवरण',
+  'Network profile': 'नेटवर्क विवरण',
+  'ALC members currently based here': 'यहाँ वर्तमान में स्थित एएलसी सदस्य',
+  'ALC members based outside India': 'भारत के बाहर स्थित एएलसी सदस्य',
+  'Advocates': 'अधिवक्ता',
+  'Law students': 'विधि विद्यार्थी',
+  'Others': 'अन्य',
+  'Districts / cities covered': 'शामिल ज़िले / शहर',
+  'Members from this state (home)': 'इस राज्य के मूल निवासी सदस्य',
+  'Membership figures have not been supplied for this region.': 'इस क्षेत्र के लिए सदस्यता के आँकड़े उपलब्ध नहीं कराए गए हैं।',
+  'Figures supplied by ALC. Regions shown in grey have no supplied membership figures. “Outside India” is available in the list above.': 'आँकड़े एएलसी द्वारा दिए गए हैं। धूसर क्षेत्रों के लिए सदस्यता आँकड़े उपलब्ध नहीं हैं। “भारत के बाहर” ऊपर की सूची में है।'
+});

@@ -1,0 +1,263 @@
+{
+  "columns": [
+    "name",
+    "current",
+    "advocates",
+    "lawStudents",
+    "others",
+    "placesCovered",
+    "homeStateMembers",
+    "percent"
+  ],
+  "states": [
+    {
+      "name": "Delhi",
+      "current": 154,
+      "advocates": 76,
+      "lawStudents": 59,
+      "others": 19,
+      "placesCovered": 3,
+      "homeStateMembers": 70,
+      "percent": "27.5%"
+    },
+    {
+      "name": "Uttar Pradesh",
+      "current": 127,
+      "advocates": 45,
+      "lawStudents": 62,
+      "others": 20,
+      "placesCovered": 31,
+      "homeStateMembers": 175,
+      "percent": "22.6%"
+    },
+    {
+      "name": "Maharashtra",
+      "current": 96,
+      "advocates": 45,
+      "lawStudents": 42,
+      "others": 9,
+      "placesCovered": 19,
+      "homeStateMembers": 98,
+      "percent": "17.1%"
+    },
+    {
+      "name": "Haryana",
+      "current": 27,
+      "advocates": 14,
+      "lawStudents": 10,
+      "others": 3,
+      "placesCovered": 12,
+      "homeStateMembers": 33,
+      "percent": "4.8%"
+    },
+    {
+      "name": "Madhya Pradesh",
+      "current": 23,
+      "advocates": 9,
+      "lawStudents": 13,
+      "others": 1,
+      "placesCovered": 8,
+      "homeStateMembers": 32,
+      "percent": "4.1%"
+    },
+    {
+      "name": "Bihar",
+      "current": 18,
+      "advocates": 8,
+      "lawStudents": 9,
+      "others": 1,
+      "placesCovered": 8,
+      "homeStateMembers": 33,
+      "percent": "3.2%"
+    },
+    {
+      "name": "Rajasthan",
+      "current": 18,
+      "advocates": 11,
+      "lawStudents": 6,
+      "others": 1,
+      "placesCovered": 9,
+      "homeStateMembers": 23,
+      "percent": "3.2%"
+    },
+    {
+      "name": "Gujarat",
+      "current": 17,
+      "advocates": 4,
+      "lawStudents": 8,
+      "others": 5,
+      "placesCovered": 7,
+      "homeStateMembers": 14,
+      "percent": "3.0%"
+    },
+    {
+      "name": "Telangana",
+      "current": 16,
+      "advocates": 8,
+      "lawStudents": 6,
+      "others": 2,
+      "placesCovered": 3,
+      "homeStateMembers": 14,
+      "percent": "2.9%"
+    },
+    {
+      "name": "Chhattisgarh",
+      "current": 7,
+      "advocates": 3,
+      "lawStudents": 4,
+      "others": 0,
+      "placesCovered": 3,
+      "homeStateMembers": 4,
+      "percent": "1.2%"
+    },
+    {
+      "name": "Punjab",
+      "current": 7,
+      "advocates": 3,
+      "lawStudents": 4,
+      "others": 0,
+      "placesCovered": 6,
+      "homeStateMembers": 10,
+      "percent": "1.2%"
+    },
+    {
+      "name": "Uttarakhand",
+      "current": 7,
+      "advocates": 1,
+      "lawStudents": 5,
+      "others": 1,
+      "placesCovered": 3,
+      "homeStateMembers": 8,
+      "percent": "1.2%"
+    },
+    {
+      "name": "Chandigarh",
+      "current": 5,
+      "advocates": 2,
+      "lawStudents": 3,
+      "others": 0,
+      "placesCovered": 1,
+      "homeStateMembers": 2,
+      "percent": "0.9%"
+    },
+    {
+      "name": "Jharkhand",
+      "current": 5,
+      "advocates": 2,
+      "lawStudents": 2,
+      "others": 1,
+      "placesCovered": 3,
+      "homeStateMembers": 5,
+      "percent": "0.9%"
+    },
+    {
+      "name": "Karnataka",
+      "current": 5,
+      "advocates": 2,
+      "lawStudents": 1,
+      "others": 2,
+      "placesCovered": 2,
+      "homeStateMembers": 4,
+      "percent": "0.9%"
+    },
+    {
+      "name": "West Bengal",
+      "current": 5,
+      "advocates": 1,
+      "lawStudents": 4,
+      "others": 0,
+      "placesCovered": 4,
+      "homeStateMembers": 5,
+      "percent": "0.9%"
+    },
+    {
+      "name": "Jammu & Kashmir",
+      "current": 4,
+      "advocates": 3,
+      "lawStudents": 1,
+      "others": 0,
+      "placesCovered": 2,
+      "homeStateMembers": 5,
+      "percent": "0.7%"
+    },
+    {
+      "name": "Kerala",
+      "current": 4,
+      "advocates": 4,
+      "lawStudents": 0,
+      "others": 0,
+      "placesCovered": 3,
+      "homeStateMembers": 6,
+      "percent": "0.7%"
+    },
+    {
+      "name": "Andhra Pradesh",
+      "current": 3,
+      "advocates": 1,
+      "lawStudents": 1,
+      "others": 1,
+      "placesCovered": 3,
+      "homeStateMembers": 5,
+      "percent": "0.5%"
+    },
+    {
+      "name": "Tamil Nadu",
+      "current": 3,
+      "advocates": 2,
+      "lawStudents": 1,
+      "others": 0,
+      "placesCovered": 2,
+      "homeStateMembers": 4,
+      "percent": "0.5%"
+    },
+    {
+      "name": "Assam",
+      "current": 2,
+      "advocates": 1,
+      "lawStudents": 0,
+      "others": 1,
+      "placesCovered": 2,
+      "homeStateMembers": 1,
+      "percent": "0.4%"
+    },
+    {
+      "name": "Himachal Pradesh",
+      "current": 1,
+      "advocates": 0,
+      "lawStudents": 1,
+      "others": 0,
+      "placesCovered": 1,
+      "homeStateMembers": 3,
+      "percent": "0.2%"
+    },
+    {
+      "name": "Odisha",
+      "current": 1,
+      "advocates": 1,
+      "lawStudents": 0,
+      "others": 0,
+      "placesCovered": 1,
+      "homeStateMembers": 4,
+      "percent": "0.2%"
+    }
+  ],
+  "outsideIndia": {
+    "name": "Outside India",
+    "current": 6,
+    "advocates": 2,
+    "lawStudents": 2,
+    "others": 2,
+    "placesCovered": 2,
+    "homeStateMembers": 0,
+    "percent": "1.1%"
+  },
+  "total": {
+    "current": 561,
+    "advocates": 248,
+    "lawStudents": 244,
+    "others": 69,
+    "placesCovered": 138,
+    "homeStateMembers": 558,
+    "percent": "100.0%"
+  }
+}

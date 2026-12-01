@@ -1,0 +1,35 @@
+.network-content{padding-block:clamp(32px,5vw,72px)}
+.network-section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.network-section-heading h2{font:700 clamp(2rem,3vw,2.8rem)/1.1 var(--font-editorial,Georgia,serif);margin:0 0 8px}
+.network-section-heading p{margin:0;color:#58616d}
+.network-legend{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:.82rem}
+.network-legend-swatch{width:13px;height:13px;background:#bd8244;display:inline-block}
+.network-select-label{display:block;font-size:.84rem;font-weight:700;margin:0 0 7px}
+.network-region-select{font:inherit;background:#fff;color:#112740;border:1px solid #cfc5b4;padding:10px 36px 10px 12px;min-width:min(100%,320px);max-width:100%;margin-bottom:18px}
+.network-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(310px,.75fr);gap:20px;align-items:stretch}
+.network-map-box,.network-detail{background:#fff;border:1px solid #ded5c7}
+.network-map-box{position:relative;min-width:0;padding:8px}
+#network-map{width:100%;height:auto;display:block}
+.network-map-region{stroke:#fff;stroke-width:.8;transition:fill .15s,stroke .15s}
+.network-map-link:hover .network-map-region,.network-map-link:focus-visible .network-map-region{fill:#ebba79!important;stroke:#112740;stroke-width:1.8}
+.network-map-link[aria-current="location"] .network-map-region{fill:#112740!important;stroke:#fff;stroke-width:1.4}
+.network-map-link:focus-visible{outline:3px solid #a26313;outline-offset:3px}
+.network-map-credit{position:absolute;bottom:7px;left:13px;background:#fff;padding:3px 5px;font-size:.68rem;color:#69727b;margin:0}
+.network-map-credit a{color:inherit}
+.network-detail{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;min-width:0}
+.network-detail-kicker{text-transform:uppercase;letter-spacing:.14em;color:#9b6c28;font-size:.75rem;font-weight:700;margin:0 0 10px}
+.network-detail h3{font:700 clamp(2rem,3vw,2.7rem)/1.1 var(--font-editorial,Georgia,serif);margin:0 0 8px}
+.network-detail-lead{color:#58616d;margin:0 0 26px}
+.network-current{font:700 clamp(3.2rem,5vw,4.5rem)/1 var(--font-editorial,Georgia,serif);color:#112740;margin:0}
+.network-current-label{font-size:.84rem;color:#58616d;margin:6px 0 24px}
+.network-breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-block:1px solid #e4dccc;padding:18px 0}
+.network-breakdown strong,.network-facts strong{display:block;color:#112740;font-size:1.35rem;line-height:1.3}
+.network-breakdown span,.network-facts span{font-size:.78rem;color:#58616d}
+.network-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 24px}
+.network-permalink{align-self:flex-start;margin-top:auto;background:#112740;color:#fff;padding:11px 15px;text-decoration:none;font-weight:700;font-size:.85rem}
+.network-permalink:hover{background:#183e65;color:#fff}
+.network-empty{color:#58616d;line-height:1.6;margin:18px 0 26px}
+.network-note{font-size:.82rem;color:#59616b;margin:15px 0 0}
+.network-content .alc-mentorship-section{margin-top:clamp(45px,6vw,80px)}
+@media(max-width:800px){.network-section-heading{align-items:start;flex-direction:column}.network-layout{grid-template-columns:1fr}.network-map-box{max-width:100%}.network-detail{min-height:340px}.network-legend{white-space:normal}}
+@media(max-width:500px){.network-map-box{padding:0}.network-map-credit{position:static;padding:0 10px 10px}.network-detail{padding:22px}.network-breakdown span,.network-facts span{font-size:.73rem}}

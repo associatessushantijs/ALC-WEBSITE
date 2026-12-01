@@ -9,9 +9,9 @@
 - [Access to justice](https://alc-website-gamma.vercel.app/access-to-justice.html): ALC's access-to-justice priorities and pro bono work.
 - [Membership](https://alc-website-gamma.vercel.app/join-alc.html): Who can express interest in joining and how to contact ALC.
 - [Mentorship and opportunities](https://alc-website-gamma.vercel.app/career.html): Guidance on legal practice and education, with verified opportunities when available.
+- [Our network](https://alc-website-gamma.vercel.app/network.html): Interactive map of current members by Indian state and union territory.
 - [Events](https://alc-website-gamma.vercel.app/events.html): ALC's public events calendar.
 - [Constitution Day slide](https://alc-website-gamma.vercel.app/#alc-events-showcase): Commemorative material from ALC and GASA.
-- [Representation audit](https://alc-website-gamma.vercel.app/representation-audit.html): Scope of ALC's institutional representation project.
 - [Newsletter](https://alc-website-gamma.vercel.app/newsletter.html): The ALC Dispatch and its Substack subscription link.
 - [Contact](https://alc-website-gamma.vercel.app/contact.html): ALC's public email and WhatsApp contact details.
 
