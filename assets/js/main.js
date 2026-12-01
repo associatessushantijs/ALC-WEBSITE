@@ -313,4 +313,41 @@
     el.textContent = new Date().getFullYear();
   });
 
+  /* ── First-visit newsletter notice ── */
+  if (!/\/(?:panel|newsletter)\.html$/.test(location.pathname)) {
+    const noticeKey = 'alc-newsletter-notice-dismissed-v1';
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(noticeKey) === '1'; } catch (_) { /* storage may be unavailable */ }
+
+    if (!dismissed) {
+      const notice = document.createElement('aside');
+      notice.className = 'alc-newsletter-notice';
+      notice.setAttribute('role', 'region');
+      notice.setAttribute('aria-labelledby', 'alc-newsletter-notice-title');
+      notice.innerHTML = `
+        <div class="alc-newsletter-notice-copy">
+          <p class="alc-newsletter-notice-kicker">A notice from ALC · The ALC Dispatch</p>
+          <h2 id="alc-newsletter-notice-title">Stay informed with our newsletter</h2>
+          <p>Receive regular updates from the Ambedkarite Lawyers Collective.</p>
+        </div>
+        <form class="alc-newsletter-notice-form" action="https://ambedkaritelawyers.substack.com/subscribe" method="get" target="_blank" rel="noopener noreferrer">
+          <label for="alc-newsletter-notice-email">Your email address</label>
+          <div class="alc-newsletter-notice-fields">
+            <input id="alc-newsletter-notice-email" type="email" name="email" autocomplete="email" placeholder="Enter your email" required>
+            <button class="alc-newsletter-notice-submit" type="submit">Continue on Substack</button>
+          </div>
+          <p>Complete your subscription on Substack.</p>
+        </form>
+        <button class="alc-newsletter-notice-close" type="button" aria-label="Dismiss newsletter notice">Not now <span aria-hidden="true">×</span></button>`;
+
+      const remember = () => {
+        try { localStorage.setItem(noticeKey, '1'); } catch (_) { /* storage may be unavailable */ }
+        notice.remove();
+      };
+      notice.querySelector('.alc-newsletter-notice-close').addEventListener('click', remember);
+      notice.querySelector('form').addEventListener('submit', remember);
+      document.body.appendChild(notice);
+    }
+  }
+
 })();

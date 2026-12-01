@@ -1255,3 +1255,16 @@ Object.assign(window.ALC_I18N_DICT.text, {
   'Members outside India': 'भारत के बाहर सदस्य',
   'Explore a state or UT': 'राज्य या केंद्र शासित प्रदेश देखें'
 });
+
+Object.assign(window.ALC_I18N_DICT.text, {
+  'A notice from ALC · The ALC Dispatch': 'एएलसी सूचना · द एएलसी डिस्पैच',
+  'Stay informed with our newsletter': 'हमारे न्यूज़लेटर से जुड़े रहें',
+  'Receive regular updates from the Ambedkarite Lawyers Collective.': 'अंबेडकरवादी अधिवक्ता समूह से नियमित अपडेट प्राप्त करें।',
+  'Your email address': 'आपका ईमेल पता',
+  'Continue on Substack': 'सबस्टैक पर आगे बढ़ें',
+  'Complete your subscription on Substack.': 'सबस्टैक पर अपनी सदस्यता पूरी करें।',
+  'Not now': 'अभी नहीं'
+});
+Object.assign(window.ALC_I18N_DICT.placeholders, {
+  'Enter your email': 'अपना ईमेल दर्ज करें'
+});
