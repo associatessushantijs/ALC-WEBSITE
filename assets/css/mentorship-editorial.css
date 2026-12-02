@@ -139,6 +139,35 @@ body.alc-mentorship-page main#main-content > section.mentorship-page-hero {
 .mentorship-content .alc-mentorship-card h3 { font-size: clamp(1.25rem, 1.8vw, 1.65rem) !important; }
 .mentorship-content .alc-mentorship-card p { color: #33445a; font-size: .96rem; }
 .mentorship-content .alc-mentorship-card ul li { border-bottom: 1px solid #e6dbc8; }
+.mentorship-content #chamber-mentorship,
+.mentorship-content #first-gen,
+.mentorship-content #higher-ed,
+.mentorship-content #gender { padding-block: clamp(32px, 4vw, 50px); }
+.mentorship-content #chamber-mentorship .alc-mentorship-sec-header,
+.mentorship-content #first-gen .alc-mentorship-sec-header,
+.mentorship-content #higher-ed .alc-mentorship-sec-header,
+.mentorship-content #gender .alc-mentorship-sec-header { margin-bottom: 18px; }
+.mentorship-content #chamber-mentorship .alc-mentorship-sec-title,
+.mentorship-content #first-gen .alc-mentorship-sec-title,
+.mentorship-content #higher-ed .alc-mentorship-sec-title,
+.mentorship-content #gender .alc-mentorship-sec-title { font-size: clamp(1.7rem, 2.7vw, 2.5rem) !important; margin-bottom: 0 !important; }
+.mentorship-content .mentorship-guidance-note { margin: 0 0 22px 71px; color: #33445a; font-size: .95rem; line-height: 1.5; }
+.mentorship-content #chamber-mentorship .alc-mentorship-grid,
+.mentorship-content #first-gen .alc-mentorship-grid,
+.mentorship-content #higher-ed .alc-mentorship-grid,
+.mentorship-content #gender .alc-mentorship-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0; gap: 10px; }
+.mentorship-content #chamber-mentorship .alc-mentorship-card,
+.mentorship-content #first-gen .alc-mentorship-card,
+.mentorship-content #higher-ed .alc-mentorship-card,
+.mentorship-content #gender .alc-mentorship-card { display: flex; align-items: center; min-height: 72px; padding: 16px 18px; border: 1px solid #d9c8aa; }
+.mentorship-content #chamber-mentorship .alc-mentorship-card:nth-child(even),
+.mentorship-content #first-gen .alc-mentorship-card:nth-child(even),
+.mentorship-content #higher-ed .alc-mentorship-card:nth-child(even),
+.mentorship-content #gender .alc-mentorship-card:nth-child(even) { padding-left: 18px; }
+.mentorship-content #chamber-mentorship .alc-mentorship-card h3,
+.mentorship-content #first-gen .alc-mentorship-card h3,
+.mentorship-content #higher-ed .alc-mentorship-card h3,
+.mentorship-content #gender .alc-mentorship-card h3 { font-size: clamp(1.05rem, 1.4vw, 1.25rem) !important; line-height: 1.2; margin: 0 !important; }
 .mentorship-content .alc-mentorship-highlight-box {
   background: #eee5d3 !important;
   border: 0;
@@ -183,6 +212,11 @@ body.alc-mentorship-page main#main-content > section.mentorship-page-hero {
   .mentorship-hero-mark { display: none; }
   .mentorship-content .alc-mentorship-grid { grid-template-columns: 1fr; }
   .mentorship-content .alc-mentorship-card:nth-child(even) { padding-left: 0; border-left: 0; }
+  .mentorship-content #chamber-mentorship .alc-mentorship-grid,
+  .mentorship-content #first-gen .alc-mentorship-grid,
+  .mentorship-content #higher-ed .alc-mentorship-grid,
+  .mentorship-content #gender .alc-mentorship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mentorship-content .mentorship-guidance-note { margin-left: 55px; }
   .mentorship-jump-nav .alc-network-filter-pills { gap: 8px; }
   .mentorship-jump-nav .alc-network-pill,
   .mentorship-jump-nav .alc-network-pill.active,
@@ -192,4 +226,13 @@ body.alc-mentorship-page main#main-content > section.mentorship-page-hero {
   #mentorship-hero-title { font-size: clamp(3rem, 13vw, 4.8rem); }
   .mentorship-content .alc-mentorship-sec-header { grid-template-columns: 30px minmax(0, 1fr); column-gap: 14px; }
   .mentorship-content .alc-mentorship-card { padding-right: 0; }
+  .mentorship-content .mentorship-guidance-note { margin-left: 44px; }
+  .mentorship-content #chamber-mentorship .alc-mentorship-grid,
+  .mentorship-content #first-gen .alc-mentorship-grid,
+  .mentorship-content #higher-ed .alc-mentorship-grid,
+  .mentorship-content #gender .alc-mentorship-grid { grid-template-columns: 1fr; }
+  .mentorship-content #chamber-mentorship .alc-mentorship-card,
+  .mentorship-content #first-gen .alc-mentorship-card,
+  .mentorship-content #higher-ed .alc-mentorship-card,
+  .mentorship-content #gender .alc-mentorship-card { min-height: 56px; }
 }

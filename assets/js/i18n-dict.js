@@ -328,6 +328,8 @@ Object.assign(window.ALC_I18N_DICT.text, {
   'How ALC Mentorship Operates': 'एएलसी मेंटरशिप कैसे कार्य करती है',
   'Mentees are paired with experienced practitioners across Supreme Court, High Court, and District Court bars based on practice interest, regional jurisdiction, and language preference. Mentors provide hands-on review of pleadings, courtroom observation guidance, and strategic career navigation.': 'मेंटीज़ (प्रशिक्षुओं) को उनकी अभ्यास रुचि, क्षेत्रीय अधिकार क्षेत्र और भाषा प्राथमिकता के आधार पर सर्वोच्च न्यायालय, उच्च न्यायालय और जिला न्यायालय बार के अनुभवी अधिवक्ताओं के साथ जोड़ा जाता है। मेंटर अभिवचनों (प्लीडिंग्स) की व्यावहारिक समीक्षा, न्यायालय अवलोकन मार्गदर्शन और रणनीतिक व्यावसायिक दिशा प्रदान करते हैं।',
   'Core Litigation & Mentorship Domains': 'प्रमुख मुकदमेबाज़ी एवं मेंटरशिप क्षेत्र',
+  'Areas of guidance': 'मार्गदर्शन के क्षेत्र',
+  'Ask about chambers, court work or drafting. Individual guidance depends on ALC’s capacity.': 'चैंबर, न्यायालय के काम या ड्राफ्टिंग के बारे में पूछें। व्यक्तिगत मार्गदर्शन एएलसी की उपलब्ध क्षमता पर निर्भर करता है।',
   'Constitutional Litigation': 'संवैधानिक मुकदमेबाज़ी',
   'Drafting writ petitions under Articles 32 and 226, public interest litigation (PIL), fundamental rights challenges, and affirmative action jurisprudence.': 'अनुच्छेद 32 और 226 के अंतर्गत रिट याचिकाएँ तैयार करना, जनहित याचिका (PIL), मौलिक अधिकार चुनौतियाँ और सकारात्मक कार्रवाई न्यायशास्त्र।',
   'Writ Jurisdiction & Interim Relief': 'रिट अधिकारिता एवं अंतरिम राहत',
