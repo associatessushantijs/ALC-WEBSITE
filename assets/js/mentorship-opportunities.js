@@ -22,41 +22,52 @@
       });
       current.sort((a, b) => (a.deadline || '9999-12-31').localeCompare(b.deadline || '9999-12-31'));
       for (const item of current) {
-        const article = document.createElement('article');
-        article.className = 'alc-opportunity-card';
+        const article = document.createElement('details');
+        article.className = 'alc-opportunity-card alc-opportunity-accordion';
+        const heading = document.createElement('summary');
+        heading.className = 'alc-opportunity-summary';
         const category = document.createElement('span');
         category.className = 'alc-opportunity-category';
         category.textContent = item.category || 'Opportunity';
-        const title = document.createElement('h3');
+        const title = document.createElement('span');
+        title.className = 'alc-opportunity-title';
         title.textContent = item.title;
-        const organizer = document.createElement('p');
+        const organizer = document.createElement('span');
+        organizer.className = 'alc-opportunity-organizer';
         organizer.textContent = item.organizer;
-        article.append(category, title, organizer);
+        const indicator = document.createElement('span');
+        indicator.className = 'alc-opportunity-indicator';
+        indicator.setAttribute('aria-hidden', 'true');
+        indicator.textContent = '+';
+        heading.append(category, title, organizer, indicator);
+        const details = document.createElement('div');
+        details.className = 'alc-opportunity-details';
+        article.append(heading, details);
         if (item.image) {
           const image = document.createElement('img');
           image.className = 'alc-opportunity-image'; image.src = item.image;
           image.alt = `${item.title} opportunity image`; image.loading = 'lazy';
-          article.append(image);
+          details.append(image);
         }
         if (item.body || item.summary) {
           const content = document.createElement('div');
           content.className = 'alc-opportunity-content formatted-content';
           if (item.body) content.innerHTML = markdown.render(item.body);
           else content.textContent = item.summary;
-          article.append(content);
+          details.append(content);
         }
         if (item.deadline) {
           const deadline = document.createElement('p');
           deadline.className = 'alc-opportunity-deadline';
           deadline.textContent = `Apply by ${new Date(item.deadline + 'T12:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
-          article.append(deadline);
+          details.append(deadline);
         }
         const link = document.createElement('a');
         link.href = item.url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.textContent = 'View official details ↗';
-        article.append(link);
+        details.append(link);
         list.append(article);
       }
       empty.hidden = current.length > 0;

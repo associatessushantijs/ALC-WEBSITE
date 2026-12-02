@@ -103,6 +103,18 @@ body.alc-mentorship-page main#main-content > section.mentorship-page-hero {
   box-shadow: none;
   padding: clamp(22px, 3vw, 34px);
 }
+.mentorship-content .alc-opportunities-grid { gap: 0; border-top: 1px solid #d9c8aa; }
+.mentorship-content .alc-opportunity-accordion,
+.mentorship-content .alc-opportunity-accordion:hover { border: 0; border-bottom: 1px solid #d9c8aa; padding: 0; }
+.mentorship-content .alc-opportunity-summary { display: grid; grid-template-columns: minmax(110px, .65fr) minmax(0, 2fr) minmax(130px, 1fr) 22px; align-items: center; gap: 16px; min-height: 66px; padding: 12px 4px; cursor: pointer; list-style: none; }
+.mentorship-content .alc-opportunity-summary::-webkit-details-marker { display: none; }
+.mentorship-content .alc-opportunity-summary:focus-visible { outline: 2px solid var(--editorial-navy); outline-offset: -2px; }
+.mentorship-content .alc-opportunity-summary:hover .alc-opportunity-title { text-decoration: underline; text-underline-offset: 3px; }
+.mentorship-content .alc-opportunity-title { color: var(--editorial-ink); font: 700 1.15rem/1.25 var(--font-editorial); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mentorship-content .alc-opportunity-organizer { color: #33445a; font-size: .9rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mentorship-content .alc-opportunity-indicator { color: var(--editorial-navy); font: 400 1.5rem/1 var(--font-ui); text-align: right; }
+.mentorship-content .alc-opportunity-accordion[open] .alc-opportunity-indicator { transform: rotate(45deg); }
+.mentorship-content .alc-opportunity-details { border-top: 1px solid #e6dbc8; padding: 20px 4px 24px; }
 .mentorship-jump-nav {
   margin: 0 !important;
   padding: 20px 0;
@@ -221,6 +233,13 @@ body.alc-mentorship-page main#main-content > section.mentorship-page-hero {
   .mentorship-jump-nav .alc-network-pill,
   .mentorship-jump-nav .alc-network-pill.active,
   .mentorship-jump-nav .alc-network-pill:hover { border: 1px solid #d9c8aa !important; padding: 7px 10px !important; }
+  .mentorship-content .alc-opportunity-summary { grid-template-columns: minmax(0, 1fr) 22px; gap: 5px 12px; padding-block: 14px; }
+  .mentorship-content .alc-opportunity-category,
+  .mentorship-content .alc-opportunity-organizer { grid-column: 1; }
+  .mentorship-content .alc-opportunity-title { grid-column: 1; grid-row: 2; }
+  .mentorship-content .alc-opportunity-title,
+  .mentorship-content .alc-opportunity-organizer { white-space: normal; }
+  .mentorship-content .alc-opportunity-indicator { grid-column: 2; grid-row: 1 / span 3; }
 }
 @media (max-width: 480px) {
   #mentorship-hero-title { font-size: clamp(3rem, 13vw, 4.8rem); }
