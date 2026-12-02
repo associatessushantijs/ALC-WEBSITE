@@ -117,6 +117,9 @@
     }
 
     select.addEventListener('change', () => choose(select.value, true));
+    window.addEventListener('alc:langchange', () => {
+      choose(selected, false);
+    });
     window.addEventListener('hashchange', () => {
       const requested = [...names, 'Outside India'].find(name => location.hash === `#state-${slug(name)}`);
       if (requested !== selected) choose(requested || '');
