@@ -141,7 +141,7 @@
     'Subscribe directly to ALC newsletter & updates:': 'एएलसी न्यूज़लेटर और अपडेट सीधे प्राप्त करने के लिए सब्सक्राइब करें:',
     'Subscribe': 'सब्सक्राइब करें',
     'Free on Substack • No spam • One-click unsubscribe anytime': 'सबस्टैक पर नि:शुल्क • कोई स्पैम नहीं • कभी भी एक क्लिक में अनसब्सक्राइब करें',
-    'A platform for all who stand against discrimination and for justice for those left behind.': 'भेदभाव के विरुद्ध और पीछे छूट गए लोगों के लिए न्याय के पक्ष में खड़े सभी लोगों का मंच।',
+    'Together against discrimination, for justice for all.': 'भेदभाव के विरुद्ध, सबके लिए न्याय के साथ।',
 
     // ── About Page ──
     'Constitutional Vision • Collective Strength': 'संवैधानिक दृष्टिकोण • सामूहिक शक्ति',
