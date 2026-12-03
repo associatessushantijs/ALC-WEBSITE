@@ -1346,7 +1346,9 @@
     "Petitions and legal research.": "याचिकाएँ और विधिक शोध।",
     "Filing, listing and court procedure.": "दाखिला, सूचीकरण और न्यायालयी प्रक्रिया।",
     "Court research and clerkship preparation.": "न्यायालयी शोध और क्लर्कशिप की तैयारी।",
-    "Opportunity": "अवसर"
+    "Opportunity": "अवसर",
+    "Total Visitors": "कुल आगंतुक",
+    "Live Count": "लाइव गणना"
   },
   "dynamic": {
     "noMatches": "\"{0}\" के लिए कोई परिणाम नहीं मिला",

@@ -1073,6 +1073,20 @@ app.use((req, res, next) => {
   next();
 });
 
+// Local fallback visitor counter when running local Express dev server
+let localTotalVisitors = 0;
+app.post('/api/cms/presence', (req, res) => {
+  const rawCookie = req.get('cookie') || '';
+  const visitorMatch = rawCookie.match(/(?:^|; *)alc_visitor=([a-zA-Z0-9-]+)(?:;|$)/);
+  if (!visitorMatch) {
+    localTotalVisitors += 1;
+    res.cookie('alc_visitor', 'local-' + Date.now(), { httpOnly: true, sameSite: 'strict', path: '/api/cms/presence', maxAge: 24 * 60 * 60 * 1000 });
+  } else if (localTotalVisitors === 0) {
+    localTotalVisitors = 1;
+  }
+  res.json({ total: localTotalVisitors, online: 1 });
+});
+
 // Serve public static assets and pages
 app.use(express.static(ROOT_DIR));
 

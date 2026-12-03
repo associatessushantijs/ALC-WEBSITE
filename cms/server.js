@@ -41,6 +41,8 @@ async function ensureSchema() {
     schemaPromise = (async () => {
       const db = database();
       await db.query(`CREATE TABLE IF NOT EXISTS live_visitors (id UUID PRIMARY KEY, seen_at TIMESTAMPTZ NOT NULL)`);
+      await db.query(`CREATE TABLE IF NOT EXISTS site_stats (key TEXT PRIMARY KEY, value BIGINT NOT NULL DEFAULT 0)`);
+      await db.query(`INSERT INTO site_stats (key, value) VALUES ('total_visitors', 0) ON CONFLICT (key) DO NOTHING`);
       await db.query(`CREATE TABLE IF NOT EXISTS cms_users (
         id UUID PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
         password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('owner','editor')),
@@ -166,15 +168,27 @@ app.use(express.json({ limit: '256kb' }));
 app.post('/api/cms/presence', sameOrigin, async (req, res, next) => {
   try {
     await ensureSchema();
-    const cookie = (req.get('cookie') || '').match(/(?:^|; *)alc_live=([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})(?:;|$)/);
-    const id = cookie ? cookie[1] : crypto.randomUUID();
+    const rawCookie = req.get('cookie') || '';
+    const liveMatch = rawCookie.match(/(?:^|; *)alc_live=([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})(?:;|$)/);
+    const visitorMatch = rawCookie.match(/(?:^|; *)alc_visitor=([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})(?:;|$)/);
+    const liveId = liveMatch ? liveMatch[1] : crypto.randomUUID();
+    const isNewVisitor = !visitorMatch;
+    const visitorId = visitorMatch ? visitorMatch[1] : crypto.randomUUID();
+    const isSecure = Boolean(req.secure || req.get('x-forwarded-proto') === 'https');
     const db = database();
-    await db.query('INSERT INTO live_visitors VALUES ($1, now()) ON CONFLICT (id) DO UPDATE SET seen_at = now()', [id]);
-    const { rows } = await db.query(`WITH expired AS (
+    await db.query('INSERT INTO live_visitors VALUES ($1, now()) ON CONFLICT (id) DO UPDATE SET seen_at = now()', [liveId]);
+    const { rows: liveRows } = await db.query(`WITH expired AS (
       DELETE FROM live_visitors WHERE seen_at < now() - interval '90 seconds'
     ) SELECT count(*)::integer AS online FROM live_visitors WHERE seen_at >= now() - interval '90 seconds'`);
-    res.cookie('alc_live', id, { httpOnly: true, secure: true, sameSite: 'strict', path: '/api/cms/presence', maxAge: 90000 });
-    res.json(rows[0]);
+    const totalRes = isNewVisitor
+      ? await db.query(`INSERT INTO site_stats (key, value) VALUES ('total_visitors', 1)
+          ON CONFLICT (key) DO UPDATE SET value = site_stats.value + 1
+          RETURNING value::bigint AS total`)
+      : await db.query(`SELECT value::bigint AS total FROM site_stats WHERE key = 'total_visitors'`);
+    const total = Number(totalRes.rows[0]?.total || 0);
+    res.cookie('alc_live', liveId, { httpOnly: true, secure: isSecure, sameSite: 'strict', path: '/api/cms/presence', maxAge: 90000 });
+    res.cookie('alc_visitor', visitorId, { httpOnly: true, secure: isSecure, sameSite: 'strict', path: '/api/cms/presence', maxAge: 24 * 60 * 60 * 1000 });
+    res.json({ total, online: liveRows[0]?.online || 0 });
   } catch (error) { next(error); }
 });
 

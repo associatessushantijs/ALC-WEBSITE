@@ -1,6 +1,96 @@
-.live-visitors {
-  margin: 14px auto 0;
-  text-align: center;
-  font-size: .82rem;
+.alc-visitor-counter-wrap {
+  margin: 18px auto 0;
+  display: flex;
+  justify-content: center;
+}
+
+.alc-visitor-card {
+  display: inline-flex;
+  align-items: stretch;
+  background: linear-gradient(135deg, rgba(10, 25, 49, 0.96) 0%, rgba(17, 39, 64, 0.96) 100%);
+  border: 1px solid rgba(196, 158, 72, 0.58);
+  box-shadow: 0 8px 24px rgba(10, 25, 49, 0.14);
+  color: #ffffff;
+}
+
+.alc-visitor-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  border-right: 1px solid rgba(196, 158, 72, 0.42);
+  color: #c8a24b;
+  flex-shrink: 0;
+}
+
+[dir="rtl"] .alc-visitor-icon {
+  border-right: 0;
+  border-left: 1px solid rgba(196, 158, 72, 0.42);
+}
+
+.alc-visitor-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 13px 26px 13px 20px;
+  text-align: left;
+  min-width: 175px;
+}
+
+[dir="rtl"] .alc-visitor-meta {
+  text-align: right;
+  padding: 13px 20px 13px 26px;
+}
+
+.alc-visitor-label {
+  font-family: var(--font-ui, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c8a24b;
+  line-height: 1.25;
+}
+
+.alc-visitor-value {
+  font-family: var(--font-editorial, 'Source Serif 4', Georgia, serif) !important;
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff !important;
   font-variant-numeric: tabular-nums;
+  margin: 4px 0 6px;
+  direction: ltr;
+}
+
+.alc-visitor-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-ui, 'Inter', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a98b47;
+  line-height: 1.25;
+}
+
+.alc-visitor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #36a372;
+  box-shadow: 0 0 6px rgba(54, 163, 114, 0.65);
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .alc-visitor-icon {
+    padding: 14px 15px;
+  }
+  .alc-visitor-meta {
+    padding: 12px 18px 12px 15px;
+    min-width: 150px;
+  }
 }

@@ -1,5 +1,5 @@
 (() => {
-  const count = document.querySelector('[data-live-visitors]');
+  const count = document.querySelector('[data-total-visitors]');
   if (!count) return;
   let pending = false;
 
@@ -11,8 +11,9 @@
         method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(12000)
       });
       if (!response.ok) throw new Error();
-      const { online } = await response.json();
-      count.textContent = Number.isSafeInteger(online) ? online.toLocaleString() : '—';
+      const data = await response.json();
+      const total = Number.isSafeInteger(data.total) ? data.total : data.online;
+      count.textContent = Number.isSafeInteger(total) ? total.toLocaleString('en-US') : '—';
     } catch {
       count.textContent = '—';
     } finally {
