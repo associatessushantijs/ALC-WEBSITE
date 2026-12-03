@@ -319,7 +319,21 @@
     let dismissed = false;
     try { dismissed = localStorage.getItem(noticeKey) === '1'; } catch (_) { /* storage may be unavailable */ }
 
-    if (!dismissed) {
+    if (!dismissed && document.body.classList.contains('home-community')) {
+      const strip = document.createElement('aside');
+      strip.className = 'home-dispatch-notice';
+      strip.innerHTML = '<span>The ALC Dispatch</span><a href="#dispatch">Subscribe to our newsletter ↗</a><button type="button" aria-label="Dismiss newsletter notice">×</button>';
+      const dismiss = () => {
+        try { localStorage.setItem(noticeKey, '1'); } catch (_) {}
+        strip.remove();
+      };
+      strip.querySelector('button').addEventListener('click', dismiss);
+      strip.querySelector('a').addEventListener('click', () => {
+        dismiss();
+        document.getElementById('alc-substack-email').focus();
+      });
+      document.querySelector('.editorial-header').before(strip);
+    } else if (!dismissed) {
       const notice = document.createElement('aside');
       notice.className = 'alc-newsletter-notice';
       notice.setAttribute('role', 'region');
