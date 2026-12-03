@@ -1,58 +1,293 @@
-/* The homepage palette. Sizing and typography come from the shared editorial styles. */
+/* Ambedkarite Blue (#082c65) & Pure White (#ffffff) Homepage Theme */
 body.alc-editorial-home {
   --editorial-navy: #082c65;
-  --editorial-cream: #faf5e9;
-  --editorial-ink: #102d54;
-  --editorial-gold: #869ab6;
-  --alc-ink: #102d54;
-  --alc-green: #23558b;
+  --editorial-cream: #ffffff;
+  --editorial-ink: #ffffff;
+  --editorial-gold: rgba(255, 255, 255, 0.32);
+  --alc-ink: #ffffff;
+  --alc-muted: #dbeafe;
+  --alc-line: rgba(255, 255, 255, 0.25);
+  --alc-green: #86efac;
+  background-color: #082c65 !important;
+  color: #ffffff !important;
 }
 
+body.alc-editorial-home main#main-content {
+  background-color: #082c65 !important;
+  color: #ffffff !important;
+}
+
+/* Header & Navigation */
 .alc-header.editorial-header,
 .editorial-nav {
-  background-color: var(--editorial-navy) !important;
-  border-color: #526b91 !important;
+  background-color: #082c65 !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
 }
 
 .editorial-header {
-  --editorial-ink: var(--editorial-cream);
-  --editorial-gold: #7589a8;
+  --editorial-ink: #ffffff;
+  --editorial-gold: rgba(255, 255, 255, 0.32);
 }
 
-.editorial-header .alc-burger span { background-color: var(--editorial-cream); }
+body.alc-editorial-home .alc-header.editorial-header a:not(.editorial-button):not(.alc-btn):not(.alc-btn-primary),
+body.alc-editorial-home .editorial-header .editorial-brand,
+body.alc-editorial-home .editorial-header .editorial-utilities a,
+body.alc-editorial-home .editorial-header .editorial-nav > a,
+body.alc-editorial-home .editorial-header .editorial-mobile-contact {
+  color: #ffffff !important;
+}
+
+.editorial-header .alc-burger span {
+  background-color: #ffffff !important;
+}
+
 .editorial-header .alc-burger:hover,
 .editorial-header .alc-burger:focus-visible,
-.editorial-nav > a:hover { background-color: #24477b; }
+.editorial-header .editorial-nav > a:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
 
+body.alc-editorial-home .alc-header.editorial-header a.editorial-button,
 .editorial-header a.editorial-button {
-  color: var(--editorial-navy) !important;
-  background-color: var(--editorial-cream) !important;
-  border-color: var(--editorial-cream) !important;
+  color: #082c65 !important;
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-header.editorial-header a.editorial-button:hover,
+.editorial-header a.editorial-button:hover {
+  background-color: #e6effc !important;
+  color: #06204b !important;
 }
 
 .editorial-header .alc-lang-switch {
-  color: var(--editorial-navy);
-  background-color: var(--editorial-cream);
+  color: #082c65 !important;
+  background-color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
 }
-.editorial-header .alc-lang-switch:focus-visible { outline-color: var(--editorial-cream); }
 
+.editorial-header .alc-lang-globe,
+.editorial-header .alc-lang-current,
+.editorial-header .alc-lang-caret {
+  color: #082c65 !important;
+}
+
+.editorial-header .alc-lang-badge {
+  background: rgba(8, 44, 101, 0.1) !important;
+  color: #082c65 !important;
+}
+
+.editorial-header .alc-lang-switch:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Hero Banner */
 .editorial-hero {
-  background: linear-gradient(100deg, var(--editorial-navy) 60%, #193c70);
-  border-bottom-color: #526b91;
+  background: linear-gradient(105deg, #06204b 0%, #0a367d 62%, #134ca6 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important;
 }
-.editorial-hero .editorial-button-light { color: var(--editorial-navy) !important; }
 
-.alc-fullwidth-newsletter-section::before,
-.alc-newsletter-notice { background-color: var(--editorial-navy); }
-.alc-newsletter-notice { border-top-color: #95abcd; }
-.alc-newsletter-notice-kicker { color: #cddcf3; }
-.alc-substack-pill {
-  background-color: #edf2f8;
-  color: var(--editorial-navy);
-  border-color: #becde0;
+.editorial-hero h1,
+.editorial-hero .editorial-hero-lead,
+.editorial-hero .editorial-hero-link {
+  color: #ffffff !important;
 }
-.alc-newsletter-links a:hover { color: var(--editorial-navy); }
-.alc-substack-input:focus {
-  border-color: var(--editorial-navy);
-  box-shadow: 0 0 0 3px rgba(8, 44, 101, .15);
+
+.editorial-hero .editorial-button-light {
+  background: #ffffff !important;
+  color: #082c65 !important;
+  border-color: #ffffff !important;
+}
+
+.editorial-hero .editorial-button-light:hover {
+  background: #e6effc !important;
+  color: #06204b !important;
+}
+
+/* Our Work Section (Blue background + White text) */
+body.alc-editorial-home #work-heading.editorial-section-title,
+body.alc-editorial-home .editorial-our-work h2 {
+  color: #ffffff !important;
+}
+
+body.alc-editorial-home #work-heading.editorial-section-title::after {
+  background: rgba(255, 255, 255, 0.35) !important;
+}
+
+body.alc-editorial-home .editorial-our-work a {
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.26) !important;
+  padding-inline: 8px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.alc-editorial-home .editorial-our-work a:hover,
+body.alc-editorial-home .editorial-our-work a:focus-visible {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.65) !important;
+  color: #ffffff !important;
+}
+
+body.alc-editorial-home .editorial-our-work a span {
+  color: #dbeafe !important;
+}
+
+/* The ALC Dispatch Newsletter Card (Blue background + White text) */
+body.alc-editorial-home .alc-fullwidth-newsletter-section {
+  background: #0d3b85 !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 12px 32px rgba(3, 15, 36, 0.35) !important;
+  color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-fullwidth-newsletter-section::before {
+  background: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-substack-pill {
+  background-color: #ffffff !important;
+  color: #082c65 !important;
+  border-color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-newsletter-badge-row span:not(.alc-substack-pill) {
+  color: #dbeafe !important;
+}
+
+body.alc-editorial-home .alc-newsletter-info h3,
+body.alc-editorial-home #dispatch-heading {
+  color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-newsletter-links a,
+body.alc-editorial-home .alc-newsletter-links span {
+  color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-newsletter-links a:hover {
+  color: #bfdbfe !important;
+}
+
+body.alc-editorial-home .alc-substack-form-box {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+}
+
+body.alc-editorial-home .alc-substack-form-label {
+  color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-substack-input {
+  background: #ffffff !important;
+  color: #082c65 !important;
+  border-color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-substack-input::placeholder {
+  color: #475569 !important;
+}
+
+body.alc-editorial-home .alc-substack-input:focus {
+  border-color: #93c5fd !important;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.35) !important;
+}
+
+body.alc-editorial-home .alc-substack-btn,
+body.alc-editorial-home button.alc-substack-btn[type="submit"] {
+  background: #ffffff !important;
+  color: #082c65 !important;
+  border: 1px solid #ffffff !important;
+}
+
+body.alc-editorial-home .alc-substack-btn:hover,
+body.alc-editorial-home button.alc-substack-btn[type="submit"]:hover {
+  background: #e6effc !important;
+  color: #06204b !important;
+  border-color: #e6effc !important;
+  box-shadow: 0 4px 12px rgba(4, 17, 41, 0.3) !important;
+}
+
+body.alc-editorial-home .alc-substack-trust {
+  color: #dbeafe !important;
+}
+
+body.alc-editorial-home #alc-substack-msg {
+  color: #bbf7d0 !important;
+}
+
+/* Mission Quote Banner */
+body.alc-editorial-home .alc-mission-quote-band {
+  background: #0d3b85 !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-mission-quote-band p {
+  color: #ffffff !important;
+}
+
+/* Footer (Ambedkar Blue & White) */
+body.alc-editorial-home .alc-footer {
+  background: #06204b !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-footer strong,
+body.alc-editorial-home .alc-footer a {
+  color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-footer a[href*="wa.me"] {
+  color: #86efac !important;
+}
+
+body.alc-editorial-home .alc-footer-search-section {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+
+body.alc-editorial-home .alc-footer-search-label strong {
+  color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-footer-search-label span {
+  color: #dbeafe !important;
+}
+
+body.alc-editorial-home .alc-footer-search-input-wrap {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-footer-search-input-wrap svg {
+  color: #082c65 !important;
+}
+
+body.alc-editorial-home .alc-footer-search-input {
+  color: #082c65 !important;
+}
+
+body.alc-editorial-home .alc-footer-search-btn {
+  background: #0d3b85 !important;
+  color: #ffffff !important;
+}
+
+body.alc-editorial-home .alc-footer-search-btn:hover {
+  background: #1450ad !important;
+}
+
+body.alc-editorial-home .alc-legal-bar {
+  border-top-color: rgba(255, 255, 255, 0.2) !important;
+  color: #dbeafe !important;
+}
+
+/* First-visit Newsletter Notice */
+.alc-newsletter-notice {
+  background-color: #082c65 !important;
+  border-top-color: #93c5fd !important;
+}
+
+.alc-newsletter-notice-kicker {
+  color: #dbeafe !important;
 }

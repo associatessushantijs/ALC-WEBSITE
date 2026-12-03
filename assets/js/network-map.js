@@ -49,7 +49,8 @@
       link.setAttribute('aria-label', `${name}: ${record ? `${record.current} current members` : 'membership figures not supplied'}`);
       shape.setAttribute('d', path(feature));
       shape.setAttribute('class', 'network-map-region');
-      shape.setAttribute('fill', record ? `rgb(${Math.round(239-165*Math.sqrt(record.current/154))},${Math.round(225-141*Math.sqrt(record.current/154))},${Math.round(203-148*Math.sqrt(record.current/154))})` : '#d9dde0');
+      const t = record ? Math.min(1, Math.sqrt(record.current / 154)) : 0;
+      shape.setAttribute('fill', record ? `rgb(${Math.round(191 - 183 * t)},${Math.round(219 - 175 * t)},${Math.round(254 - 153 * t)})` : '#d9dde0');
       link.append(shape);
       link.addEventListener('click', event => {
         event.preventDefault();

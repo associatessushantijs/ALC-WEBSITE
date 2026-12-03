@@ -1378,14 +1378,14 @@ select.form-control { appearance: none; cursor: pointer; }
   max-width: 1160px;
   margin-inline: auto;
   padding: clamp(18px, 2.2vw, 28px);
-  color: #f8f3e8;
-  background: #112740;
-  border-top: 4px solid #c59145;
-  box-shadow: 0 16px 48px rgba(8, 19, 33, .32);
+  color: #ffffff;
+  background: #082c65;
+  border-top: 4px solid #3b82f6;
+  box-shadow: 0 16px 48px rgba(8, 44, 101, .32);
 }
 .alc-newsletter-notice-kicker {
   margin: 0 0 8px;
-  color: #e8b76e;
+  color: #bfdbfe;
   font-size: .78rem;
   font-weight: 700;
   letter-spacing: .1em;
@@ -1423,9 +1423,9 @@ select.form-control { appearance: none; cursor: pointer; }
 }
 .alc-newsletter-notice .alc-newsletter-notice-fields button.alc-newsletter-notice-submit[type="submit"] {
   padding: 11px 14px;
-  color: #112740 !important;
-  background: #f8f3e8 !important;
-  border: 1px solid #f8f3e8 !important;
+  color: #082c65 !important;
+  background: #ffffff !important;
+  border: 1px solid #ffffff !important;
   border-radius: 0;
   font-family: inherit;
   font-size: .85rem;
@@ -1434,7 +1434,7 @@ select.form-control { appearance: none; cursor: pointer; }
   white-space: nowrap;
   cursor: pointer;
 }
-.alc-newsletter-notice .alc-newsletter-notice-fields button.alc-newsletter-notice-submit[type="submit"]:hover { background: #ead9b6 !important; }
+.alc-newsletter-notice .alc-newsletter-notice-fields button.alc-newsletter-notice-submit[type="submit"]:hover { background: #dbeafe !important; }
 .alc-newsletter-notice-form > p { margin-top: 7px; font-size: .76rem; }
 .alc-newsletter-notice-close {
   align-self: start;

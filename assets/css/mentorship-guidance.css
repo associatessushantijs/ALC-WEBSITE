@@ -5,12 +5,12 @@
 }
 .alc-opportunity-card {
   background: #fff;
-  border: 1px solid var(--editorial-rule, #dcd4c3);
-  border-top: 3px solid var(--editorial-gold, #9b6c28);
+  border: 1px solid var(--editorial-rule, #d6e3f5);
+  border-top: 3px solid var(--editorial-gold, #1b56b3);
   padding: 22px;
 }
 .alc-opportunity-category {
-  color: var(--editorial-gold, #9b6c28);
+  color: var(--editorial-gold, #1b56b3);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -40,10 +40,10 @@
 .alc-opportunity-content h4 { font-size:1.18rem; }.alc-opportunity-content h5 { font-size:1rem; }
 .alc-opportunity-content p,.alc-opportunity-content ul,.alc-opportunity-content ol,.alc-opportunity-content blockquote { margin:0 0 .8rem; }
 .alc-opportunity-content ul,.alc-opportunity-content ol { padding-left:1.4rem; }
-.alc-opportunity-content blockquote { border-left:3px solid var(--editorial-gold, #9b6c28); padding-left:1rem; font-style:italic; }
+.alc-opportunity-content blockquote { border-left:3px solid var(--editorial-gold, #1b56b3); padding-left:1rem; font-style:italic; }
 .alc-opportunities-empty {
-  background: var(--editorial-cream, #f8f3e8);
-  border: 1px solid var(--editorial-rule, #dcd4c3);
+  background: var(--editorial-cream, #f3f7fd);
+  border: 1px solid var(--editorial-rule, #d6e3f5);
   color: var(--editorial-muted, #475569);
   margin: 0;
   padding: 28px;

@@ -2399,36 +2399,35 @@ html, body {
 }
 
 /* ============================================================
-   HOMEPAGE EDITORIAL THEME SYNCHRONIZATION FOR ALL PAGES
-   Harmonizes the entire website with the prestigious editorial theme
-   of index.html: Cream (#f8f3e8), Deep Navy (#112740),
-   Editorial Gold (#9b6c28), Deep Ink (#1d1a17), and Source Serif 4.
+   AMBEDKARITE BLUE & WHITE THEME SYNCHRONIZATION FOR ALL PAGES
+   Harmonizes the entire website with Ambedkarite Blue (#082c65 / #1b56b3),
+   Pure White (#ffffff), Ice Blue Tint (#f3f7fd), and Source Serif 4.
    ============================================================ */
 
 :root {
-  --editorial-navy: #112740;
-  --editorial-cream: #f8f3e8;
-  --editorial-ink: #1d1a17;
-  --editorial-gold: #9b6c28;
-  --editorial-gold-light: #e4d8c5;
-  --color-navy: #112740;
-  --color-cream: #f8f3e8;
-  --color-ink: #1d1a17;
-  --color-gold: #9b6c28;
-  --color-bg: #f8f3e8;
-  --alc-ink: #1d1a17;
-  --alc-tint: #f8f3e8;
-  --alc-line: #dfd5c4;
-  --alc-gold: #9b6c28;
-  --alc-blue: #112740;
+  --editorial-navy: #082c65;
+  --editorial-cream: #ffffff;
+  --editorial-ink: #082c65;
+  --editorial-gold: #1b56b3;
+  --editorial-gold-light: #dbeafe;
+  --color-navy: #082c65;
+  --color-cream: #ffffff;
+  --color-ink: #082c65;
+  --color-gold: #1b56b3;
+  --color-bg: #ffffff;
+  --alc-ink: #082c65;
+  --alc-tint: #f3f7fd;
+  --alc-line: #c5d6ef;
+  --alc-gold: #1b56b3;
+  --alc-blue: #082c65;
   --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-editorial: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 }
 
 /* 1. Global Page Background & Body */
 body {
-  background-color: var(--editorial-cream, #f8f3e8) !important;
-  color: var(--editorial-ink, #1d1a17) !important;
+  background-color: #ffffff !important;
+  color: #0a2552 !important;
 }
 
 /* 2. Global Typography: Force Source Serif 4 for All Headings */
@@ -2438,11 +2437,11 @@ h1, h2, h3, h4, h5, h6,
 .tier-card h3, .callout h3, .legal-aid-entry h3,
 .page-hero h1, .page-hero h2, .audit-hero h1, .audit-hero h2 {
   font-family: var(--font-editorial, "Source Serif 4", Georgia, "Times New Roman", serif) !important;
-  color: var(--editorial-ink, #1d1a17) !important;
+  color: var(--editorial-ink, #082c65) !important;
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
-/* Explicit Hero Exemption: Interactive Editorial Hero Text Must Be Cream */
+/* Explicit Hero Exemption: Interactive Editorial Hero Text Must Be White */
 .editorial-hero h1,
 .editorial-hero #home-title,
 #home-title,
@@ -2450,41 +2449,41 @@ h1, h2, h3, h4, h5, h6,
 .alc-network-hero #network-hero-title,
 .alc-network-cta h3,
 .alc-network-cta #cta-network-heading {
-  color: var(--editorial-cream, #f8f3e8) !important;
+  color: #ffffff !important;
 }
 .editorial-hero-lead,
 .alc-network-cta p {
-  color: var(--editorial-cream, #f8f3e8) !important;
+  color: #ffffff !important;
 }
 
-/* 3. Header & Navigation (Editorial Cream with Gold Dividers) */
+/* 3. Header & Navigation (Crisp White with Ambedkar Blue Dividers) */
 .alc-header {
-  background-color: var(--editorial-cream, #f8f3e8) !important;
-  border-bottom: 1px solid var(--editorial-gold, #9b6c28) !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #c5d6ef !important;
 }
 .alc-header a:not(.editorial-button):not(.alc-btn):not(.alc-btn-primary), .alc-nav a:not(.editorial-button):not(.alc-btn):not(.alc-btn-primary) {
-  color: var(--editorial-ink, #1d1a17) !important;
+  color: #082c65 !important;
 }
 .alc-header a.editorial-button, .alc-header a.alc-btn-primary, .alc-nav a.editorial-button, .alc-nav a.alc-btn-primary {
-  color: var(--editorial-cream, #f8f3e8) !important;
+  color: #ffffff !important;
 }
 .alc-topbar {
-  background: var(--editorial-navy, #112740) !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
+  background: var(--editorial-navy, #082c65) !important;
+  color: #ffffff !important;
 }
 
-/* 4. Page Heroes Across All Pages (Prestigious Editorial Navy with Gold Borders) */
+/* 4. Page Heroes Across All Pages (Ambedkarite Blue with White/Ice-Blue Accents) */
 .page-hero, .audit-hero, .alc-network-hero, header.hero, section.hero:not(.editorial-hero) {
-  background: var(--editorial-navy, #112740) !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
+  background: linear-gradient(105deg, #06204b 0%, #082c65 65%, #11479e 100%) !important;
+  color: #ffffff !important;
   padding: clamp(40px, 5.5vw, 64px) 0 38px !important;
-  border-bottom: 2px solid var(--editorial-gold, #9b6c28) !important;
+  border-bottom: 2px solid #93c5fd !important;
   position: relative !important;
   overflow: visible !important;
 }
 .page-hero::after, .page-hero::before,
 .audit-hero::after, .audit-hero::before {
-  display: none !important; /* Removes dated curved ellipse / dark overlays */
+  display: none !important;
 }
 .page-hero .container, .audit-hero .container {
   position: relative;
@@ -2503,7 +2502,7 @@ h1, h2, h3, h4, h5, h6,
   font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
   font-size: clamp(1.05rem, 1.8vw, 1.25rem) !important;
   font-style: italic !important;
-  color: #f8f3e8 !important;
+  color: #eef4fc !important;
   opacity: 0.95;
   max-width: 740px !important;
   line-height: 1.55 !important;
@@ -2514,14 +2513,14 @@ h1, h2, h3, h4, h5, h6,
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: var(--editorial-gold, #9b6c28) !important;
+  color: #bfdbfe !important;
   margin-bottom: 10px !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 8px !important;
 }
 .breadcrumb a {
-  color: #e2e8f0 !important;
+  color: #e2ecfc !important;
   text-decoration: none !important;
 }
 .breadcrumb a:hover {
@@ -2529,32 +2528,32 @@ h1, h2, h3, h4, h5, h6,
   text-decoration: underline !important;
 }
 .breadcrumb span {
-  color: var(--editorial-gold, #9b6c28) !important;
+  color: #93c5fd !important;
 }
 
-/* 5. Section Titles with Signature Editorial Gold Rule */
+/* 5. Section Titles with Ambedkar Blue Rule */
 .section, main > section:not(.page-hero):not(.audit-hero):not(.editorial-hero):not(.alc-network-hero) {
-  background: var(--editorial-cream, #f8f3e8) !important;
+  background: #ffffff !important;
   padding: 48px 0;
 }
 .section-alt, .bg-alt, .bg-gray-50 {
-  background: #f1ebd9 !important; /* Slightly deeper warm cream tint */
-  border-top: 1px solid var(--editorial-gold, #9b6c28) !important;
-  border-bottom: 1px solid var(--editorial-gold, #9b6c28) !important;
+  background: #f3f7fd !important;
+  border-top: 1px solid #c5d6ef !important;
+  border-bottom: 1px solid #c5d6ef !important;
 }
 .section-label {
   font-size: 0.75rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: var(--editorial-gold, #9b6c28) !important;
+  color: #1b56b3 !important;
   margin-bottom: 6px !important;
 }
 .section-title {
   font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
   font-size: clamp(1.7rem, 3vw, 2.3rem) !important;
   font-weight: 700 !important;
-  color: var(--editorial-ink, #1d1a17) !important;
+  color: var(--editorial-ink, #082c65) !important;
   display: flex !important;
   align-items: center !important;
   gap: 16px !important;
@@ -2563,66 +2562,66 @@ h1, h2, h3, h4, h5, h6,
 .section-title::after {
   flex: 1;
   height: 1px;
-  background: var(--editorial-gold, #9b6c28);
+  background: #c5d6ef;
   content: "";
 }
 .section-desc {
   font-size: 0.98rem !important;
-  color: #4b463d !important;
+  color: #2c446b !important;
   line-height: 1.6 !important;
   max-width: 700px !important;
 }
 
-/* 6. Card System: Clean Editorial Elevation with Gold Accents */
+/* 6. Card System: Clean White Elevation with Blue Borders */
 .about-pillar-card, .approach-card, .event-card,
 .opportunity-card, .tier-card, .resource-card,
 .chapter-card, .audit-card, .audit-metric,
 .membership-list li, .legal-aid-entry, .filter-bar,
 .callout, .notice-phase, .form-container, .contact-card {
   background: #ffffff !important;
-  border: 1px solid var(--alc-line, #dfd5c4) !important;
+  border: 1px solid #c5d6ef !important;
   border-radius: 4px !important;
-  box-shadow: 0 2px 8px rgba(17, 39, 64, 0.04) !important;
+  box-shadow: 0 2px 8px rgba(8, 44, 101, 0.05) !important;
   transition: all 0.2s ease !important;
 }
 .about-pillar-card:hover, .approach-card:hover, .event-card:hover,
 .opportunity-card:hover, .tier-card:hover, .resource-card:hover,
 .chapter-card:hover, .membership-list li:hover {
   transform: translateY(-2px) !important;
-  border-color: var(--editorial-gold, #9b6c28) !important;
-  box-shadow: 0 6px 18px rgba(17, 39, 64, 0.08) !important;
+  border-color: #1b56b3 !important;
+  box-shadow: 0 6px 18px rgba(8, 44, 101, 0.1) !important;
 }
 .about-pillar-card::before, .legal-aid-entry::before {
-  display: none !important; /* Remove dated top gradient bars */
+  display: none !important;
 }
 
 /* 7. Stat Strips & Numbers */
 .stat-strip {
-  background: #f1ebd9 !important;
-  border-top: 1px solid var(--editorial-gold, #9b6c28) !important;
-  border-bottom: 1px solid var(--editorial-gold, #9b6c28) !important;
+  background: #f3f7fd !important;
+  border-top: 1px solid #c5d6ef !important;
+  border-bottom: 1px solid #c5d6ef !important;
 }
 .stat-num, .metric-value, .audit-num {
   font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
   font-size: clamp(2rem, 3.4vw, 2.6rem) !important;
   font-weight: 700 !important;
-  color: var(--editorial-navy, #112740) !important;
+  color: var(--editorial-navy, #082c65) !important;
 }
 .stat-label, .metric-label, .audit-label {
   font-size: 0.78rem !important;
   font-weight: 700 !important;
-  color: var(--editorial-gold, #9b6c28) !important;
+  color: #1b56b3 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.06em !important;
 }
 
-/* 8. Buttons: Editorial Navy & Gold Borders */
+/* 8. Buttons: Ambedkarite Blue & White */
 .btn-primary, .btn-primary:visited, .btn-lg.btn-primary,
 .editorial-button:not(.editorial-button-light),
 button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn) {
-  background: var(--editorial-navy, #112740) !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
-  border: 1px solid var(--editorial-navy, #112740) !important;
+  background: #082c65 !important;
+  color: #ffffff !important;
+  border: 1px solid #082c65 !important;
   border-radius: 0 !important;
   font-family: var(--font-ui, 'Inter', sans-serif) !important;
   font-weight: 600 !important;
@@ -2632,14 +2631,14 @@ button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn) {
 }
 .btn-primary:hover, .editorial-button:not(.editorial-button-light):hover,
 button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn):hover {
-  background: #234361 !important;
-  border-color: #234361 !important;
+  background: #12489c !important;
+  border-color: #12489c !important;
   color: #ffffff !important;
 }
 .editorial-button-light {
-  background: var(--editorial-cream, #f8f3e8) !important;
-  color: #112641 !important;
-  border: 1px solid var(--editorial-cream, #f8f3e8) !important;
+  background: #ffffff !important;
+  color: #082c65 !important;
+  border: 1px solid #ffffff !important;
   border-radius: 0 !important;
   font-family: var(--font-ui, 'Inter', sans-serif) !important;
   font-weight: 700 !important;
@@ -2652,15 +2651,15 @@ button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn):hover {
   transition: all 0.2s ease !important;
 }
 .editorial-button-light:hover, .editorial-button-light:focus-visible {
-  background: #ffffff !important;
-  color: #0a1931 !important;
+  background: #eef4fc !important;
+  color: #06204b !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
   transform: translateY(-1px) !important;
 }
 .btn-secondary, .btn-outline, .btn-outline-blue, .btn-ghost {
   background: transparent !important;
-  color: var(--editorial-ink, #1d1a17) !important;
-  border: 1px solid var(--editorial-gold, #9b6c28) !important;
+  color: #082c65 !important;
+  border: 1px solid #1b56b3 !important;
   border-radius: 0 !important;
   font-family: var(--font-ui, 'Inter', sans-serif) !important;
   font-weight: 600 !important;
@@ -2668,8 +2667,8 @@ button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn):hover {
   transition: all 0.2s ease !important;
 }
 .btn-secondary:hover, .btn-outline:hover, .btn-outline-blue:hover, .btn-ghost:hover {
-  background: var(--editorial-navy, #112740) !important;
-  border-color: var(--editorial-navy, #112740) !important;
+  background: #082c65 !important;
+  border-color: #082c65 !important;
   color: #ffffff !important;
 }
 .btn-danger, .btn-danger:visited {
@@ -2687,26 +2686,26 @@ button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn):hover {
 /* 9. Callouts & Information Panels */
 .callout, .callout-info {
   background: #ffffff !important;
-  border: 1px solid var(--alc-line, #dfd5c4) !important;
-  border-left: 4px solid var(--editorial-navy, #112740) !important;
-  color: var(--editorial-ink, #1d1a17) !important;
+  border: 1px solid #c5d6ef !important;
+  border-left: 4px solid #082c65 !important;
+  color: #0a2552 !important;
 }
 .callout-warn, .notice-phase {
-  background: #fff9ed !important;
-  border: 1px solid #f2dfba !important;
-  border-left: 4px solid var(--editorial-gold, #9b6c28) !important;
-  color: #633c06 !important;
+  background: #f0f6ff !important;
+  border: 1px solid #bfdbfe !important;
+  border-left: 4px solid #1b56b3 !important;
+  color: #082c65 !important;
 }
 
-/* 10. Mission Quote & CTA Bands (Deep Navy with Gold Border) */
+/* 10. Mission Quote & CTA Bands (Ambedkarite Blue with White Text) */
 .cta-band {
-  background: var(--editorial-navy, #112740) !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
-  border: 1px solid var(--editorial-gold, #9b6c28) !important;
+  background: #082c65 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
   border-radius: 0 !important;
   padding: 38px 32px !important;
   margin: 40px auto !important;
-  box-shadow: 0 4px 18px rgba(17, 39, 64, 0.12) !important;
+  box-shadow: 0 4px 18px rgba(8, 44, 101, 0.16) !important;
 }
 .cta-band h2 {
   font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
@@ -2714,51 +2713,78 @@ button[type="submit"]:not(.alc-search-btn):not(.alc-footer-search-btn):hover {
   font-size: 1.7rem !important;
 }
 .cta-band p {
-  color: #cbd5e1 !important;
+  color: #dbeafe !important;
   font-size: 0.98rem !important;
 }
 
 /* 11. Tabs & Filter Bars (Events & Opportunities) */
 .events-tabs, .tab-list {
-  border-bottom: 2px solid var(--editorial-gold, #9b6c28) !important;
+  border-bottom: 2px solid #c5d6ef !important;
   gap: 16px !important;
 }
 .events-tabs [role="tab"], .tab-btn {
   font-family: var(--font-ui) !important;
   font-weight: 600 !important;
-  color: #57606a !important;
+  color: #3b557d !important;
   border-bottom: 2px solid transparent !important;
   padding: 8px 14px !important;
 }
 .events-tabs [role="tab"][aria-selected="true"], .tab-btn[aria-selected="true"] {
-  color: var(--editorial-navy, #112740) !important;
-  border-bottom-color: var(--editorial-navy, #112740) !important;
+  color: #082c65 !important;
+  border-bottom-color: #082c65 !important;
   font-weight: 700 !important;
 }
 .filter-bar {
   background: #ffffff !important;
-  border: 1px solid var(--alc-line, #dfd5c4) !important;
+  border: 1px solid #c5d6ef !important;
   padding: 14px 18px !important;
 }
 .filter-bar input[type="search"], .filter-bar select {
-  border: 1px solid var(--alc-line, #dfd5c4) !important;
+  border: 1px solid #c5d6ef !important;
   border-radius: 0 !important;
   font-family: inherit !important;
 }
 
-/* 12. Minimal Editorial Footer */
+/* 12. Ambedkarite Blue Footer */
 .alc-footer {
-  background: var(--editorial-cream, #f8f3e8) !important;
-  border-top: 1px solid var(--editorial-gold, #9b6c28) !important;
-  color: var(--editorial-ink, #1d1a17) !important;
+  background: #082c65 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
 }
 .alc-footer a {
-  color: var(--editorial-ink, #1d1a17) !important;
+  color: #ffffff !important;
+}
+.alc-footer a[href*="wa.me"] {
+  color: #86efac !important;
 }
 .alc-footer-search-section {
-  background: #f1ebd9 !important;
-  border: 1px solid var(--editorial-gold, #9b6c28) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
   border-radius: 4px;
+}
+.alc-footer-search-label strong {
+  color: #ffffff !important;
+}
+.alc-footer-search-label span,
+.alc-footer .alc-legal-bar {
+  color: #dbeafe !important;
+}
+.alc-footer .alc-legal-bar {
+  border-top-color: rgba(255, 255, 255, 0.2) !important;
+}
+.alc-footer-search-input-wrap {
+  background: #ffffff !important;
+}
+.alc-footer-search-input-wrap svg,
+.alc-footer-search-input {
+  color: #082c65 !important;
+}
+.alc-footer-search-btn {
+  background: #0d3b85 !important;
+  color: #ffffff !important;
+}
+.alc-footer-search-btn:hover {
+  background: #1450ad !important;
 }
 
 
@@ -2792,10 +2818,10 @@ html.alc-lang-rtl a[href*="wa.me"] {
   align-items: center;
   gap: 5px;
   padding: 5px 10px;
-  border: 1.5px solid var(--editorial-gold, #9b6c28);
+  border: 1.5px solid #1b56b3;
   border-radius: 999px;
   background: #ffffff;
-  color: var(--editorial-ink, #1d1a17);
+  color: #082c65;
   font-family: 'Inter', var(--alc-lang-ui, 'Noto Sans Devanagari'), sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
@@ -2807,23 +2833,23 @@ html.alc-lang-rtl a[href*="wa.me"] {
 }
 
 .alc-lang-switch:hover {
-  background: #fff9ec;
-  border-color: var(--editorial-navy, #112740);
-  box-shadow: 0 2px 6px rgba(17, 39, 64, 0.1);
+  background: #eff6ff;
+  border-color: #082c65;
+  box-shadow: 0 2px 6px rgba(8, 44, 101, 0.12);
 }
 
 .alc-lang-switch:focus-visible {
-  outline: 2px solid var(--editorial-navy, #112740);
+  outline: 2px solid #082c65;
   outline-offset: 2px;
 }
 
 .alc-lang-globe {
   flex-shrink: 0;
-  color: var(--editorial-gold, #9b6c28);
+  color: #1b56b3;
 }
 
 .alc-lang-current {
-  color: var(--editorial-navy, #112740);
+  color: #082c65;
   font-weight: 700;
   max-width: 92px;
   overflow: hidden;
@@ -2835,8 +2861,8 @@ html.alc-lang-rtl a[href*="wa.me"] {
   align-items: center;
   padding: 1px 5px;
   border-radius: 999px;
-  background: rgba(155, 108, 40, 0.12);
-  color: #784f14;
+  background: rgba(8, 44, 101, 0.1);
+  color: #082c65;
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -2844,7 +2870,7 @@ html.alc-lang-rtl a[href*="wa.me"] {
 
 .alc-lang-caret {
   font-size: 0.68rem;
-  color: #64748b;
+  color: #3b557d;
   transition: transform 0.2s ease;
 }
 
@@ -2854,8 +2880,8 @@ html.alc-lang-rtl a[href*="wa.me"] {
 
 .alc-lang-switch.is-translated,
 .alc-lang-switch.is-hi {
-  background: #fff7e6;
-  border-color: var(--editorial-navy, #112740);
+  background: #eff6ff;
+  border-color: #082c65;
 }
 
 .alc-lang-switch.is-loading {
@@ -2885,12 +2911,12 @@ html.alc-lang-rtl a[href*="wa.me"] {
   display: flex;
   flex-direction: column;
   background: #ffffff;
-  border: 1.5px solid var(--editorial-gold, #9b6c28);
+  border: 1.5px solid var(--editorial-gold, #1b56b3);
   border-radius: 14px;
-  box-shadow: 0 18px 48px rgba(10, 25, 49, 0.24);
+  box-shadow: 0 18px 48px rgba(8, 44, 101, 0.24);
   z-index: 9999;
   overflow: hidden;
-  color: var(--editorial-ink, #1d1a17);
+  color: var(--editorial-ink, #082c65);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
@@ -2900,7 +2926,7 @@ html.alc-lang-rtl a[href*="wa.me"] {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px 10px;
-  background: linear-gradient(135deg, #0a1931 0%, #112740 100%);
+  background: linear-gradient(135deg, #082c65 0%, #0d3b85 100%);
   color: #ffffff;
 }
 
@@ -2916,7 +2942,7 @@ html.alc-lang-rtl a[href*="wa.me"] {
 .alc-lang-menu-sub {
   margin: 3px 0 0;
   font-size: 0.76rem;
-  color: #f3dfb8;
+  color: #dbeafe;
   font-weight: 500;
 }
 
@@ -2942,8 +2968,8 @@ html.alc-lang-rtl a[href*="wa.me"] {
 
 .alc-lang-menu-search-wrap {
   padding: 10px 14px;
-  border-bottom: 1px solid #e5e7eb;
-  background: #faf8f4;
+  border-bottom: 1px solid #dbeafe;
+  background: #f3f7fd;
 }
 
 .alc-lang-menu-search {
@@ -2991,8 +3017,8 @@ html.alc-lang-rtl a[href*="wa.me"] {
 }
 
 .alc-lang-option:hover {
-  border-color: var(--editorial-gold, #9b6c28);
-  background: #fffaf0;
+  border-color: var(--editorial-gold, #1b56b3);
+  background: #f0f6ff;
 }
 
 .alc-lang-option:focus-visible {

@@ -1,8 +1,8 @@
 .alc-editorial-home {
-  --editorial-navy: #112740;
-  --editorial-cream: #f8f3e8;
-  --editorial-ink: #1d1a17;
-  --editorial-gold: #9b6c28;
+  --editorial-navy: #082c65;
+  --editorial-cream: #ffffff;
+  --editorial-ink: #082c65;
+  --editorial-gold: #1b56b3;
   background: var(--editorial-cream);
   color: var(--editorial-ink);
 }
@@ -547,7 +547,7 @@
 .alc-section-top-header .alc-title-box h2 {
   font-family: var(--font-editorial, 'Source Serif 4', Georgia, serif);
   font-size: 1.65rem;
-  color: var(--alc-ink, #0a1931);
+  color: var(--alc-ink, #082c65);
   margin: 4px 0 0;
   line-height: 1.2;
   display: flex;
@@ -559,7 +559,7 @@
   flex: 1;
   min-width: 40px;
   height: 1px;
-  background: var(--editorial-gold, #9b6c28);
+  background: var(--editorial-gold, #1b56b3);
 }
 .alc-section-top-header .alc-eyebrow {
   color: var(--alc-blue, #1e3a8a);
@@ -819,10 +819,10 @@
 
 /* ── Our Network Editorial Styles ── */
 .alc-network-hero {
-  background: var(--editorial-navy, #112740) !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
+  background: var(--editorial-navy, #082c65) !important;
+  color: #ffffff !important;
   padding: clamp(36px, 5vw, 56px) 0 36px !important;
-  border-bottom: 2px solid var(--editorial-gold, #9b6c28) !important;
+  border-bottom: 2px solid var(--editorial-gold, #1b56b3) !important;
 }
 .alc-network-hero-eyebrow {
   font-family: var(--font-ui);
@@ -830,7 +830,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--editorial-gold, #9b6c28) !important;
+  color: #bfdbfe !important;
   margin-bottom: 12px;
 }
 .alc-network-hero h1 {
@@ -838,12 +838,12 @@
   font-size: clamp(2.1rem, 4.2vw, 3.4rem) !important;
   line-height: 1.15 !important;
   margin: 0 0 16px !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
+  color: #ffffff !important;
 }
 .alc-network-hero-lead {
   font-size: clamp(1rem, 1.8vw, 1.15rem) !important;
   line-height: 1.6 !important;
-  color: #cbd5e1 !important;
+  color: #dbeafe !important;
   max-width: 840px;
   margin: 0 0 28px !important;
 }
@@ -852,11 +852,11 @@
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 14px;
   padding-top: 22px;
-  border-top: 1px solid rgba(155, 108, 40, 0.45);
+  border-top: 1px solid rgba(191, 219, 254, 0.35);
 }
 .alc-network-stat-box {
   background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(155, 108, 40, 0.45) !important;
+  border: 1px solid rgba(191, 219, 254, 0.35) !important;
   border-radius: 4px;
   padding: 14px 18px;
 }
@@ -864,13 +864,13 @@
   font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
   font-size: 2rem !important;
   font-weight: 700 !important;
-  color: var(--editorial-gold, #9b6c28) !important;
+  color: #ffffff !important;
   line-height: 1;
   margin-bottom: 4px;
 }
 .alc-network-stat-label {
   font-size: 0.76rem !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
+  color: #dbeafe !important;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-weight: 600;
@@ -961,7 +961,7 @@
   box-shadow: 0 6px 16px rgba(17, 39, 64, 0.08);
 }
 .alc-network-card-header {
-  border-bottom: 1px solid rgba(155, 108, 40, 0.25);
+  border-bottom: 1px solid #d6e3f5;
   padding-bottom: 12px;
   margin-bottom: 12px;
 }
@@ -1037,7 +1037,7 @@
   color: #334155;
 }
 .alc-network-card-footer {
-  border-top: 1px solid rgba(155, 108, 40, 0.2);
+  border-top: 1px solid #d6e3f5;
   padding-top: 12px;
   display: flex;
   justify-content: space-between;
@@ -1092,14 +1092,14 @@
 
 /* Network CTA Banner */
 .alc-network-cta {
-  background: #0d2238 !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
+  background: #082c65 !important;
+  color: #ffffff !important;
   border-radius: 6px;
   padding: clamp(36px, 5vw, 54px) clamp(20px, 4vw, 44px);
   margin: 24px 0 48px;
   text-align: center;
-  border: 2px solid var(--editorial-gold, #9b6c28);
-  box-shadow: 0 6px 24px rgba(13, 34, 56, 0.16);
+  border: 2px solid var(--editorial-gold, #1b56b3);
+  box-shadow: 0 6px 24px rgba(8, 44, 101, 0.16);
   position: relative;
   overflow: hidden;
 }
@@ -1109,7 +1109,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--editorial-gold, #9b6c28) !important;
+  color: #bfdbfe !important;
   margin-bottom: 12px;
 }
 .alc-network-cta h3,
@@ -1118,10 +1118,10 @@
   font-size: clamp(1.85rem, 3.5vw, 2.5rem) !important;
   line-height: 1.2 !important;
   margin: 0 0 14px !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
+  color: #ffffff !important;
 }
 .alc-network-cta p {
-  color: #cbd5e1 !important;
+  color: #dbeafe !important;
   font-size: clamp(0.95rem, 1.6vw, 1.08rem) !important;
   max-width: 740px;
   margin: 0 auto 28px !important;
@@ -1135,9 +1135,9 @@
   flex-wrap: wrap;
 }
 .alc-network-btn-apply {
-  background: var(--editorial-cream, #f8f3e8) !important;
-  color: #0d2238 !important;
-  border: 2px solid var(--editorial-cream, #f8f3e8) !important;
+  background: #ffffff !important;
+  color: #082c65 !important;
+  border: 2px solid #ffffff !important;
   padding: 13px 26px !important;
   border-radius: 4px;
   font-weight: 700;
@@ -1184,8 +1184,8 @@
 }
 .alc-network-btn-email {
   background: transparent !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
-  border: 2px solid var(--editorial-gold, #9b6c28) !important;
+  color: #ffffff !important;
+  border: 2px solid rgba(255, 255, 255, 0.5) !important;
   padding: 13px 24px !important;
   border-radius: 4px;
   font-weight: 600;
@@ -1197,9 +1197,9 @@
   transition: all 0.2s ease;
 }
 .alc-network-btn-email:hover {
-  background: rgba(155, 108, 40, 0.22) !important;
-  color: #fff !important;
-  border-color: #d4a359 !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
   transform: translateY(-2px);
 }
 .alc-network-btn-email svg {
@@ -1223,10 +1223,10 @@
 
 /* ── Mentorship Subpage Editorial Styles ── */
 .alc-mentorship-hero {
-  background: var(--editorial-navy, #112740) !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
+  background: var(--editorial-navy, #082c65) !important;
+  color: #ffffff !important;
   padding: clamp(36px, 5vw, 56px) 0 36px !important;
-  border-bottom: 2px solid var(--editorial-gold, #9b6c28) !important;
+  border-bottom: 2px solid var(--editorial-gold, #1b56b3) !important;
 }
 .alc-mentorship-hero-eyebrow {
   font-family: var(--font-ui);
@@ -1234,7 +1234,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--editorial-gold, #9b6c28) !important;
+  color: #bfdbfe !important;
   margin-bottom: 12px;
 }
 .alc-mentorship-hero h1 {
@@ -1242,12 +1242,12 @@
   font-size: clamp(2.1rem, 4.2vw, 3.4rem) !important;
   line-height: 1.15 !important;
   margin: 0 0 16px !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
+  color: #ffffff !important;
 }
 .alc-mentorship-hero-lead {
   font-size: clamp(1rem, 1.8vw, 1.15rem) !important;
   line-height: 1.6 !important;
-  color: #cbd5e1 !important;
+  color: #dbeafe !important;
   max-width: 840px;
   margin: 0 0 28px !important;
 }
@@ -1256,11 +1256,11 @@
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 14px;
   padding-top: 22px;
-  border-top: 1px solid rgba(155, 108, 40, 0.45);
+  border-top: 1px solid rgba(191, 219, 254, 0.35);
 }
 .alc-mentorship-stat-box {
   background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(155, 108, 40, 0.45) !important;
+  border: 1px solid rgba(191, 219, 254, 0.35) !important;
   border-radius: 4px;
   padding: 14px 18px;
 }
@@ -1268,13 +1268,13 @@
   font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
   font-size: 2rem !important;
   font-weight: 700 !important;
-  color: var(--editorial-gold, #9b6c28) !important;
+  color: #ffffff !important;
   line-height: 1;
   margin-bottom: 4px;
 }
 .alc-mentorship-stat-label {
   font-size: 0.76rem !important;
-  color: var(--editorial-cream, #f8f3e8) !important;
+  color: #dbeafe !important;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-weight: 600;
@@ -1356,9 +1356,9 @@
 }
 .alc-mentorship-card ul li {
   font-size: 0.88rem;
-  color: var(--editorial-ink, #112740);
+  color: var(--editorial-ink, #082c65);
   padding: 5px 0;
-  border-bottom: 1px dashed rgba(220, 212, 195, 0.6);
+  border-bottom: 1px dashed rgba(191, 219, 254, 0.85);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1368,15 +1368,15 @@
 }
 .alc-mentorship-card ul li::before {
   content: "•";
-  color: var(--editorial-gold, #9b6c28);
+  color: var(--editorial-gold, #1b56b3);
   font-weight: bold;
 }
 
 /* Highlight / Banner Box */
 .alc-mentorship-highlight-box {
-  background: var(--editorial-cream, #f8f3e8);
-  border: 1px solid var(--editorial-rule, #dcd4c3);
-  border-left: 4px solid var(--editorial-gold, #9b6c28);
+  background: #f3f7fd;
+  border: 1px solid var(--editorial-rule, #d6e3f5);
+  border-left: 4px solid var(--editorial-gold, #1b56b3);
   border-radius: 4px;
   padding: 24px 28px;
   margin: 24px 0;
@@ -1384,7 +1384,7 @@
 .alc-mentorship-highlight-box h4 {
   font-family: var(--font-editorial, "Source Serif 4", Georgia, serif) !important;
   font-size: 1.2rem !important;
-  color: var(--editorial-ink, #112740) !important;
+  color: var(--editorial-ink, #082c65) !important;
   margin: 0 0 8px !important;
 }
 .alc-mentorship-highlight-box p {
@@ -1396,9 +1396,9 @@
 
 /* Quote banner */
 .alc-mentorship-quote {
-  background: #0d2238;
-  color: #f8f3e8;
-  border-left: 4px solid var(--editorial-gold, #9b6c28);
+  background: #082c65;
+  color: #ffffff;
+  border-left: 4px solid #3b82f6;
   padding: 30px 36px;
   margin: 36px 0;
   border-radius: 4px;
@@ -1412,7 +1412,7 @@
 }
 .alc-mentorship-quote cite {
   font-size: 0.85rem;
-  color: var(--editorial-gold, #9b6c28);
+  color: #bfdbfe;
   font-style: normal;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -1442,7 +1442,7 @@
   margin-right: 12px;
 }
 
-.alc-lang-util-mobile {
+.alc-lang-switch.alc-lang-util-mobile {
   display: none;
 }
 
@@ -1457,7 +1457,7 @@ html.alc-lang-translated .editorial-hero-copy h1 {
 }
 
 @media (max-width: 860px) {
-  .alc-lang-util-mobile {
+  .alc-lang-switch.alc-lang-util-mobile {
     display: inline-flex;
   }
 
@@ -1466,7 +1466,7 @@ html.alc-lang-translated .editorial-hero-copy h1 {
     padding: 12px 4px;
     justify-content: flex-start;
     margin-right: 0;
-    border-top: 1px solid rgba(155, 108, 40, 0.25);
+    border-top: 1px solid rgba(27, 86, 179, 0.25);
   }
 
   html.alc-lang-translated .editorial-hero-copy h1 {
