@@ -40,6 +40,7 @@ async function ensureSchema() {
   if (!schemaPromise) {
     schemaPromise = (async () => {
       const db = database();
+      await db.query(`CREATE TABLE IF NOT EXISTS live_visitors (id UUID PRIMARY KEY, seen_at TIMESTAMPTZ NOT NULL)`);
       await db.query(`CREATE TABLE IF NOT EXISTS cms_users (
         id UUID PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
         password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('owner','editor')),
@@ -162,6 +163,21 @@ app.get('/api/cms/health', async (req, res) => {
 });
 
 app.use(express.json({ limit: '256kb' }));
+app.post('/api/cms/presence', sameOrigin, async (req, res, next) => {
+  try {
+    await ensureSchema();
+    const cookie = (req.get('cookie') || '').match(/(?:^|; *)alc_live=([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})(?:;|$)/);
+    const id = cookie ? cookie[1] : crypto.randomUUID();
+    const db = database();
+    await db.query('INSERT INTO live_visitors VALUES ($1, now()) ON CONFLICT (id) DO UPDATE SET seen_at = now()', [id]);
+    const { rows } = await db.query(`WITH expired AS (
+      DELETE FROM live_visitors WHERE seen_at < now() - interval '90 seconds'
+    ) SELECT count(*)::integer AS online FROM live_visitors WHERE seen_at >= now() - interval '90 seconds'`);
+    res.cookie('alc_live', id, { httpOnly: true, secure: true, sameSite: 'strict', path: '/api/cms/presence', maxAge: 90000 });
+    res.json(rows[0]);
+  } catch (error) { next(error); }
+});
+
 app.post('/api/cms/login', sameOrigin, async (req, res, next) => {
   try {
     await ensureSchema();
