@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/unique-alc.css">
   <link rel="stylesheet" href="assets/css/home-editorial.css">
+  <link rel="stylesheet" href="assets/css/home-mockup.css">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -101,6 +102,7 @@
       </div>
     </div>
     <nav class="alc-nav editorial-nav editorial-container" id="alc-nav" aria-label="Main navigation">
+      <a class="alc-home-mobile-search" href="search.html">Search</a>
       <a href="about.html">About</a>
       <a href="access-to-justice.html">Access to Justice</a>
       <a href="career.html">Mentorship</a>
@@ -116,38 +118,25 @@
   </header>
 
   <main id="main-content">
-    <section class="editorial-hero" aria-labelledby="home-title">
-      <div class="editorial-hero-banner">
-        <div class="editorial-hero-copy">
-          <h1 id="home-title">Justice<br>Through Law</h1>
-          <p class="editorial-hero-lead">A collective of legal professionals inspired by Dr. B. R. Ambedkar’s constitutional vision.</p>
-          <div class="editorial-hero-actions">
-            <a class="editorial-button editorial-button-light" href="join-alc.html">Join Us</a>
-            <a class="editorial-hero-link" href="about.html">About ALC</a>
-          </div>
+    <section class="alc-home-hero" aria-labelledby="home-title">
+      <div class="alc-home-hero-main">
+        <div class="alc-home-hero-copy">
+          <h1 id="home-title">A stronger<br>legal community.</h1>
+          <p>Mentorship, collaboration and opportunities for change.</p>
+          <a class="alc-home-hero-button" href="join-alc.html">Join the collective <span aria-hidden="true">→</span></a>
         </div>
-        <div class="editorial-hero-portrait">
-          <img src="assets/img/alc-hero-logo.webp"
-               alt="Ambedkarite Lawyers Collective emblem"
-               width="1391"
-               height="1400"
-               class="editorial-portrait-img"
-               fetchpriority="high">
+        <div class="alc-home-hero-photo">
+          <img src="assets/img/supreme-court-main.jpg" alt="Supreme Court of India building in New Delhi" width="1600" height="1067" fetchpriority="high">
         </div>
       </div>
+      <nav class="alc-home-pathways" aria-label="Explore our work">
+        <a href="access-to-justice.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 5v21M7 9h18M9 9 4 19h10L9 9Zm14 0-5 10h10L23 9ZM4 19c0 3 2 4 5 4s5-1 5-4m4 0c0 3 2 4 5 4s5-1 5-4M10 26h12"/></svg><span>Access to<br>justice</span></a>
+        <a href="career.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 12 14-7 14 7-14 7L2 12Zm6 4v7c4 4 12 4 16 0v-7M29 13v11"/></svg><span>Mentorship</span></a>
+        <a href="network.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="9" r="3"/><circle cx="7" cy="12" r="2.5"/><circle cx="25" cy="12" r="2.5"/><path d="M11 26v-6a5 5 0 0 1 10 0v6M2 26v-7a5 5 0 0 1 7-4M30 26v-7a5 5 0 0 0-7-4M4 26h24"/></svg><span>Representation</span></a>
+      </nav>
     </section>
 
     <div class="editorial-container" style="padding-top: 28px; padding-bottom: 28px;">
-      <!-- ── 1. OUR WORK SECTION (Classic Editorial Format) ── -->
-      <section class="editorial-our-work" aria-labelledby="work-heading" style="border-left:none; padding-left:0; margin-bottom:44px;">
-        <h2 class="editorial-section-title" id="work-heading">Our Work</h2>
-        <ul>
-          <li><a href="events.html">Events <span aria-hidden="true">&rarr;</span></a></li>
-          <li><a href="career.html">Mentorship <span aria-hidden="true">&rarr;</span></a></li>
-          <li><a href="network.html">Our Network <span aria-hidden="true">&rarr;</span></a></li>
-        </ul>
-      </section>
-
       <!-- ── 2. FULL-WIDTH HORIZONTAL: The ALC Dispatch (Substack Newsletter) ── -->
       <section class="alc-fullwidth-newsletter-section" aria-labelledby="dispatch-heading">
         <div class="alc-newsletter-horizontal-grid">
@@ -198,6 +187,7 @@
 
         </div>
       </section>
+      <p class="alc-home-photo-credit">Supreme Court photograph: <a href="https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India.jpg" target="_blank" rel="noopener">Subhashish Panigrahi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Cropped for display.</p>
 
       <!-- ── 3. Mission Quote ── -->
       <div style="margin:20px 0 16px; background:var(--editorial-navy, #112740); color:#fff; padding:26px 32px; border-radius:4px; text-align:center;">
