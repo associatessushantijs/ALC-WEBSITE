@@ -1,0 +1,58 @@
+/* The homepage palette. Sizing and typography come from the shared editorial styles. */
+body.alc-editorial-home {
+  --editorial-navy: #082c65;
+  --editorial-cream: #faf5e9;
+  --editorial-ink: #102d54;
+  --editorial-gold: #869ab6;
+  --alc-ink: #102d54;
+  --alc-green: #23558b;
+}
+
+.alc-header.editorial-header,
+.editorial-nav {
+  background-color: var(--editorial-navy) !important;
+  border-color: #526b91 !important;
+}
+
+.editorial-header {
+  --editorial-ink: var(--editorial-cream);
+  --editorial-gold: #7589a8;
+}
+
+.editorial-header .alc-burger span { background-color: var(--editorial-cream); }
+.editorial-header .alc-burger:hover,
+.editorial-header .alc-burger:focus-visible,
+.editorial-nav > a:hover { background-color: #24477b; }
+
+.editorial-header a.editorial-button {
+  color: var(--editorial-navy) !important;
+  background-color: var(--editorial-cream) !important;
+  border-color: var(--editorial-cream) !important;
+}
+
+.editorial-header .alc-lang-switch {
+  color: var(--editorial-navy);
+  background-color: var(--editorial-cream);
+}
+.editorial-header .alc-lang-switch:focus-visible { outline-color: var(--editorial-cream); }
+
+.editorial-hero {
+  background: linear-gradient(100deg, var(--editorial-navy) 60%, #193c70);
+  border-bottom-color: #526b91;
+}
+.editorial-hero .editorial-button-light { color: var(--editorial-navy) !important; }
+
+.alc-fullwidth-newsletter-section::before,
+.alc-newsletter-notice { background-color: var(--editorial-navy); }
+.alc-newsletter-notice { border-top-color: #95abcd; }
+.alc-newsletter-notice-kicker { color: #cddcf3; }
+.alc-substack-pill {
+  background-color: #edf2f8;
+  color: var(--editorial-navy);
+  border-color: #becde0;
+}
+.alc-newsletter-links a:hover { color: var(--editorial-navy); }
+.alc-substack-input:focus {
+  border-color: var(--editorial-navy);
+  box-shadow: 0 0 0 3px rgba(8, 44, 101, .15);
+}
